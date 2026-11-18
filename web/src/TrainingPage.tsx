@@ -9,7 +9,7 @@ import NotesView from './NotesView'
 import QuickRef, { QUICK_REFS } from './QuickRef'
 import TsmContents from './TsmContents'
 import TsmPage, { TSM_SECTIONS } from './TsmPage'
-import { COMMON_QUESTIONS, TAKING_A_CALL, TROUBLESHOOTING } from './trainingNotes'
+import { BATTERY_ZERO_AMPS, COMMON_QUESTIONS, TAKING_A_CALL, TROUBLESHOOTING } from './trainingNotes'
 
 interface PageProps {
   rev: RevisionChoice
@@ -59,6 +59,13 @@ export const TRAINING_PAGES: TrainingEntry[] = [
     title: 'Troubleshooting by problem',
     blurb: 'What to check for low solar production and for grid voltage too high or too low.',
     Page: ({ onOpen }) => <NotesView page={TROUBLESHOOTING} onOpen={onOpen} />,
+  },
+  {
+    id: 'battery-zero-amps',
+    group: TROUBLESHOOT,
+    title: 'Battery at 0 A or not charging',
+    blurb: 'One battery is not moving current while the others are, or an awake battery will not charge.',
+    Page: () => <NotesView page={BATTERY_ZERO_AMPS} />,
   },
   {
     id: 'course',
