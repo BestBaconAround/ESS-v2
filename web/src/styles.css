@@ -291,3 +291,26 @@ body {
 .tsm-fig figcaption { padding: 6px 12px; font: 600 0.68rem var(--mono); letter-spacing: 0.08em; color: var(--muted); background: var(--panel-2); border-top: 1px solid var(--line); }
 .tsm-details { margin-top: 18px; }
 .tsm-details > .tsm-body, .tsm-details > .tsm-pages { margin-top: 12px; }
+
+/* System builder */
+.sys-controls { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 0 0 10px; }
+.stepper { display: inline-flex; align-items: center; gap: 10px; }
+.stepper-label { font: 600 0.78rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); min-width: 92px; }
+.stepper button { width: 38px; height: 38px; font: 700 1.1rem var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--line-2); border-radius: 3px; cursor: pointer; }
+.stepper button:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.stepper button:disabled { opacity: 0.4; cursor: default; }
+.stepper output { min-width: 2ch; text-align: center; font: 700 1.1rem var(--mono); color: var(--accent); }
+.sys-size { font: 600 0.9rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+.sys-canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--panel); border: 1px solid var(--line-2); border-radius: 3px; }
+.sys-diagram { display: flex; flex-direction: column; gap: 14px; padding: 16px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 3px; }
+.sys-row, .sys-grid { display: grid; gap: 10px; }
+.sys-row { grid-template-columns: repeat(4, 1fr); }
+.sys-inv, .sys-bat { padding: 10px 6px; text-align: center; font: 600 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--line-2); border-radius: 3px; min-width: 0; overflow-wrap: anywhere; }
+.sys-inv { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+.sys-bat { color: var(--text); background: var(--bg); }
+.sys-note { color: var(--muted); font-size: 0.9rem; margin: 12px 0 0; max-width: 640px; }
+@media (max-width: 480px) {
+  .sys-diagram { padding: 10px; }
+  .sys-row, .sys-grid { gap: 6px; }
+  .sys-inv, .sys-bat { padding: 8px 2px; font-size: 0.58rem; letter-spacing: 0; overflow-wrap: normal; word-break: normal; }
+}

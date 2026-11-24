@@ -7,6 +7,7 @@ import LearnAlarms from './LearnAlarms'
 import LossOfCommunication from './LossOfCommunication'
 import NotesView from './NotesView'
 import QuickRef, { QUICK_REFS } from './QuickRef'
+import SystemBuilder from './SystemBuilder'
 import TsmContents from './TsmContents'
 import TsmPage, { TSM_SECTIONS } from './TsmPage'
 import { COMMON_QUESTIONS, TAKING_A_CALL, TROUBLESHOOTING } from './trainingNotes'
@@ -33,6 +34,7 @@ const COURSE_GROUP = 'COURSE'
 const ON_A_CALL = 'ON A CALL'
 const PRACTICE = 'PRACTICE'
 const REFERENCE = 'REFERENCE'
+const SYSTEM = 'SYSTEM'
 
 /** The Quick ref pages for the power inputs: the same step lists, now pages of the hub. */
 const POWER_INPUTS: TrainingEntry[] = QUICK_REFS.filter((q) => q.group !== 'LOSS OF COMMUNICATION').map((q) => ({
@@ -87,6 +89,13 @@ export const TRAINING_PAGES: TrainingEntry[] = [
     title: 'Learn alarms',
     blurb: 'An alarm code comes up. Pick the description that goes with it. Rounds of 10, with the codes you missed at the end.',
     Page: LearnAlarms,
+  },
+  {
+    id: 'system-builder',
+    group: SYSTEM,
+    title: 'System builder',
+    blurb: 'Pick the number of inverters and batteries, from 1 x 1 up to 4 x 12, and see the system.',
+    Page: () => <SystemBuilder />,
   },
   {
     id: 'tsm',
