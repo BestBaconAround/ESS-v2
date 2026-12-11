@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compare Component History — Lion Pro (Beta Prototype)</title>
   <link rel="stylesheet" href="compare.css">
+<script src="mock-api.js"></script>
 </head>
 <!-- HANDOFF NOTE: parameter IDs, units, and component IDs here are invented placeholders; real components are EMS-C, battery_1, inverter_1. Visual direction only. -->
 <body>
@@ -670,6 +671,17 @@
         return m ? { title: m[1], layout: m[2] } : { title: name, layout: '' };
       }
 
+      /* The page asks the demo backend for each series; this route is the backend side. */
+      ProApi.route('GET', '/products/' + ProApi.product + '/compare/series', (q) => ({ param: q.param, component: q.comp, values: generateSeriesData(q.param, q.comp) }));
+      const SERIES_CACHE = new Map();
+      async function ensureSeries() {
+        const need = state.plotted.filter(i => !SERIES_CACHE.has(keyOf(i)));
+        await Promise.all(need.map(async i => {
+          try { const r = await ProApi.get('/products/' + ProApi.product + '/compare/series?param=' + encodeURIComponent(i.paramId) + '&comp=' + encodeURIComponent(i.compId)); SERIES_CACHE.set(keyOf(i), r.values); }
+          catch (e) { /* falls back to the local generator below */ }
+        }));
+      }
+
       function buildPlottedSeries() {
         const units = [];
         state.plotted.forEach(item => {
@@ -686,7 +698,7 @@
           series: state.plotted.map((item, idx) => {
             const meta = PARAM_MAP[item.paramId];
             const axis = (rightUnit && meta.unit === rightUnit) ? 'R' : 'L';
-            const values = generateSeriesData(item.paramId, item.compId);
+            const values = SERIES_CACHE.get(keyOf(item)) || generateSeriesData(item.paramId, item.compId);
             return {
               key: keyOf(item),
               compId: item.compId,
@@ -732,7 +744,8 @@
       /* --------------------------------------------------------------------
          7. Render Selected Chips, Chart SVG, Legend & Table
          -------------------------------------------------------------------- */
-      function renderChartAndSummary() {
+      async function renderChartAndSummary() {
+        await ensureSeries();
         const { leftUnit, rightUnit, extraUnits, series } = buildPlottedSeries();
         const count = series.length;
 

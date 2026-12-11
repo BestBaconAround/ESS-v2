@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sanctuary 2 — Demo Unit · Lion Pro (Beta Prototype)</title>
   <link rel="stylesheet" href="product.css">
+<script src="mock-api.js"></script>
 </head>
 <!-- HANDOFF NOTE: visual direction only; demo values, names, and insight text are fake placeholders. Real components are EMS-C, battery_1, inverter_1. All write controls are disabled in read-only beta; customer PII is masked by default. -->
 <body>
@@ -705,7 +706,7 @@
                 <div class="meta-tile"><span class="meta-tile__label">Model</span><span class="meta-tile__val">Sanctuary 2 (8 kW)</span></div>
                 <div class="meta-tile"><span class="meta-tile__label">Product Line</span><span class="meta-tile__val">Sanctuary Residential ESS</span></div>
                 <div class="meta-tile"><span class="meta-tile__label">Organization</span><span class="meta-tile__val">Demo Energy Org</span></div>
-                <div class="meta-tile"><span class="meta-tile__label">Source</span><span class="meta-tile__val">Lion Energy</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Source</span><span class="meta-tile__val" id="srcVal">Lion Energy</span></div>
                 <div class="meta-tile"><span class="meta-tile__label">Simulated</span><span class="meta-tile__val">Demo Prototype Data</span></div>
                 <div class="meta-tile"><span class="meta-tile__label">Solar Capacity</span><span class="meta-tile__val meta-tile__val--mono">5.1 kWp</span></div>
                 <div class="meta-tile"><span class="meta-tile__label">Grid Type</span><span class="meta-tile__val">On Grid</span></div>
@@ -1482,7 +1483,7 @@
         const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
         document.getElementById('flowUpdatedStamp').textContent = `Updated: ${hh}:${mm} ${ampm} (MST)`;
         document.getElementById('stripUpdatedVal').textContent = `${hh}:${mm} ${ampm}`;
-        showToast('Refreshed demo snapshot timestamp (static fake data)');
+        ProApi.get('/products/' + ProApi.product + '/realtime').then(r => showToast('Demo backend read: solar ' + r.solar_w + ' W, load ' + r.load_w + ' W, grid ' + r.grid_w + ' W'));
       });
 
       const flowModeBtns = document.querySelectorAll('[data-flow-mode]');
@@ -1615,7 +1616,23 @@
       const paramCountSpan = document.getElementById('paramCountSpan');
       const paramCheckboxes = document.querySelectorAll('[data-series]');
 
-      function renderHistory() {
+      let histKey = '';
+      async function renderHistory() {
+        const dt = historyDate.value || '2026-12-11';
+        const key = histRange + '|' + dt;
+        if (key !== histKey) {
+          histKey = key;
+          try {
+            const res = await ProApi.get('/products/' + ProApi.product + '/history?range=' + histRange + '&date=' + dt);
+            if (key !== histKey) return;
+            if (res.series) { for (const id in res.series) if (DAY_SERIES[id]) DAY_SERIES[id].values = res.series[id]; }
+            else if (res.bars) BAR_DATA[histRange] = res.bars;
+          } catch (e) { showToast('Backend error: ' + e.message); }
+        }
+        renderHistoryNow();
+      }
+
+      function renderHistoryNow() {
         paramCountSpan.textContent = activeSeriesIds.length;
         const isBar = histRange === 'MONTH' || histRange === 'YEAR';
 
@@ -2059,5 +2076,8 @@
       updateCollapseAllLabel();
     })();
   </script>
+<script>
+ProApi.get('/products/' + ProApi.product).then(function (p) { var e = document.getElementById('srcVal'); if (e && p.source) e.textContent = p.source; }).catch(function () {});
+</script>
 </body>
 </html>

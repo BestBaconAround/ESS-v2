@@ -13,7 +13,7 @@ export default function ProPage() {
   return (
     <section className="pro-page">
       <h1 className="pro-title">PRO</h1>
-      <p className="pro-lead">Mockups for the Pro portal (beta), made to match what Smart does today. Demo values only. Every write button is switched off, and nothing here is connected to Pro or to a real system.</p>
+      <p className="pro-lead">Mockups for the Pro portal (beta), made to match what Smart does today. Demo values only, served by a small fake backend that runs inside the page (open the DEMO BACKEND button in a mockup to see each call). Reads work. Saving a setting or sending a command is refused with a 403, as in the beta. Nothing is connected to Pro or to a real system.</p>
       <div className="pro-tabs" role="tablist" aria-label="Pro mockups">
         {SCREENS.map((s) => (
           <button key={s.id} type="button" role="tab" aria-selected={s.id === id} className={`pro-tab ${s.id === id ? 'current' : ''}`} onClick={() => setId(s.id)}>

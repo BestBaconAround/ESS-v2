@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Settings — Lion Pro (Beta Prototype)</title>
   <link rel="stylesheet" href="settings.css">
+<script src="mock-api.js"></script>
 </head>
 <!-- HANDOFF NOTE: visual direction only. Only verified keys from settings-keys.md use .field-key; uncaptured fields are marked key: n/a (placeholder) or keys not captured. All write/command buttons are disabled in read-only beta. -->
 <body>
@@ -2201,5 +2202,18 @@
       renderTou();
     })();
   </script>
+<script>
+(async function () {
+  try {
+    var r = await ProApi.get('/products/' + ProApi.product + '/settings');
+    document.querySelectorAll('.field-key').forEach(function (k) {
+      var v = r.values[k.textContent.trim()]; if (v === undefined) return;
+      var t = k.closest('.field-tile') || k.parentElement.parentElement.parentElement;
+      var el = t && t.querySelector('select,input:not([type=button]),textarea'); if (!el) return;
+      if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+    });
+  } catch (e) { /* page keeps its built-in values */ }
+})();
+</script>
 </body>
 </html>
