@@ -100,6 +100,52 @@ export const LOSS_OF_COMMUNICATION_NOTES: NoteSection[] = [
     },
 ]
 
+export const BATTERY_ZERO_AMPS: NotesPage = {
+  title: 'Battery at 0 A or not charging',
+  lead: 'One battery is not moving current while the others are, or a battery is awake but will not charge.',
+  sections: [
+    {
+      id: 'spot-it',
+      heading: 'Spot it',
+      blocks: [
+        {
+          list: [
+            'Open each battery page and look at its current while the system is charging or discharging.',
+            'Every battery should show current. Flag any battery at 0 A while the others move.',
+            'If a battery shows a voltage, its BMS is awake.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'tripped-breaker',
+      heading: 'A battery at 0 A usually means a tripped breaker',
+      blocks: [
+        {
+          list: [
+            'The breaker colour is red when it is live and green when it is tripped. A green breaker is the tripped one.',
+            'Report it as a tripped battery breaker that needs an on-site check, not a software fault.',
+            'If the other batteries are being charged by solar, the grid import or export should add up to what they take. That confirms the battery with 0 A is cut off.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'awake-not-charging',
+      heading: 'A Gen2 battery shows a voltage but will not charge from the inverter',
+      blocks: [
+        {
+          list: [
+            'If the battery status is 3, turn on emergency mode. It should start charging within a minute.',
+            'Emergency mode is Battery Priority on the Settings page. The grid charges the battery and holds it at 100%.',
+            'Use emergency mode for under a week, then turn it back off.',
+          ],
+        },
+      ],
+    },
+  ],
+}
+
 export const TROUBLESHOOTING: NotesPage = {
   title: 'Troubleshooting by problem',
   lead: 'What to check for the problems that come up most often.',
