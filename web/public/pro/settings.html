@@ -1700,6 +1700,10 @@
             <span class="sections-rail__title">SECTIONS</span>
             <button type="button" class="collapse-all-link" id="collapseAllBtn">Collapse all</button>
           </div>
+          <div class="order-bar">
+            <label class="order-edit"><input type="checkbox" id="orderEditToggle"> <span>Edit order</span></label>
+            <button type="button" class="collapse-all-link" id="orderResetBtn" hidden>Reset order</button>
+          </div>
           <ul class="sections-index-list" id="sectionsIndex">
             <li><a href="#sec-basic" class="index-link is-active"><span>Basic Settings</span><span class="index-count">6</span></a></li>
             <li><a href="#sec-battery" class="index-link"><span>Battery Settings</span><span class="index-count">29</span></a></li>
@@ -2213,6 +2217,65 @@
       if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
     });
   } catch (e) { /* page keeps its built-in values */ }
+})();
+</script>
+<script>
+/* Customizable section order: drag a row or use the arrows; saved in this browser only. */
+(function () {
+  var KEY = 'pro-settings-section-order';
+  var list = document.getElementById('sectionsIndex');
+  var stack = document.querySelector('.settings-sections');
+  var toggle = document.getElementById('orderEditToggle');
+  var reset = document.getElementById('orderResetBtn');
+  var defaults = Array.from(list.children).map(function (li) { return li.querySelector('a').getAttribute('href').slice(1); });
+  function apply(order) {
+    order.forEach(function (id) {
+      var li = list.querySelector('a[href="#' + id + '"]').parentNode;
+      list.appendChild(li);
+      var card = document.getElementById(id); if (card) stack.appendChild(card);
+    });
+  }
+  function current() { return Array.from(list.children).map(function (li) { return li.querySelector('a').getAttribute('href').slice(1); }); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(current())); } catch (e) {} refresh(); }
+  function refresh() {
+    var items = Array.from(list.children);
+    items.forEach(function (li, i) {
+      li.querySelector('.ord-up').disabled = i === 0;
+      li.querySelector('.ord-down').disabled = i === items.length - 1;
+    });
+    reset.hidden = !toggle.checked || current().join() === defaults.join();
+  }
+  function move(li, dir) {
+    var ref = dir < 0 ? li.previousElementSibling : li.nextElementSibling;
+    if (!ref) return;
+    if (dir < 0) list.insertBefore(li, ref); else list.insertBefore(ref, li);
+    apply(current()); save();
+    li.querySelector(dir < 0 ? '.ord-up' : '.ord-down').focus();
+  }
+  Array.from(list.children).forEach(function (li) {
+    var name = li.querySelector('span').textContent;
+    li.insertAdjacentHTML('beforeend',
+      '<span class="ord-ctl"><button type="button" class="ord-btn ord-up" aria-label="Move ' + name + ' up">\u25B2</button>' +
+      '<button type="button" class="ord-btn ord-down" aria-label="Move ' + name + ' down">\u25BC</button></span>');
+    li.querySelector('.ord-up').addEventListener('click', function () { move(li, -1); });
+    li.querySelector('.ord-down').addEventListener('click', function () { move(li, 1); });
+    li.addEventListener('dragstart', function (e) { li.classList.add('is-dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', name); });
+    li.addEventListener('dragend', function () { li.classList.remove('is-dragging'); apply(current()); save(); });
+    li.addEventListener('dragover', function (e) {
+      var d = list.querySelector('.is-dragging'); if (!d || d === li) return; e.preventDefault();
+      var r = li.getBoundingClientRect();
+      list.insertBefore(d, e.clientY < r.top + r.height / 2 ? li : li.nextSibling);
+    });
+  });
+  toggle.addEventListener('change', function () {
+    list.classList.toggle('is-editing', toggle.checked);
+    Array.from(list.children).forEach(function (li) { li.draggable = toggle.checked; });
+    refresh();
+  });
+  reset.addEventListener('click', function () { apply(defaults); save(); });
+  list.addEventListener('click', function (e) { if (list.classList.contains('is-editing') && e.target.closest('a')) e.preventDefault(); });
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.length === defaults.length && defaults.every(function (d) { return saved.indexOf(d) > -1; })) apply(saved); } catch (e) {}
+  refresh();
 })();
 </script>
 </body>
