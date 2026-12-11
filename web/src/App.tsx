@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ask, passage as fetchPassage, suggestions as fetchSuggestions, type AnswerResponse, type Passage, type RevisionChoice } from './api'
 import AnswerCard from './AnswerCard'
+import ProPage from './ProPage'
 import TrainingPage from './TrainingPage'
 import { VERSION } from './version'
 
@@ -16,7 +17,7 @@ type Message =
   | { id: number; from: 'error'; text: string }
 
 /** The page on show: the chat, the Training hub (`training`) or one of its pages (`training:<id>`). */
-type View = 'chat' | 'training' | `training:${string}`
+type View = 'chat' | 'pro' | 'training' | `training:${string}`
 
 
 function BoltLogo() {
@@ -107,8 +108,11 @@ export default function App() {
           <button type="button" className={`nav-item ${view === 'chat' ? 'current' : ''}`} onClick={() => go('chat')} aria-current={view === 'chat' ? 'page' : undefined}>
             CHAT
           </button>
-          <button type="button" className={`nav-item ${view !== 'chat' ? 'current' : ''}`} onClick={() => go('training')} aria-current={view !== 'chat' ? 'page' : undefined}>
+          <button type="button" className={`nav-item ${view.startsWith('training') ? 'current' : ''}`} onClick={() => go('training')} aria-current={view.startsWith('training') ? 'page' : undefined}>
             TRAINING
+          </button>
+          <button type="button" className={`nav-item ${view === 'pro' ? 'current' : ''}`} onClick={() => go('pro')} aria-current={view === 'pro' ? 'page' : undefined}>
+            PRO
           </button>
         </nav>
         <div className="topbar-right">
@@ -118,7 +122,13 @@ export default function App() {
         </div>
       </header>
 
-      {view !== 'chat' && (
+      {view === 'pro' && (
+        <main className="main">
+          <ProPage />
+        </main>
+      )}
+
+      {view.startsWith('training') && (
         <main className="main">
           <TrainingPage open={view.startsWith('training:') ? view.slice('training:'.length) : null} rev={rev} onOpen={(id) => go(id ? `training:${id}` : 'training')} />
         </main>

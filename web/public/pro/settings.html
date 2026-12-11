@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Lion Pro (Beta Prototype)</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<!-- HANDOFF NOTE: visual direction only. Only verified keys from settings-keys.md use .field-key; uncaptured fields are marked key: n/a (placeholder) or keys not captured. All write/command buttons are disabled in read-only beta. -->
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="mobile-bar">
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      Menu
+    </button>
+    <span class="brand-name">Lion Pro <span class="brand-badge">Beta</span></span>
+    <a href="compare.html" class="btn btn--sm">Compare</a>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">L</div>
+        <div class="brand-text">
+          <span class="brand-name">Lion Energy</span>
+          <span class="brand-badge">Pro Portal · Beta</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Navigation</div>
+      <nav>
+        <ul class="nav-list">
+          <li>
+            <a href="#workspace" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Workspace
+            </a>
+          </li>
+          <li>
+            <a href="#dashboard" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="#users" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              Users
+            </a>
+          </li>
+          <li>
+            <a href="#organizations" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+              Organizations
+            </a>
+          </li>
+          <li>
+            <a href="product.html" class="nav-link is-active" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+              Products
+            </a>
+          </li>
+          <li>
+            <a href="product.html#sec-alerts" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+              Alerts
+            </a>
+          </li>
+          <li>
+            <a href="#applogs" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+              App logs
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="env-pill"><span class="dot-green"></span> Static Design Prototype</span>
+        <span>Fake data only · Read-only beta</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-area">
+      <header class="page-header">
+        <div class="header-top-row">
+          <div>
+            <div class="breadcrumbs">
+              <span>Products</span>
+              <span aria-hidden="true">/</span>
+              <strong>Sanctuary 2 — Demo Unit</strong>
+              <span aria-hidden="true">/</span>
+              <span>Settings</span>
+            </div>
+            <div class="product-title-row">
+              <h1 class="product-title">Sanctuary 2 — Demo Unit</h1>
+              <span class="mono-tag">SAN-DEMO-0042</span>
+              <span class="status-chip status-chip--online"><span class="dot-green"></span> Online</span>
+            </div>
+            <div class="meta-strip">
+              <span class="mono-tag">Model: Sanctuary 2 (8 kW)</span>
+              <span class="mono-tag">WCM: demo</span>
+              <span class="mono-tag">DSP: demo</span>
+              <span class="mono-tag">ARM: demo</span>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <label class="toggle-control">
+              <input type="checkbox" id="advancedToggle" class="sr-only">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Advanced</span>
+            </label>
+            <button type="button" class="btn" id="asyncSettingsBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+              Async settings (read)
+            </button>
+          </div>
+        </div>
+
+        <nav class="pill-tabs" aria-label="Product sections">
+          <a href="product.html" class="pill-tab">Overview</a>
+          <a href="product.html#sec-history" class="pill-tab">History</a>
+          <a href="compare.html" class="pill-tab">Compare</a>
+          <a href="settings.html" class="pill-tab is-active" aria-current="page">Settings</a>
+          <a href="#compliance" class="pill-tab">Compliance</a>
+          <a href="#wcm" class="pill-tab">WCM</a>
+        </nav>
+      </header>
+
+      <!-- Persistent Read-only Beta Banner -->
+      <div class="readonly-banner" role="note" aria-label="Read-only beta notice">
+        <span class="readonly-banner__left">
+          <span class="dot-amber" aria-hidden="true"></span>
+          <span><strong>READ-ONLY BETA:</strong> All Save, Sync Date/Time, Reset/Clear, Command Request, and Register write buttons are disabled in this preview. Read-only inspection, TOU overlap preview, and READ / READ BATCH / ALERT HISTORY remain interactive.</span>
+        </span>
+        <span class="mono-tag">Demo settings · SAN-DEMO-0042</span>
+      </div>
+
+      <main class="settings-layout" id="main-content">
+        <!-- Left/Main Stack of 10 Section Cards (Register Commands at #10 / very bottom) -->
+        <div class="settings-sections">
+
+          <!-- 1. BASIC SETTINGS -->
+          <section class="section-card" id="sec-basic" data-section="Basic Settings">
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <h2 class="section-title">Basic Settings</h2>
+                <span class="tag tag--neutral">6 fields</span>
+              </button>
+              <div class="section-header-right">
+                <span class="unsaved-pill">Local edits (read-only)</span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="card-save-btn" data-save-card="sec-basic" disabled aria-disabled="true" title="Read-only beta" aria-label="Save Basic Settings (disabled in read-only beta)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                    Save
+                  </button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="section-card__body">
+              <div class="field-grid">
+                <div class="field-tile field-tile--span2">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-sys-dt">System Date / Time</label>
+                      <span class="field-key-placeholder">key: n/a (placeholder)</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for System Date and Time">i</button>
+                      <div class="info-popover" role="tooltip">Inverter real-time clock used for Time of Use schedules and event logs. Sync Date/Time writes to the settings shadow and is disabled in read-only beta.</div>
+                    </div>
+                  </div>
+                  <div class="input-row">
+                    <input type="datetime-local" id="f-sys-dt" class="field-input" value="2026-12-11T11:30" style="font-family:var(--font-mono);color-scheme:dark;">
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--primary btn--sm" id="syncTimeBtn" disabled aria-disabled="true" title="Read-only beta">Sync Date/Time</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-arc">ARC Setup</label>
+                      <span class="field-key">arc_setup</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for ARC Setup">i</button>
+                      <div class="info-popover" role="tooltip">DC arc-fault circuit interrupter (AFCI) detection for PV inputs. Keep Enabled unless troubleshooting with engineering.</div>
+                    </div>
+                  </div>
+                  <select id="f-arc" class="field-select">
+                    <option value="enabled" selected>Enabled</option>
+                    <option value="disabled">Disabled</option>
+                  </select>
+                </div>
+
+                <div class="field-tile field-tile--danger">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-onoff">On / Off Button</label>
+                      <span class="field-key">btn_en</span>
+                    </div>
+                    <span class="tag tag--danger">Disruptive</span>
+                  </div>
+                  <div class="input-row">
+                    <select id="f-onoff" class="field-select" data-disruptive="Inverter Power On/Off">
+                      <option value="on" selected>On (Normal Run)</option>
+                      <option value="off">Off (Standby / Shutdown)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-tile field-tile--danger">
+                  <div class="field-head">
+                    <div>
+                      <span class="field-label">Factory Reset</span>
+                      <span class="field-key">fact_rst</span>
+                    </div>
+                    <span class="tag tag--danger">Disruptive</span>
+                  </div>
+                  <div class="input-row">
+                    <span class="tip-wrap" tabindex="0" style="width:100%;">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" disabled aria-disabled="true" title="Read-only beta">Reset to Factory</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="field-tile field-tile--danger">
+                  <div class="field-head">
+                    <div>
+                      <span class="field-label">Clear History</span>
+                      <span class="field-key">clear_hist</span>
+                    </div>
+                    <span class="tag tag--danger">Disruptive</span>
+                  </div>
+                  <div class="input-row">
+                    <span class="tip-wrap" tabindex="0" style="width:100%;">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" disabled aria-disabled="true" title="Read-only beta">Clear History</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="field-tile field-tile--danger">
+                  <div class="field-head">
+                    <div>
+                      <span class="field-label">Clear Alert History</span>
+                      <span class="field-key">clear_alert_hist</span>
+                    </div>
+                    <span class="tag tag--danger">Disruptive</span>
+                  </div>
+                  <div class="input-row">
+                    <span class="tip-wrap" tabindex="0" style="width:100%;">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" disabled aria-disabled="true" title="Read-only beta">Clear Alerts</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="field-tile field-tile--danger">
+                  <div class="field-head">
+                    <div>
+                      <span class="field-label">Clear ARC Alarm</span>
+                      <span class="field-key">clear_arc</span>
+                    </div>
+                    <span class="tag tag--danger">Disruptive</span>
+                  </div>
+                  <div class="input-row">
+                    <span class="tip-wrap" tabindex="0" style="width:100%;">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" disabled aria-disabled="true" title="Read-only beta">Clear ARC</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="subset-note">
+                <span>All 6 real Pro Basic Settings keys shown (<code>fact_rst</code>, <code>arc_setup</code>, <code>clear_hist</code>, <code>clear_alert_hist</code>, <code>clear_arc</code>, <code>btn_en</code>) plus System Date/Time placeholder.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. BATTERY SETTINGS -->
+          <section class="section-card" id="sec-battery" data-section="Battery Settings">
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <h2 class="section-title">Battery Settings</h2>
+                <span class="tag tag--neutral">29 fields</span>
+              </button>
+              <div class="section-header-right">
+                <span class="unsaved-pill">Local edits (read-only)</span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="card-save-btn" data-save-card="sec-battery" disabled aria-disabled="true" title="Read-only beta" aria-label="Save Battery Settings (disabled in read-only beta)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                    Save
+                  </button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="section-card__body">
+              <div class="field-grid">
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-bat-type">Battery Type</label>
+                      <span class="field-key">bat_type</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Battery Type">i</button>
+                      <div class="info-popover" role="tooltip">Select Lithium for closed-loop BMS communication (CAN / RS-485).</div>
+                    </div>
+                  </div>
+                  <select id="f-bat-type" class="field-select">
+                    <option selected>Lithium</option>
+                    <option>Lead Acid</option>
+                    <option>No Battery</option>
+                  </select>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-chg-i">Max Charge Current</label>
+                      <span class="field-key">bat_ch_i_max</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Max Charge Current">i</button>
+                      <div class="info-popover" role="tooltip">Inverter max charge current (single inverter) or total system charge current in parallel configurations.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-chg-i" class="field-input" value="150" min="0" max="200">
+                    <span class="input-unit">A</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-dis-i">Max Discharge Current</label>
+                      <span class="field-key">bat_dch_i_max</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Max Discharge Current">i</button>
+                      <div class="info-popover" role="tooltip">Maximum continuous battery discharge current permitted by inverter.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-dis-i" class="field-input" value="150" min="0" max="200">
+                    <span class="input-unit">A</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-ongrid-dod">On-Grid DoD</label>
+                      <span class="field-key">bat_dod</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for On-Grid DoD">i</button>
+                      <div class="info-popover" role="tooltip">Depth of discharge while grid-tied. 90 % DoD = 10 % SoC floor. Should be &le; Off-Grid DoD.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-ongrid-dod" class="field-input" value="90" min="10" max="95">
+                    <span class="input-unit">%</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-offgrid-dod">Off-Grid DoD</label>
+                      <span class="field-key">bat_og_dod</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Off-Grid DoD">i</button>
+                      <div class="info-popover" role="tooltip">Depth of discharge during grid outage before inverter stops discharging battery.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-offgrid-dod" class="field-input" value="90" min="10" max="95">
+                    <span class="input-unit">%</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-restart-soc">Off-Grid Restart %</label>
+                      <span class="field-key">bat_og_rst_pc</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Off-Grid Restart Percent">i</button>
+                      <div class="info-popover" role="tooltip">SoC threshold required to resume AC backup output after low-battery shutdown.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-restart-soc" class="field-input" value="10" min="5" max="50">
+                    <span class="input-unit">%</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-chg-v">Charging Voltage</label>
+                      <span class="field-key">bat_ch_v_max</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Charging Voltage">i</button>
+                      <div class="info-popover" role="tooltip">Bulk/absorption target voltage (default 55.8 V, 0.1 V register scaling). Ignored when CAN BMS overrides.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-chg-v" class="field-input" value="55.8" step="0.1" min="48" max="58">
+                    <span class="input-unit">V</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-bms-proto">BMS Protocol</label>
+                      <span class="field-key">bms_proto</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for BMS Protocol">i</button>
+                      <div class="info-popover" role="tooltip">Closed-loop BMS protocol ID (physical bus type is configured via bat_com_type in Advanced Settings).</div>
+                    </div>
+                  </div>
+                  <select id="f-bms-proto" class="field-select">
+                    <option selected>Lion Energy BMS (default)</option>
+                    <option>Protocol 1 (Standard)</option>
+                    <option>Protocol 2 (Alternate)</option>
+                  </select>
+                </div>
+
+                <!-- Advanced-only battery fields -->
+                <div class="field-tile is-advanced-only">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-cell-max">Cell Max Voltage</label>
+                      <span class="field-key">bat_cell_v_max</span>
+                    </div>
+                    <span class="tag tag--adv">ADV</span>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-cell-max" class="field-input" value="3640" step="10">
+                    <span class="input-unit">mV</span>
+                  </div>
+                </div>
+
+                <div class="field-tile is-advanced-only">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-cell-delta">Cell Delta Lockout</label>
+                      <span class="field-key">cell_v_delta</span>
+                    </div>
+                    <span class="tag tag--adv">ADV</span>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-cell-delta" class="field-input" value="1000" step="50">
+                    <span class="input-unit">mV</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subset-note">
+                <span>Representative subset shown in prototype (8 core + 2 Advanced fields out of 29 total Battery Settings).</span>
+                <span>Toggle <strong>Advanced</strong> in header to reveal installer fields.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. SYSTEM WORK MODE (WITH 6 TIME OF USE SLOTS + 24H TIMELINE INSIDE) -->
+          <section class="section-card" id="sec-workmode" data-section="System Work Mode">
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <h2 class="section-title">System Work Mode</h2>
+                <span class="tag tag--neutral">8 fields + 43 TOU keys</span>
+              </button>
+              <div class="section-header-right">
+                <span class="unsaved-pill">Local edits (read-only)</span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="card-save-btn" data-save-card="sec-workmode" disabled aria-disabled="true" title="Read-only beta" aria-label="Save System Work Mode (disabled in read-only beta)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                    Save
+                  </button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="section-card__body">
+              <div class="field-grid">
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-work-mode">Work Mode</label>
+                      <span class="field-key">sys_work_md</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Work Mode">i</button>
+                      <div class="info-popover" role="tooltip">1 Sell First, 2 Limit Grid Consumption (default SBU), 3 Zero Export.</div>
+                    </div>
+                  </div>
+                  <select id="f-work-mode" class="field-select">
+                    <option>Sell First</option>
+                    <option selected>Limit Grid Consumption</option>
+                    <option>Zero Export</option>
+                  </select>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-grid-sell">Grid Selling</label>
+                      <span class="field-key">grid_sell</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Grid Selling">i</button>
+                      <div class="info-popover" role="tooltip">Allow surplus DC solar export to grid. Note: register is inverted (0 = allow sell-back) and does not stop AC-coupled solar on generator port.</div>
+                    </div>
+                  </div>
+                  <select id="f-grid-sell" class="field-select">
+                    <option selected>Disabled (raw 1)</option>
+                    <option>Enabled (raw 0)</option>
+                  </select>
+                  <span class="field-warn-note">Register inverted: 0 = allow sell-back</span>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-ct-lim">CT Limit Power</label>
+                      <span class="field-key">ct_lim_w</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for CT Limit Power">i</button>
+                      <div class="info-popover" role="tooltip">CT export/import limit threshold in watts (CT Ratio <code>ct_rat</code> is in Advanced Settings).</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-ct-lim" class="field-input" value="0" step="100">
+                    <span class="input-unit">W</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-peak-shave">Peak Shave Limit</label>
+                      <span class="field-key">pk_shv_w</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Peak Shave Limit">i</button>
+                      <div class="info-popover" role="tooltip">Maximum grid import power before battery assists loads (in watts).</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-peak-shave" class="field-input" value="8000" step="100">
+                    <span class="input-unit">W</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TIME OF USE (6 SLOTS + 24H TIMELINE STRIP, 12-HOUR PICKERS) -->
+              <div class="tou-panel" aria-labelledby="touHeading">
+                <div class="tou-header">
+                  <div class="tou-title-group">
+                    <h3 class="tou-title" id="touHeading">Time of Use Schedule (6 Slots · 12-hour pickers)</h3>
+                    <span class="field-hint" style="margin:0;">43 keys: <code>tou_1..6_{st,end,w,soc,grid_ch,gen_ch}</code> + <code>tou_{sun..sat}</code></span>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn--sm" id="touSimulateIssueBtn">Show Overlap &amp; Gap Example</button>
+                    <button type="button" class="btn btn--sm btn--primary" id="touAutoFixBtn">Preview Fixed Schedule</button>
+                  </div>
+                </div>
+
+                <div class="tou-days" aria-label="TOU enabled days of week">
+                  <button type="button" class="day-pill" data-day="tou_sun" title="Key: tou_sun">Sun</button>
+                  <button type="button" class="day-pill" data-day="tou_mon" title="Key: tou_mon">Mon</button>
+                  <button type="button" class="day-pill" data-day="tou_tue" title="Key: tou_tue">Tue</button>
+                  <button type="button" class="day-pill" data-day="tou_wed" title="Key: tou_wed">Wed</button>
+                  <button type="button" class="day-pill" data-day="tou_thu" title="Key: tou_thu">Thu</button>
+                  <button type="button" class="day-pill" data-day="tou_fri" title="Key: tou_fri">Fri</button>
+                  <button type="button" class="day-pill" data-day="tou_sat" title="Key: tou_sat">Sat</button>
+                </div>
+
+                <!-- Live Overlap / Gap Validation Status -->
+                <div id="touBanner" class="tou-status-banner tou-status-banner--warn" role="status" aria-live="polite"></div>
+
+                <!-- 24-Hour Timeline Strip -->
+                <div class="timeline-card">
+                  <div class="timeline-track" id="touTimelineTrack" aria-label="24-hour Time of Use visual timeline"></div>
+                  <div class="timeline-axis" aria-hidden="true">
+                    <span>12 AM</span>
+                    <span>3 AM</span>
+                    <span>6 AM</span>
+                    <span>9 AM</span>
+                    <span>12 PM</span>
+                    <span>3 PM</span>
+                    <span>6 PM</span>
+                    <span>9 PM</span>
+                    <span>12 AM</span>
+                  </div>
+                  <div class="timeline-legend">
+                    <span class="legend-key"><span class="legend-box" style="background:var(--slot-1)"></span> Slot 1–6 active window</span>
+                    <span class="legend-key"><span class="legend-box legend-box--overlap"></span> Overlap (blocks Save — must be &ge; 1 min apart)</span>
+                    <span class="legend-key"><span class="legend-box legend-box--gap"></span> Uncovered gap</span>
+                  </div>
+                </div>
+
+                <!-- 6-Slot Editor Table (12-hour hh:mm AM/PM pickers) -->
+                <div class="tou-table-wrap">
+                  <table class="tou-table">
+                    <thead>
+                      <tr>
+                        <th>Slot</th>
+                        <th>Start (12h)</th>
+                        <th>End (12h)</th>
+                        <th>Discharge Power (W)</th>
+                        <th>Target SoC (%)</th>
+                        <th>Grid Charge</th>
+                        <th>Gen Charge</th>
+                      </tr>
+                    </thead>
+                    <tbody id="touTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. GRID SETTINGS -->
+          <section class="section-card" id="sec-grid" data-section="Grid Settings">
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <h2 class="section-title">Grid Settings</h2>
+                <span class="tag tag--neutral">13 fields</span>
+              </button>
+              <div class="section-header-right">
+                <span class="unsaved-pill">Local edits (read-only)</span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="card-save-btn" data-save-card="sec-grid" disabled aria-disabled="true" title="Read-only beta" aria-label="Save Grid Settings (disabled in read-only beta)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                    Save
+                  </button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="section-card__body">
+              <div class="field-grid">
+                <div class="field-tile field-tile--danger">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-grid-std">Grid Standard</label>
+                      <span class="field-key">grid_std</span>
+                    </div>
+                    <span class="tag tag--danger">Disruptive</span>
+                  </div>
+                  <select id="f-grid-std" class="field-select" data-disruptive="Change Grid Standard">
+                    <option selected>IEEE 1547-2018 (US)</option>
+                    <option>Rule 21 (CA)</option>
+                    <option>HECO Rule 14H (HI)</option>
+                  </select>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gv-min">Grid Voltage Min</label>
+                      <span class="field-key">grid_v_min</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Grid Voltage Min">i</button>
+                      <div class="info-popover" role="tooltip">Lower line-to-line voltage disconnect threshold (0.1 V register scale).</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gv-min" class="field-input" value="211.2" step="0.1">
+                    <span class="input-unit">V</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gv-max">Grid Voltage Max</label>
+                      <span class="field-key">grid_v_max</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Grid Voltage Max">i</button>
+                      <div class="info-popover" role="tooltip">Upper line-to-line voltage disconnect threshold (0.1 V register scale).</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gv-max" class="field-input" value="264.0" step="0.1">
+                    <span class="input-unit">V</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gf-min">Grid Frequency Min</label>
+                      <span class="field-key">grid_f_min</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Grid Frequency Min">i</button>
+                      <div class="info-popover" role="tooltip">Minimum grid frequency before disconnect (0.01 Hz register scale).</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gf-min" class="field-input" value="58.50" step="0.05">
+                    <span class="input-unit">Hz</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gf-max">Grid Frequency Max</label>
+                      <span class="field-key">grid_f_max</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Grid Frequency Max">i</button>
+                      <div class="info-popover" role="tooltip">Maximum grid frequency before disconnect (0.01 Hz register scale).</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gf-max" class="field-input" value="61.20" step="0.05">
+                    <span class="input-unit">Hz</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-grid-reconn">Reconnect Time</label>
+                      <span class="field-key-placeholder">key: n/a (placeholder)</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Reconnect Time">i</button>
+                      <div class="info-popover" role="tooltip">Qualification delay in seconds before reconnecting after grid returns within limits.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-grid-reconn" class="field-input" value="300" step="10">
+                    <span class="input-unit">s</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. GENERATOR SETTINGS (17 fields; 4 acc_* keys are in Solar Settings only) -->
+          <section class="section-card" id="sec-generator" data-section="Generator Settings">
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <h2 class="section-title">Generator Settings</h2>
+                <span class="tag tag--neutral">17 fields</span>
+              </button>
+              <div class="section-header-right">
+                <span class="unsaved-pill">Local edits (read-only)</span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="card-save-btn" data-save-card="sec-generator" disabled aria-disabled="true" title="Read-only beta" aria-label="Save Generator Settings (disabled in read-only beta)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                    Save
+                  </button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="section-card__body">
+              <div class="field-grid">
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gen-auto">Auto Start</label>
+                      <span class="field-key">gen_en</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Generator Auto Start">i</button>
+                      <div class="info-popover" role="tooltip">When enabled, inverter closes 2-wire dry contact off-grid when SoC drops to Start Percent.</div>
+                    </div>
+                  </div>
+                  <select id="f-gen-auto" class="field-select">
+                    <option selected>Enabled</option>
+                    <option>Disabled (Manual)</option>
+                  </select>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gen-start">Start Percent</label>
+                      <span class="field-key">gen_st_pc</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Generator Start Percent">i</button>
+                      <div class="info-popover" role="tooltip">Off-grid battery SoC threshold that commands the generator to start.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gen-start" class="field-input" value="20" min="5" max="90">
+                    <span class="input-unit">%</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gen-stop">Stop Percent</label>
+                      <span class="field-key">gen_end_pc</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Generator Stop Percent">i</button>
+                      <div class="info-popover" role="tooltip">SoC target where generator stops. Note: Charge Priority SoC or duty-cycle stop may stop earlier.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gen-stop" class="field-input" value="80" min="15" max="100">
+                    <span class="input-unit">%</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gen-pwr">Generator Power</label>
+                      <span class="field-key">gen_w</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Generator Power">i</button>
+                      <div class="info-popover" role="tooltip">Set slightly below generator's real continuous rating (never peak rating) to avoid bogging down.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gen-pwr" class="field-input" value="7500" step="100">
+                    <span class="input-unit">W</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gen-chgi">Battery Charge Current</label>
+                      <span class="field-key">gen_ch_i</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Generator Charge Current">i</button>
+                      <div class="info-popover" role="tooltip">Starting point: ~half of generator rating (e.g. 8 kW gen &rarr; 4000 W / 51.8 V &approx; 77 A).</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gen-chgi" class="field-input" value="75" min="0" max="180">
+                    <span class="input-unit">A</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gen-prio">Charge Priority SoC</label>
+                      <span class="field-key">gen_pri_pc</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Charge Priority SoC">i</button>
+                      <div class="info-popover" role="tooltip">If solar is active (MPPT &gt; 120 V DC), generator stops once SoC exceeds this percent (reg 0x3469).</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gen-prio" class="field-input" value="50" min="10" max="100">
+                    <span class="input-unit">%</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gen-warm">Warmup Time</label>
+                      <span class="field-key">gen_warm_tm</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Warmup Time">i</button>
+                      <div class="info-popover" role="tooltip">Delay in seconds after generator starts before inverter closes relay and draws load.</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gen-warm" class="field-input" value="60" min="0" max="300">
+                    <span class="input-unit">s</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gen-chgen">Charge from Generator</label>
+                      <span class="field-key">gen_ch</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Charge from Generator">i</button>
+                      <div class="info-popover" role="tooltip">Recommended Enabled so generator recharges battery while running.</div>
+                    </div>
+                  </div>
+                  <select id="f-gen-chgen" class="field-select">
+                    <option selected>Enabled</option>
+                    <option>Disabled</option>
+                  </select>
+                </div>
+              </div>
+              <div class="subset-note">
+                <span>Representative subset shown (8 of 17 Generator keys). The 4 AC-port <code>acc_*</code> keys are grouped under Solar Settings only (not duplicated here).</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. SOLAR SETTINGS (4 acc_* keys ONLY) -->
+          <section class="section-card" id="sec-solar" data-section="Solar Settings">
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <h2 class="section-title">Solar Settings</h2>
+                <span class="tag tag--neutral">4 fields (AC Port)</span>
+              </button>
+              <div class="section-header-right">
+                <span class="unsaved-pill">Local edits (read-only)</span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="card-save-btn" data-save-card="sec-solar" disabled aria-disabled="true" title="Read-only beta" aria-label="Save Solar Settings (disabled in read-only beta)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                    Save
+                  </button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="section-card__body">
+              <div class="field-grid">
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-ac-port">AC Port Mode</label>
+                      <span class="field-key">acc_port_sel</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for AC Port Mode">i</button>
+                      <div class="info-popover" role="tooltip">Configures the GEN/AUX port (0 = Disable, 1 = Load 2, 2 = Generator / AC-Coupled).</div>
+                    </div>
+                  </div>
+                  <select id="f-ac-port" class="field-select">
+                    <option value="0">0 — Disable</option>
+                    <option value="1">1 — Load 2</option>
+                    <option value="2" selected>2 — Generator / AC Coupled</option>
+                  </select>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-ac-off-soc">AC Solar Disable SoC</label>
+                      <span class="field-key">acc_chg_dsbl_soc</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for AC Solar Disable SoC">i</button>
+                      <div class="info-popover" role="tooltip">Frequency-shifts / curtails AC-coupled solar charging off-grid above this SoC (default 85 %).</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-ac-off-soc" class="field-input" value="85" min="50" max="100">
+                    <span class="input-unit">%</span>
+                  </div>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-acc-resp">AC Coupled Response</label>
+                      <span class="field-key">acc_resp_ce</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for AC Coupled Response">i</button>
+                      <div class="info-popover" role="tooltip">AC-coupled microinverter response / curtailment enable on the accessory port.</div>
+                    </div>
+                  </div>
+                  <select id="f-acc-resp" class="field-select">
+                    <option selected>Enabled</option>
+                    <option>Disabled</option>
+                  </select>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-acc-trip-f">AC Coupled Trip Frequency</label>
+                      <span class="field-key">acc_trip_f</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for AC Coupled Trip Frequency">i</button>
+                      <div class="info-popover" role="tooltip">Off-grid frequency shift target used to curtail AC-coupled solar inverters (0.01 Hz register scale).</div>
+                    </div>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-acc-trip-f" class="field-input" value="62.00" step="0.05" min="60.00" max="65.00">
+                    <span class="input-unit">Hz</span>
+                  </div>
+                </div>
+              </div>
+              <div class="subset-note">
+                <span>Contains all 4 <code>acc_*</code> keys (<code>acc_port_sel</code>, <code>acc_chg_dsbl_soc</code>, <code>acc_resp_ce</code>, <code>acc_trip_f</code>). PV Input Type (<code>pv_inp_type</code>) and Solar Charge Only (<code>grid_only_pv_chg</code>) are in Advanced Settings.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. ADVANCED SETTINGS (29 fields, including ct_rat, pv_inp_type, grid_only_pv_chg) -->
+          <section class="section-card" id="sec-advanced" data-section="Advanced Settings">
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <h2 class="section-title">Advanced Settings</h2>
+                <span class="tag tag--neutral">29 fields</span>
+              </button>
+              <div class="section-header-right">
+                <span class="unsaved-pill">Local edits (read-only)</span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="card-save-btn" data-save-card="sec-advanced" disabled aria-disabled="true" title="Read-only beta" aria-label="Save Advanced Settings (disabled in read-only beta)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                    Save
+                  </button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="section-card__body">
+              <div class="field-grid">
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-ct-ratio">CT Ratio</label>
+                      <span class="field-key">ct_rat</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for CT Ratio">i</button>
+                      <div class="info-popover" role="tooltip">1000:1 (90A/90mA, Gen2 rev1/2) or 2000:1 (200A/100mA, Gen2 rev3/4 &amp; Gen3). Wrong ratio causes erroneous grid power.</div>
+                    </div>
+                  </div>
+                  <select id="f-ct-ratio" class="field-select">
+                    <option>1000:1 (90A / 90mA)</option>
+                    <option selected>2000:1 (200A / 100mA)</option>
+                  </select>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-mppt-mode">PV Input Type</label>
+                      <span class="field-key">pv_inp_type</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for PV Input Type">i</button>
+                      <div class="info-popover" role="tooltip">4 PV input modes per register map (Independent, Parallel, Constant Voltage, or Mode 3).</div>
+                    </div>
+                  </div>
+                  <select id="f-mppt-mode" class="field-select">
+                    <option value="0" selected>0 — Independent (PV 1–4)</option>
+                    <option value="1">1 — Parallel Combined</option>
+                    <option value="2">2 — Constant Voltage</option>
+                    <option value="3">3 — External / Mode 3</option>
+                  </select>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-solar-only">Solar Charge Only</label>
+                      <span class="field-key">grid_only_pv_chg</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Solar Charge Only">i</button>
+                      <div class="info-popover" role="tooltip">Blocks grid and generator battery charging; limits solar to &lt;500 W while generator runs.</div>
+                    </div>
+                  </div>
+                  <select id="f-solar-only" class="field-select">
+                    <option selected>Disabled</option>
+                    <option>Enabled</option>
+                  </select>
+                </div>
+
+                <div class="field-tile">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-bat-com">Battery Comm Type</label>
+                      <span class="field-key">bat_com_type</span>
+                    </div>
+                    <div class="info-wrap">
+                      <button type="button" class="info-btn" aria-label="Help for Battery Comm Type">i</button>
+                      <div class="info-popover" role="tooltip">Physical BMS communication interface (CAN or RS-485).</div>
+                    </div>
+                  </div>
+                  <select id="f-bat-com" class="field-select">
+                    <option selected>CAN</option>
+                    <option>RS-485</option>
+                  </select>
+                </div>
+
+                <div class="switch-tile">
+                  <div class="switch-tile__meta">
+                    <span class="field-label">Anti-Islanding</span>
+                    <span class="field-key">grid_island</span>
+                  </div>
+                  <label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
+                </div>
+
+                <div class="switch-tile">
+                  <div class="switch-tile__meta">
+                    <span class="field-label">Battery Priority (Emergency)</span>
+                    <span class="field-key">grid_bat_pri</span>
+                  </div>
+                  <label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+                </div>
+
+                <div class="switch-tile">
+                  <div class="switch-tile__meta">
+                    <span class="field-label">Backup Output Enable</span>
+                    <span class="field-key">backup_en</span>
+                  </div>
+                  <label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
+                </div>
+
+                <div class="switch-tile">
+                  <div class="switch-tile__meta">
+                    <span class="field-label">Grid TOU Enable</span>
+                    <span class="field-key">grid_tou_en</span>
+                  </div>
+                  <label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
+                </div>
+
+                <div class="switch-tile is-advanced-only">
+                  <div class="switch-tile__meta">
+                    <span class="field-label">CT Reverse Connection L1</span>
+                    <span class="field-key-placeholder">key: n/a (placeholder)</span>
+                  </div>
+                  <label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+                </div>
+
+                <div class="switch-tile is-advanced-only">
+                  <div class="switch-tile__meta">
+                    <span class="field-label">CT Reverse Connection L2</span>
+                    <span class="field-key-placeholder">key: n/a (placeholder)</span>
+                  </div>
+                  <label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+                </div>
+
+                <div class="switch-tile is-advanced-only">
+                  <div class="switch-tile__meta">
+                    <span class="field-label">CT L1 / L2 Swap</span>
+                    <span class="field-key-placeholder">key: n/a (placeholder)</span>
+                  </div>
+                  <label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+                </div>
+
+                <div class="field-tile is-advanced-only">
+                  <div class="field-head">
+                    <div>
+                      <label class="field-label" for="f-gen-lf">Gen Low Freq Trip</label>
+                      <span class="field-key-placeholder">key: n/a (placeholder)</span>
+                    </div>
+                    <span class="tag tag--adv">ADV</span>
+                  </div>
+                  <div class="input-with-unit">
+                    <input type="number" id="f-gen-lf" class="field-input" value="55.00" step="0.05">
+                    <span class="input-unit">Hz</span>
+                  </div>
+                </div>
+              </div>
+              <div class="subset-note">
+                <span>Showing 8 core real keys (including <code>ct_rat</code>, <code>pv_inp_type</code>, <code>grid_only_pv_chg</code>) out of 29 total Advanced fields. Toggle <strong>Advanced</strong> to view uncaptured placeholder items.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. COMMAND REQUESTS (EXACT 16 PRO COMMANDS IN 4 GROUPS, ALL DISABLED IN BETA) -->
+          <section class="section-card section-card--danger" id="sec-commands" data-section="Command Requests">
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <h2 class="section-title">Command Requests</h2>
+                <span class="tag tag--danger">16 Pro Commands · Disabled in Beta</span>
+              </button>
+              <div class="section-header-right">
+                <button type="button" class="btn btn--sm" id="previewDisruptiveBtn">Preview Disruptive Modal</button>
+                <button type="button" class="btn btn--sm" id="previewIrreversibleBtn">Preview Irreversible Modal</button>
+              </div>
+            </div>
+
+            <div class="section-card__body">
+              <div class="danger-banner" role="note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg>
+                <div>
+                  <strong>Read-only beta:</strong> All 16 Pro product-page command buttons below are disabled. Tags match Pro's exact severity inventory: <strong>Disruptive</strong> requires acknowledgement; <strong>Set HECO Settings</strong> is <strong>Irreversible</strong> (requires typing <code>CONFIRM</code>). Use the Preview buttons above to inspect the non-submitting confirmation dialog.
+                </div>
+              </div>
+
+              <!-- Group 1: Battery (2) -->
+              <div class="cmd-group">
+                <h3 class="cmd-group__title">Battery <span class="tag tag--neutral">2</span></h3>
+                <div class="command-grid">
+                  <div class="command-tile command-tile--neutral">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Activate Battery</span>
+                        <span class="tag tag--neutral">Standard</span>
+                      </div>
+                      <p class="command-tile__desc">Applies ~48.5 V wake pulse to battery port to recover a sleeping BMS.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--sm" style="width:100%;" data-cmd="Activate Battery" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Reset BMS SOC</span>
+                        <span class="tag tag--danger">Disruptive</span>
+                      </div>
+                      <p class="command-tile__desc">Resets BMS state-of-charge coulomb counter (<code>RST BMS SOC</code>).</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" data-cmd="Reset BMS SOC" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group 2: Communicator (6) -->
+              <div class="cmd-group">
+                <h3 class="cmd-group__title">Communicator <span class="tag tag--neutral">6</span></h3>
+                <div class="command-grid">
+                  <div class="command-tile command-tile--neutral">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Sync Time</span>
+                        <span class="tag tag--neutral">Write</span>
+                      </div>
+                      <p class="command-tile__desc">Synchronizes communicator clock with server time (treated as a write).</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--sm" style="width:100%;" data-cmd="Sync Time" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile command-tile--neutral">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Sync Date &amp; Time</span>
+                        <span class="tag tag--neutral">Write</span>
+                      </div>
+                      <p class="command-tile__desc">Writes local date/time to the settings shadow; treat as a write.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--sm" style="width:100%;" data-cmd="Sync Date &amp; Time" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile command-tile--neutral">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Activate Communicator Bluetooth</span>
+                        <span class="tag tag--neutral">Standard</span>
+                      </div>
+                      <p class="command-tile__desc">Enables local Bluetooth pairing window on the WCM communicator.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--sm" style="width:100%;" data-cmd="Activate Communicator Bluetooth" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile command-tile--neutral">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">CT Self Test</span>
+                        <span class="tag tag--neutral">Standard</span>
+                      </div>
+                      <p class="command-tile__desc">Runs automated CT polarity check. Requires on-grid operation and SoC &le; 98 % per field notes.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--sm" style="width:100%;" data-cmd="CT Self Test" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile command-tile--neutral">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Alert History</span>
+                        <span class="tag tag--neutral">Read</span>
+                      </div>
+                      <p class="command-tile__desc">Reads stored inverter/communicator alert history buffer (also runnable in Register Commands below).</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--sm" style="width:100%;" data-cmd="Alert History" data-severity="read" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Reset Communicator</span>
+                        <span class="tag tag--danger">Disruptive</span>
+                      </div>
+                      <p class="command-tile__desc">Reboots the WCM telemetry module; portal data pauses for ~2 minutes.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" data-cmd="Reset Communicator" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group 3: Inverter (4) -->
+              <div class="cmd-group">
+                <h3 class="cmd-group__title">Inverter <span class="tag tag--neutral">4</span></h3>
+                <div class="command-grid">
+                  <div class="command-tile">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Reset Inverter</span>
+                        <span class="tag tag--danger">Disruptive</span>
+                      </div>
+                      <p class="command-tile__desc">Reboots inverter controller; backup loads may briefly lose power during restart.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" data-cmd="Reset Inverter" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Set Default Settings</span>
+                        <span class="tag tag--danger">Disruptive</span>
+                      </div>
+                      <p class="command-tile__desc">Restores default TOU, battery, grid, and generator settings; requires re-applying custom site settings.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" data-cmd="Set Default Settings" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Set HECO Settings</span>
+                        <span class="tag tag--irreversible">Irreversible</span>
+                      </div>
+                      <p class="command-tile__desc">Applies Hawaii Electric (HECO Rule 14H) grid profile; irreversible overwrite of compliance registers.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" data-cmd="Set HECO Settings" data-severity="Irreversible" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Texas Grid Standard</span>
+                        <span class="tag tag--danger">Disruptive</span>
+                      </div>
+                      <p class="command-tile__desc">Applies Texas grid standard profile (<code>TX GRID STD</code>); momentarily drops grid sync.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" data-cmd="Texas Grid Standard" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group 4: Registers (4) -->
+              <div class="cmd-group">
+                <h3 class="cmd-group__title">Registers <span class="tag tag--neutral">4</span></h3>
+                <div class="command-grid">
+                  <div class="command-tile command-tile--neutral">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Read Registers</span>
+                        <span class="tag tag--neutral">Read</span>
+                      </div>
+                      <p class="command-tile__desc">Reads a Modbus holding register address (interactive in Register Commands below).</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--sm" style="width:100%;" data-cmd="Read Registers" data-severity="read" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Write Registers</span>
+                        <span class="tag tag--danger">Disruptive</span>
+                      </div>
+                      <p class="command-tile__desc">Writes a single raw Modbus register directly, bypassing UI validation.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" data-cmd="Write Registers" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile command-tile--neutral">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Read Register Batch</span>
+                        <span class="tag tag--neutral">Read</span>
+                      </div>
+                      <p class="command-tile__desc">Reads a contiguous block of Modbus holding registers (interactive below).</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--sm" style="width:100%;" data-cmd="Read Register Batch" data-severity="read" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+
+                  <div class="command-tile">
+                    <div class="command-tile__top">
+                      <div class="command-tile__head">
+                        <span class="command-tile__name">Write Register Batch</span>
+                        <span class="tag tag--danger">Disruptive</span>
+                      </div>
+                      <p class="command-tile__desc">Writes multiple contiguous Modbus registers at once; may leave portal shadow out of sync.</p>
+                    </div>
+                    <span class="tip-wrap" tabindex="0">
+                      <button type="button" class="btn btn--danger btn--sm" style="width:100%;" data-cmd="Write Register Batch" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
+                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 9. CTC SETTINGS & COMMUNICATOR SETTINGS (keys not captured) -->
+          <section class="section-card" id="sec-ctc-comm" data-section="CTC &amp; Communicator Settings">
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <h2 class="section-title">CTC &amp; Communicator Settings</h2>
+                <span class="tag tag--amber">Keys not captured</span>
+              </button>
+              <div class="section-header-right">
+                <span class="unsaved-pill">Local edits (read-only)</span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="card-save-btn" data-save-card="sec-ctc-comm" disabled aria-disabled="true" title="Read-only beta" aria-label="Save CTC and Communicator Settings (disabled in read-only beta)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                    Save
+                  </button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="section-card__body">
+              <div class="subcard-split">
+                <!-- CTC Settings Card -->
+                <div class="subcard-box" id="card-ctc-settings">
+                  <div class="subcard-box__head">
+                    <h3 class="subcard-box__title">CTC Settings</h3>
+                    <span class="tag tag--amber">Keys not captured</span>
+                  </div>
+                  <div class="field-grid field-grid--2">
+                    <div class="field-tile">
+                      <div class="field-head">
+                        <div>
+                          <label class="field-label" for="f-ctc-data">Data Check</label>
+                          <span class="field-key-placeholder">key: n/a (keys not captured)</span>
+                        </div>
+                      </div>
+                      <select id="f-ctc-data" class="field-select">
+                        <option selected>Normal</option>
+                        <option>Diagnostic</option>
+                      </select>
+                    </div>
+
+                    <div class="field-tile">
+                      <div class="field-head">
+                        <div>
+                          <label class="field-label" for="f-ctc-self">Self Test</label>
+                          <span class="field-key-placeholder">key: n/a (keys not captured)</span>
+                        </div>
+                      </div>
+                      <select id="f-ctc-self" class="field-select">
+                        <option selected>Idle</option>
+                        <option>Enabled</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="subset-note" style="margin-top:0;">
+                    <span>Smart CTC Settings group (not in Pro's settings tab yet; key names not captured).</span>
+                  </div>
+                </div>
+
+                <!-- Communicator Settings Card -->
+                <div class="subcard-box" id="card-comm-settings">
+                  <div class="subcard-box__head">
+                    <h3 class="subcard-box__title">Communicator Settings</h3>
+                    <span class="tag tag--amber">Keys not captured</span>
+                  </div>
+                  <div class="field-grid field-grid--2">
+                    <div class="switch-tile">
+                      <div class="switch-tile__meta">
+                        <span class="field-label">SoC Drift</span>
+                        <span class="field-key-placeholder">key: n/a (keys not captured)</span>
+                      </div>
+                      <label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
+                    </div>
+
+                    <div class="field-tile">
+                      <div class="field-head">
+                        <div>
+                          <label class="field-label" for="f-comm-interval">Function Interval</label>
+                          <span class="field-key-placeholder">key: n/a (keys not captured)</span>
+                        </div>
+                      </div>
+                      <div class="input-with-unit">
+                        <input type="number" id="f-comm-interval" class="field-input" value="60" min="10" max="600">
+                        <span class="input-unit">s</span>
+                      </div>
+                    </div>
+
+                    <div class="field-tile">
+                      <div class="field-head">
+                        <div>
+                          <label class="field-label" for="f-comm-qty">Allowable Quantity</label>
+                          <span class="field-key-placeholder">key: n/a (keys not captured)</span>
+                        </div>
+                      </div>
+                      <input type="number" id="f-comm-qty" class="field-input" value="1" min="1" max="16" style="font-family:var(--font-mono);">
+                    </div>
+
+                    <div class="switch-tile">
+                      <div class="switch-tile__meta">
+                        <span class="field-label">Time Sync</span>
+                        <span class="field-key-placeholder">key: n/a (keys not captured)</span>
+                      </div>
+                      <label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
+                    </div>
+                  </div>
+                  <div class="subset-note" style="margin-top:0;">
+                    <span>Smart Communicator Settings group (not in Pro's settings tab yet; key names not captured).</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 10. REGISTER COMMANDS (AT THE VERY BOTTOM) -->
+          <section class="section-card" id="sec-registers" data-section="Register Commands">
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <h2 class="section-title">Register Commands</h2>
+                <span class="tag tag--neutral">Modbus · Low-Level</span>
+              </button>
+              <div class="section-header-right">
+                <span class="tag tag--danger">Writes Disabled in Beta</span>
+              </div>
+            </div>
+
+            <div class="section-card__body">
+              <div class="reg-toolbar" role="group" aria-label="Register command operations">
+                <!-- Read-only operations remain ENABLED -->
+                <button type="button" class="reg-op-btn is-active" data-reg-op="READ">READ</button>
+                <button type="button" class="reg-op-btn" data-reg-op="READ BATCH">READ BATCH</button>
+                <button type="button" class="reg-op-btn" data-reg-op="ALERT HISTORY">ALERT HISTORY</button>
+
+                <!-- Write / Disruptive operations DISABLED with Read-only beta tooltip -->
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="reg-op-btn reg-op-btn--write" data-reg-op="WRITE" disabled aria-disabled="true" title="Read-only beta">WRITE</button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="reg-op-btn reg-op-btn--write" data-reg-op="WRITE BATCH" disabled aria-disabled="true" title="Read-only beta">WRITE BATCH</button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="reg-op-btn reg-op-btn--write" data-reg-op="SYNC TIME" disabled aria-disabled="true" title="Read-only beta">SYNC TIME</button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="reg-op-btn reg-op-btn--write" data-reg-op="CT CHECK" disabled aria-disabled="true" title="Read-only beta">CT CHECK</button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="reg-op-btn reg-op-btn--write" data-reg-op="RST BMS SOC" disabled aria-disabled="true" title="Read-only beta">RST BMS SOC</button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="reg-op-btn reg-op-btn--write" data-reg-op="TX GRID STD" disabled aria-disabled="true" title="Read-only beta">TX GRID STD</button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="reg-op-btn reg-op-btn--write" data-reg-op="RESET INVERTER" disabled aria-disabled="true" title="Read-only beta">RESET INVERTER</button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+
+              <div class="reg-form">
+                <div class="field-tile">
+                  <label class="field-label" for="regAddr">Start Address (Hex)</label>
+                  <span class="field-hint">Form input (hex address)</span>
+                  <input type="text" id="regAddr" class="field-input" value="0x3446" style="font-family:var(--font-mono);">
+                </div>
+
+                <div class="field-tile">
+                  <label class="field-label" for="regCount">Register Count</label>
+                  <span class="field-hint">Form input (1–64 words)</span>
+                  <input type="number" id="regCount" class="field-input" value="4" min="1" max="64" style="font-family:var(--font-mono);">
+                </div>
+
+                <div class="field-tile">
+                  <label class="field-label" for="regValue">Write Value(s)</label>
+                  <span class="field-hint">Disabled in read-only beta</span>
+                  <input type="text" id="regValue" class="field-input" placeholder="Disabled in read-only beta" disabled style="font-family:var(--font-mono);">
+                </div>
+
+                <div>
+                  <button type="button" class="btn btn--primary" id="runRegBtn" style="width:100%;height:42px;">Execute READ</button>
+                </div>
+              </div>
+
+              <div class="reg-console" id="regConsole" aria-live="polite">
+                <div class="reg-console__line"><span class="reg-console__ok">[11:30:14]</span> READ 0x3446 (count=4) &rarr; [0, 359, 6000, 20]</div>
+                <div class="reg-console__line">           Decoded Slot 1: start=12:00 AM (0), end=03:59 AM (359), discharge=6000 W, target_soc=20 %</div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right-Hand Sticky SECTIONS Index (10 Sections) -->
+        <aside class="sections-rail" aria-label="Settings sections index">
+          <div class="sections-rail__head">
+            <span class="sections-rail__title">SECTIONS</span>
+            <button type="button" class="collapse-all-link" id="collapseAllBtn">Collapse all</button>
+          </div>
+          <ul class="sections-index-list" id="sectionsIndex">
+            <li><a href="#sec-basic" class="index-link is-active"><span>Basic Settings</span><span class="index-count">6</span></a></li>
+            <li><a href="#sec-battery" class="index-link"><span>Battery Settings</span><span class="index-count">29</span></a></li>
+            <li><a href="#sec-workmode" class="index-link"><span>System Work Mode</span><span class="index-count">51</span></a></li>
+            <li><a href="#sec-grid" class="index-link"><span>Grid Settings</span><span class="index-count">13</span></a></li>
+            <li><a href="#sec-generator" class="index-link"><span>Generator Settings</span><span class="index-count">17</span></a></li>
+            <li><a href="#sec-solar" class="index-link"><span>Solar Settings</span><span class="index-count">4</span></a></li>
+            <li><a href="#sec-advanced" class="index-link"><span>Advanced Settings</span><span class="index-count">29</span></a></li>
+            <li><a href="#sec-commands" class="index-link index-link--danger"><span>Command Requests</span><span class="index-count">16</span></a></li>
+            <li><a href="#sec-ctc-comm" class="index-link"><span>CTC &amp; Communicator</span><span class="index-count">6</span></a></li>
+            <li><a href="#sec-registers" class="index-link"><span>Register Commands</span><span class="index-count">MOD</span></a></li>
+          </ul>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <!-- Disruptive / Irreversible Confirmation Modal (Demo Preview Only — Non-Submitting in Read-Only Beta) -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal">
+      <div class="modal__badge-row">
+        <span class="tag tag--danger" id="confirmSeverityBadge">Disruptive</span>
+        <span class="mono-tag">SAN-DEMO-0042</span>
+        <span class="tag tag--amber">Read-only preview</span>
+      </div>
+      <h3 class="modal__title" id="confirmModalTitle">Confirm Command</h3>
+      <p class="modal__desc" id="confirmModalDesc"></p>
+
+      <div class="confirm-box">
+        <label class="confirm-check-label">
+          <input type="checkbox" id="confirmAckCheck" class="tou-check">
+          <span>I understand this action may interrupt loads or overwrite device settings on this unit.</span>
+        </label>
+        <div id="confirmTypeWrap" style="display:none;flex-direction:column;gap:5px;">
+          <label class="field-label" for="confirmTypeInput">Type <strong id="confirmPhrase" style="color:var(--status-red);">CONFIRM</strong> to satisfy Irreversible check</label>
+          <input type="text" id="confirmTypeInput" class="field-input" autocomplete="off" placeholder="Type CONFIRM">
+        </div>
+        <div id="confirmDemoStatus" style="font-size:11.5px;color:var(--text-muted);">Complete check(s) above to preview gate state. Submission is disabled in read-only beta.</div>
+      </div>
+
+      <div class="modal__actions">
+        <button type="button" class="btn" id="cancelConfirmBtn">Close Preview</button>
+        <span class="tip-wrap" tabindex="0">
+          <button type="button" class="btn btn--danger-solid" id="executeConfirmBtn" disabled aria-disabled="true" title="Read-only beta">Confirm &amp; Execute</button>
+          <span class="tip-bubble" role="tooltip">Read-only beta</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. Toast helper
+         -------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2800);
+      }
+
+      /* --------------------------------------------------------------------
+         2. Collapsible Section Cards & "Collapse all" Link
+         -------------------------------------------------------------------- */
+      const sectionCards = Array.from(document.querySelectorAll('.section-card'));
+      const collapseAllBtn = document.getElementById('collapseAllBtn');
+
+      function updateCollapseAllLabel() {
+        const allCollapsed = sectionCards.every(c => c.classList.contains('is-collapsed'));
+        collapseAllBtn.textContent = allCollapsed ? 'Expand all' : 'Collapse all';
+      }
+
+      sectionCards.forEach(card => {
+        const btn = card.querySelector('.section-toggle-btn');
+        btn.addEventListener('click', () => {
+          const collapsed = card.classList.toggle('is-collapsed');
+          btn.setAttribute('aria-expanded', String(!collapsed));
+          updateCollapseAllLabel();
+        });
+      });
+
+      collapseAllBtn.addEventListener('click', () => {
+        const shouldCollapse = !sectionCards.every(c => c.classList.contains('is-collapsed'));
+        sectionCards.forEach(card => {
+          card.classList.toggle('is-collapsed', shouldCollapse);
+          card.querySelector('.section-toggle-btn').setAttribute('aria-expanded', String(!shouldCollapse));
+        });
+        updateCollapseAllLabel();
+      });
+
+      /* --------------------------------------------------------------------
+         3. Local Dirty-State Tracking (Card Save buttons stay disabled in beta)
+         -------------------------------------------------------------------- */
+      sectionCards.forEach(card => {
+        card.addEventListener('input', e => {
+          if (e.target.closest('.reg-form')) return;
+          card.classList.add('is-dirty');
+        });
+        card.addEventListener('change', e => {
+          if (e.target.closest('.reg-form')) return;
+          card.classList.add('is-dirty');
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         4. Header Controls: Advanced Toggle & Read-Only Async Settings
+         -------------------------------------------------------------------- */
+      const advancedToggle = document.getElementById('advancedToggle');
+      advancedToggle.addEventListener('change', () => {
+        document.body.classList.toggle('show-advanced', advancedToggle.checked);
+        showToast(advancedToggle.checked ? 'Advanced installer fields revealed' : 'Advanced installer fields hidden');
+      });
+
+      document.getElementById('asyncSettingsBtn').addEventListener('click', () => {
+        showToast('Read-only demo: refreshed static settings view for SAN-DEMO-0042');
+      });
+
+      /* --------------------------------------------------------------------
+         5. Time of Use (6 Slots, 12-Hour Pickers) + Live 24-Hour Timeline Strip
+         -------------------------------------------------------------------- */
+      const SLOT_COLORS = ['#38bdf8', '#818cf8', '#34d399', '#f0c438', '#fb923c', '#c084fc'];
+
+      // Initial fake schedule intentionally demonstrates BOTH a 1-min overlap (12:00 PM)
+      // and a 30-min gap (07:30 PM–07:59 PM) so developers see both states immediately.
+      let touSlots = [
+        { id: 1, start: '00:00', end: '03:59', power: 6000, soc: 20, grid: true,  gen: false },
+        { id: 2, start: '04:00', end: '07:59', power: 6000, soc: 35, grid: false, gen: false },
+        { id: 3, start: '08:00', end: '12:00', power: 7500, soc: 20, grid: false, gen: false },
+        { id: 4, start: '12:00', end: '15:59', power: 7500, soc: 20, grid: false, gen: false },
+        { id: 5, start: '16:00', end: '19:29', power: 8000, soc: 15, grid: false, gen: false },
+        { id: 6, start: '20:00', end: '23:59', power: 6000, soc: 25, grid: true,  gen: false }
+      ];
+
+      function toMinutes(hhmm) {
+        const [h, m] = (hhmm || '00:00').split(':').map(Number);
+        return (h * 60) + (m || 0);
+      }
+
+      function parse24To12(hhmm) {
+        const [h24, m] = (hhmm || '00:00').split(':').map(Number);
+        const period = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = (h24 % 12) === 0 ? 12 : (h24 % 12);
+        return { h12, m: m || 0, period };
+      }
+
+      function to24From12(h12, m, period) {
+        let h24 = Number(h12) % 12;
+        if (period === 'PM') h24 += 12;
+        return `${String(h24).padStart(2, '0')}:${String(Number(m)).padStart(2, '0')}`;
+      }
+
+      function fmtMin12(m) {
+        const clamped = Math.max(0, Math.min(1439, m));
+        const h24 = Math.floor(clamped / 60);
+        const mm = String(clamped % 60).padStart(2, '0');
+        const period = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = String((h24 % 12) === 0 ? 12 : (h24 % 12)).padStart(2, '0');
+        return `${h12}:${mm} ${period}`;
+      }
+
+      function build12HourPicker(slotIdx, field, hhmm, labelPrefix) {
+        const { h12, m, period } = parse24To12(hhmm);
+        const hours = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+        const hourOpts = hours.map(h => `<option value="${h}" ${h === h12 ? 'selected' : ''}>${String(h).padStart(2, '0')}</option>`).join('');
+        let minOpts = '';
+        for (let mm = 0; mm < 60; mm++) {
+          minOpts += `<option value="${mm}" ${mm === m ? 'selected' : ''}>${String(mm).padStart(2, '0')}</option>`;
+        }
+        return `
+          <div class="tou-time-12h" data-time-slot="${slotIdx}" data-time-field="${field}">
+            <select class="tou-select" data-part="h12" aria-label="${labelPrefix} hour">${hourOpts}</select>
+            <span class="tou-colon" aria-hidden="true">:</span>
+            <select class="tou-select" data-part="m" aria-label="${labelPrefix} minute">${minOpts}</select>
+            <select class="tou-select" data-part="period" aria-label="${labelPrefix} AM or PM">
+              <option value="AM" ${period === 'AM' ? 'selected' : ''}>AM</option>
+              <option value="PM" ${period === 'PM' ? 'selected' : ''}>PM</option>
+            </select>
+          </div>
+        `;
+      }
+
+      function analyzeTou(slots) {
+        const map = Array.from({ length: 1440 }, () => []);
+        slots.forEach(s => {
+          const a = toMinutes(s.start);
+          const b = toMinutes(s.end);
+          if (a <= b) {
+            for (let m = a; m <= b; m++) map[m].push(s.id);
+          } else {
+            for (let m = a; m < 1440; m++) map[m].push(s.id);
+            for (let m = 0; m <= b; m++) map[m].push(s.id);
+          }
+        });
+
+        const overlaps = [];
+        const gaps = [];
+        const overlappingSlotIds = new Set();
+
+        let i = 0;
+        while (i < 1440) {
+          if (map[i].length > 1) {
+            const pairKey = map[i].join(',');
+            const start = i;
+            map[i].forEach(id => overlappingSlotIds.add(id));
+            while (i + 1 < 1440 && map[i + 1].join(',') === pairKey) i++;
+            overlaps.push({ start, end: i, slots: map[start].slice() });
+          } else if (map[i].length === 0) {
+            const start = i;
+            while (i + 1 < 1440 && map[i + 1].length === 0) i++;
+            gaps.push({ start, end: i });
+          }
+          i++;
+        }
+        return { overlaps, gaps, overlappingSlotIds };
+      }
+
+      const touTrack = document.getElementById('touTimelineTrack');
+      const touBanner = document.getElementById('touBanner');
+      const touTableBody = document.getElementById('touTableBody');
+
+      function renderTou() {
+        const { overlaps, gaps, overlappingSlotIds } = analyzeTou(touSlots);
+
+        if (!overlaps.length && !gaps.length) {
+          touBanner.className = 'tou-status-banner tou-status-banner--ok';
+          touBanner.innerHTML = '<span><strong>Schedule valid:</strong> All 24 hours covered cleanly with zero overlaps and zero gaps. (Save disabled in read-only beta.)</span>';
+        } else {
+          const parts = [];
+          overlaps.forEach(o => {
+            const mins = o.end - o.start + 1;
+            parts.push(`<strong>Overlap (blocks Save):</strong> Slot ${o.slots.join(' &amp; Slot ')} share ${fmtMin12(o.start)}${mins > 1 ? '–' + fmtMin12(o.end) : ''} (${mins} min)`);
+          });
+          gaps.forEach(g => {
+            const mins = g.end - g.start + 1;
+            parts.push(`<strong>Gap:</strong> ${fmtMin12(g.start)}–${fmtMin12(g.end)} (${mins} min uncovered)`);
+          });
+          touBanner.className = 'tou-status-banner tou-status-banner--warn';
+          touBanner.innerHTML = `<span>${parts.join(' · ')}</span>`;
+        }
+
+        let html = '';
+        touSlots.forEach((s, idx) => {
+          const a = toMinutes(s.start);
+          const b = toMinutes(s.end);
+          const pieces = a <= b ? [[a, b]] : [[a, 1439], [0, b]];
+          pieces.forEach(([pStart, pEnd]) => {
+            const leftPct = (pStart / 1440) * 100;
+            const widthPct = ((pEnd - pStart + 1) / 1440) * 100;
+            html += `
+              <div class="timeline-seg" style="left:${leftPct.toFixed(3)}%;width:${widthPct.toFixed(3)}%;background:${SLOT_COLORS[idx]};"
+                   title="Slot ${s.id}: ${fmtMin12(a)}–${fmtMin12(b)} · ${s.soc}% SoC · ${s.power} W${s.grid ? ' · Grid Chg' : ''}">
+                <span>S${s.id} · ${s.soc}%</span>
+                <span class="timeline-seg__sub">${s.grid ? 'Grid' : 'Self'}</span>
+              </div>
+            `;
+          });
+        });
+
+        gaps.forEach(g => {
+          const leftPct = (g.start / 1440) * 100;
+          const widthPct = ((g.end - g.start + 1) / 1440) * 100;
+          html += `<div class="timeline-gap" style="left:${leftPct.toFixed(3)}%;width:${widthPct.toFixed(3)}%;" title="Gap: ${fmtMin12(g.start)}–${fmtMin12(g.end)}"></div>`;
+        });
+
+        overlaps.forEach(o => {
+          const leftPct = (o.start / 1440) * 100;
+          const widthPct = ((o.end - o.start + 1) / 1440) * 100;
+          html += `<div class="timeline-overlap" style="left:${leftPct.toFixed(3)}%;width:${widthPct.toFixed(3)}%;" title="Overlap (Slots ${o.slots.join(' & ')}): ${fmtMin12(o.start)}–${fmtMin12(o.end)}"></div>`;
+        });
+
+        touTrack.innerHTML = html;
+
+        touTableBody.innerHTML = touSlots.map((s, idx) => `
+          <tr class="${overlappingSlotIds.has(s.id) ? 'is-overlap-row' : ''}">
+            <td>
+              <span class="slot-badge">
+                <span class="slot-dot" style="background:${SLOT_COLORS[idx]}"></span>
+                Slot ${s.id}
+              </span>
+            </td>
+            <td>${build12HourPicker(idx, 'start', s.start, 'Slot ' + s.id + ' start')}</td>
+            <td>${build12HourPicker(idx, 'end', s.end, 'Slot ' + s.id + ' end')}</td>
+            <td><input type="number" class="tou-input tou-input--num" data-slot="${idx}" data-field="power" value="${s.power}" step="100" min="0" max="12000" aria-label="Slot ${s.id} discharge power watts"></td>
+            <td><input type="number" class="tou-input tou-input--num" data-slot="${idx}" data-field="soc" value="${s.soc}" min="10" max="100" aria-label="Slot ${s.id} target SoC percent"></td>
+            <td><input type="checkbox" class="tou-check" data-slot="${idx}" data-field="grid" ${s.grid ? 'checked' : ''} aria-label="Slot ${s.id} grid charge"></td>
+            <td><input type="checkbox" class="tou-check" data-slot="${idx}" data-field="gen" ${s.gen ? 'checked' : ''} aria-label="Slot ${s.id} generator charge"></td>
+          </tr>
+        `).join('');
+      }
+
+      touTableBody.addEventListener('change', e => {
+        const el = e.target;
+        const timeWrap = el.closest('[data-time-slot]');
+        if (timeWrap) {
+          const idx = Number(timeWrap.dataset.timeSlot);
+          const field = timeWrap.dataset.timeField;
+          const h12 = timeWrap.querySelector('[data-part="h12"]').value;
+          const m = timeWrap.querySelector('[data-part="m"]').value;
+          const period = timeWrap.querySelector('[data-part="period"]').value;
+          touSlots[idx][field] = to24From12(h12, m, period);
+          document.getElementById('sec-workmode').classList.add('is-dirty');
+          renderTou();
+          return;
+        }
+        if (el.dataset.slot === undefined) return;
+        const slot = touSlots[Number(el.dataset.slot)];
+        const f = el.dataset.field;
+        slot[f] = el.type === 'checkbox' ? el.checked : Number(el.value);
+        document.getElementById('sec-workmode').classList.add('is-dirty');
+        renderTou();
+      });
+
+      document.getElementById('touAutoFixBtn').addEventListener('click', () => {
+        touSlots[2].end = '11:59';
+        touSlots[4].end = '19:59';
+        document.getElementById('sec-workmode').classList.add('is-dirty');
+        renderTou();
+        showToast('Preview fixed: Slot 3 end 11:59 AM, Slot 5 end 07:59 PM (read-only)');
+      });
+
+      document.getElementById('touSimulateIssueBtn').addEventListener('click', () => {
+        touSlots[2].end = '12:00';
+        touSlots[4].end = '19:29';
+        renderTou();
+        showToast('Showing 1-minute overlap (12:00 PM) and 30-min gap (07:30–07:59 PM)');
+      });
+
+      document.querySelectorAll('.day-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('is-off');
+          document.getElementById('sec-workmode').classList.add('is-dirty');
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         6. Confirmation Modal (Visible Demo Preview Only — Non-Submitting)
+         -------------------------------------------------------------------- */
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmSeverityBadge = document.getElementById('confirmSeverityBadge');
+      const confirmModalTitle = document.getElementById('confirmModalTitle');
+      const confirmModalDesc = document.getElementById('confirmModalDesc');
+      const confirmAckCheck = document.getElementById('confirmAckCheck');
+      const confirmTypeWrap = document.getElementById('confirmTypeWrap');
+      const confirmTypeInput = document.getElementById('confirmTypeInput');
+      const confirmDemoStatus = document.getElementById('confirmDemoStatus');
+      const executeConfirmBtn = document.getElementById('executeConfirmBtn');
+      const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
+
+      let pendingConfirm = null;
+
+      function updateConfirmPreviewState() {
+        if (!pendingConfirm) return;
+        const checked = confirmAckCheck.checked;
+        const phraseOk = pendingConfirm.severity !== 'Irreversible'
+          || confirmTypeInput.value.trim().toUpperCase() === 'CONFIRM';
+        // Always keep execute button disabled in read-only beta
+        executeConfirmBtn.disabled = true;
+        if (checked && phraseOk) {
+          confirmDemoStatus.style.color = 'var(--status-green)';
+          confirmDemoStatus.textContent = 'Gate requirements satisfied (Confirm & Execute stays disabled in read-only beta).';
+        } else {
+          confirmDemoStatus.style.color = 'var(--text-muted)';
+          confirmDemoStatus.textContent = pendingConfirm.severity === 'Irreversible'
+            ? 'Check the box and type CONFIRM to preview gate satisfaction. Submission is disabled in read-only beta.'
+            : 'Check the acknowledgement box to preview gate satisfaction. Submission is disabled in read-only beta.';
+        }
+      }
+
+      function openConfirmModal(cfg) {
+        pendingConfirm = cfg;
+        confirmSeverityBadge.textContent = cfg.severity;
+        confirmSeverityBadge.className = cfg.severity === 'Irreversible' ? 'tag tag--irreversible' : 'tag tag--danger';
+        confirmModalTitle.textContent = cfg.title;
+        confirmModalDesc.textContent = cfg.desc;
+        confirmAckCheck.checked = false;
+        confirmTypeInput.value = '';
+        confirmTypeWrap.style.display = cfg.severity === 'Irreversible' ? 'flex' : 'none';
+        executeConfirmBtn.disabled = true;
+        updateConfirmPreviewState();
+        confirmModal.classList.add('is-open');
+        confirmAckCheck.focus();
+      }
+
+      function closeConfirmModal() {
+        confirmModal.classList.remove('is-open');
+        pendingConfirm = null;
+      }
+
+      confirmAckCheck.addEventListener('change', updateConfirmPreviewState);
+      confirmTypeInput.addEventListener('input', updateConfirmPreviewState);
+      cancelConfirmBtn.addEventListener('click', closeConfirmModal);
+      confirmModal.addEventListener('click', e => {
+        if (e.target === confirmModal) closeConfirmModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && confirmModal.classList.contains('is-open')) closeConfirmModal();
+      });
+
+      document.getElementById('previewDisruptiveBtn').addEventListener('click', () => {
+        openConfirmModal({
+          title: 'Preview: "Set Default Settings" (Disruptive)',
+          severity: 'Disruptive',
+          desc: 'Example Disruptive confirmation dialog. In production, Disruptive commands (Set Default Settings, Reset Inverter, Reset Communicator, Reset BMS SOC, Texas Grid Standard, Write Registers, Write Register Batch) require this acknowledgement step.'
+        });
+      });
+
+      document.getElementById('previewIrreversibleBtn').addEventListener('click', () => {
+        openConfirmModal({
+          title: 'Preview: "Set HECO Settings" (Irreversible)',
+          severity: 'Irreversible',
+          desc: 'Example Irreversible confirmation dialog. In production, Set HECO Settings overwrites grid compliance registers with HECO Rule 14H parameters and requires both the checkbox and typing CONFIRM.'
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         7. Register Commands Panel (Read-Only Operations Enabled, Writes Disabled)
+         -------------------------------------------------------------------- */
+      let activeRegOp = 'READ';
+      const regOpBtns = document.querySelectorAll('[data-reg-op]');
+      const regAddr = document.getElementById('regAddr');
+      const regCount = document.getElementById('regCount');
+      const regValue = document.getElementById('regValue');
+      const runRegBtn = document.getElementById('runRegBtn');
+      const regConsole = document.getElementById('regConsole');
+
+      const WRITE_OPS = new Set(['WRITE', 'WRITE BATCH', 'SYNC TIME', 'CT CHECK', 'RST BMS SOC', 'TX GRID STD', 'RESET INVERTER']);
+
+      regOpBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled || WRITE_OPS.has(btn.dataset.regOp)) return;
+          regOpBtns.forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          activeRegOp = btn.dataset.regOp;
+          regValue.disabled = true;
+          runRegBtn.textContent = `Execute ${activeRegOp}`;
+          runRegBtn.className = 'btn btn--primary';
+        });
+      });
+
+      function appendConsole(html) {
+        const line = document.createElement('div');
+        line.className = 'reg-console__line';
+        line.innerHTML = html;
+        regConsole.prepend(line);
+      }
+
+      runRegBtn.addEventListener('click', () => {
+        if (WRITE_OPS.has(activeRegOp)) {
+          showToast('Write register operations are disabled in read-only beta');
+          return;
+        }
+        const addr = regAddr.value.trim() || '0x3446';
+        const cnt = regCount.value || '1';
+        const ts = new Date().toTimeString().slice(0, 8);
+
+        if (activeRegOp === 'ALERT HISTORY') {
+          appendConsole(`<span class="reg-console__ok">[${ts}]</span> ALERT HISTORY &rarr; 0 active, 2 resolved demo records (read-only)`);
+        } else {
+          appendConsole(`<span class="reg-console__ok">[${ts}]</span> ${activeRegOp} ${addr} (count=${cnt}) &rarr; [558, 90, 150, 290] (demo read)`);
+        }
+        showToast(`Demo ${activeRegOp} completed`);
+      });
+
+      /* --------------------------------------------------------------------
+         8. Right-Hand Index Active State & Mobile Sidebar
+         -------------------------------------------------------------------- */
+      const indexLinks = Array.from(document.querySelectorAll('#sectionsIndex .index-link'));
+      indexLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          indexLinks.forEach(l => l.classList.remove('is-active'));
+          link.classList.add('is-active');
+          const target = document.querySelector(link.getAttribute('href'));
+          if (target && target.classList.contains('is-collapsed')) {
+            target.classList.remove('is-collapsed');
+            target.querySelector('.section-toggle-btn').setAttribute('aria-expanded', 'true');
+            updateCollapseAllLabel();
+          }
+        });
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+      function toggleSidebar(open) {
+        sidebar.classList.toggle('is-open', open);
+        sidebarBackdrop.classList.toggle('is-open', open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+      mobileMenuBtn.addEventListener('click', () => toggleSidebar(!sidebar.classList.contains('is-open')));
+      sidebarBackdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // Initial render
+      renderTou();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanctuary 2 — Demo Unit · Lion Pro (Beta Prototype)</title>
+  <link rel="stylesheet" href="product.css">
+</head>
+<!-- HANDOFF NOTE: visual direction only; demo values, names, and insight text are fake placeholders. Real components are EMS-C, battery_1, inverter_1. All write controls are disabled in read-only beta; customer PII is masked by default. -->
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Mobile Top Bar -->
+  <div class="mobile-bar">
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      Menu
+    </button>
+    <span class="brand-name">Lion Pro <span class="brand-badge">Beta</span></span>
+    <div style="display:flex;gap:6px;">
+      <a href="compare.html" class="btn btn--sm">Compare</a>
+      <a href="settings.html" class="btn btn--sm" title="Open Settings (read-only in beta)">Settings (RO)</a>
+    </div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar (shared with compare.html & settings.html) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">L</div>
+        <div class="brand-text">
+          <span class="brand-name">Lion Energy</span>
+          <span class="brand-badge">Pro Portal · Beta</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Navigation</div>
+      <nav>
+        <ul class="nav-list">
+          <li>
+            <a href="#workspace" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Workspace
+            </a>
+          </li>
+          <li>
+            <a href="#dashboard" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="#users" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              Users
+            </a>
+          </li>
+          <li>
+            <a href="#organizations" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+              Organizations
+            </a>
+          </li>
+          <li>
+            <a href="product.html" class="nav-link is-active" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+              Products
+            </a>
+          </li>
+          <li>
+            <a href="#sec-alerts" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+              Alerts
+            </a>
+          </li>
+          <li>
+            <a href="#applogs" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+              App logs
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="env-pill"><span class="dot-green"></span> Static Design Prototype</span>
+        <span>Fake data only · Read-only beta</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-area">
+      <!-- Page Header -->
+      <header class="page-header">
+        <div class="header-top-row">
+          <div>
+            <div class="breadcrumbs">
+              <span>Products</span>
+              <span aria-hidden="true">/</span>
+              <strong>Sanctuary 2 — Demo Unit</strong>
+            </div>
+            <div class="product-title-row">
+              <h1 class="product-title">Sanctuary 2 — Demo Unit</h1>
+              <span class="mono-tag">SAN-DEMO-0042</span>
+              <span class="status-chip status-chip--online"><span class="dot-green"></span> Online</span>
+              <span class="tag tag--neutral">Full Access</span>
+              <span class="tag tag--sky">Smart Link</span>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <span class="tip-wrap" tabindex="0">
+              <button type="button" class="btn" id="subscribeBtn" disabled aria-disabled="true" title="Read-only beta" aria-describedby="tipSubscribe">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+                <span>Subscribe</span>
+              </button>
+              <span class="tip-bubble" role="tooltip" id="tipSubscribe">Read-only beta</span>
+            </span>
+            <a href="compare.html" class="btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+              Compare
+            </a>
+            <a href="settings.html" class="btn btn--primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h.09a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.09a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              Open Settings (read-only in beta)
+            </a>
+            <span class="tip-wrap" tabindex="0">
+              <button type="button" class="btn" disabled aria-disabled="true" title="Read-only beta" aria-describedby="tipEdit">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Edit
+              </button>
+              <span class="tip-bubble" role="tooltip" id="tipEdit">Read-only beta</span>
+            </span>
+          </div>
+        </div>
+
+        <nav class="pill-tabs" aria-label="Product sections">
+          <a href="product.html" class="pill-tab is-active" aria-current="page">Overview</a>
+          <a href="#sec-history" class="pill-tab">History</a>
+          <a href="compare.html" class="pill-tab">Compare</a>
+          <a href="settings.html" class="pill-tab" title="Open Settings (read-only in beta)">Open Settings (read-only in beta)</a>
+          <a href="#compliance" class="pill-tab">Compliance</a>
+          <a href="#wcm" class="pill-tab">WCM</a>
+        </nav>
+      </header>
+
+      <!-- Persistent Read-only Beta Banner -->
+      <div class="readonly-banner" role="note" aria-label="Read-only beta notice">
+        <span class="readonly-banner__left">
+          <span class="dot-amber" aria-hidden="true"></span>
+          <span><strong>READ-ONLY BETA:</strong> Subscribe, Edit, component changes, incident creation, access/subscriber edits, uploads, and all write commands are disabled in this preview.</span>
+        </span>
+        <span class="mono-tag">demo values; units W, kW, kWh; SoC 0.1 % scaling applied</span>
+      </div>
+
+      <!-- Main Product Layout: Content Column + Right SECTIONS Index -->
+      <main class="product-layout" id="main-content">
+        <div class="product-sections">
+
+          <!-- ============================================================
+               TOP STATUS STRIP
+               ============================================================ -->
+          <section class="status-strip" aria-label="System live status summary">
+            <div class="status-metric">
+              <div class="status-metric__body">
+                <span class="status-metric__label">Status</span>
+                <span class="status-chip status-chip--online" style="width:fit-content;"><span class="dot-green"></span> Online</span>
+                <span class="status-metric__sub">Wi-Fi · EMS-C</span>
+              </div>
+            </div>
+
+            <div class="status-metric">
+              <div class="status-metric__body">
+                <span class="status-metric__label">Last Updated</span>
+                <span class="status-metric__val" id="stripUpdatedVal">12:31 PM</span>
+                <span class="status-metric__sub">Dec 11, 2026 (MST)</span>
+              </div>
+            </div>
+
+            <div class="status-metric">
+              <svg class="soc-mini-ring" viewBox="0 0 42 42" role="img" aria-label="Battery State of Charge 29 percent">
+                <circle cx="21" cy="21" r="16" fill="none" stroke="#232a38" stroke-width="4"/>
+                <circle id="stripSocArc" cx="21" cy="21" r="16" fill="none" stroke="#4ade80" stroke-width="4"
+                        stroke-linecap="round" stroke-dasharray="100.53" stroke-dashoffset="71.38"
+                        transform="rotate(-90 21 21)"/>
+                <text id="stripSocTxt" x="21" y="24.5" text-anchor="middle" fill="#f1f4f9"
+                      font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">29%</text>
+              </svg>
+              <div class="status-metric__body">
+                <span class="status-metric__label">Battery SoC</span>
+                <span class="status-metric__val" id="stripBatVal">29 %</span>
+                <span class="status-metric__sub" id="stripBatSub">Charging · +650 W</span>
+              </div>
+            </div>
+
+            <div class="status-metric">
+              <div class="status-metric__body">
+                <span class="status-metric__label">Today's Solar</span>
+                <span class="status-metric__val" style="color:var(--color-solar);">14.8 kWh</span>
+                <span class="status-metric__sub" id="stripSolarSub">Live 2,140 W · Peak 2.4 kW</span>
+              </div>
+            </div>
+
+            <div class="status-metric">
+              <div class="status-metric__body">
+                <span class="status-metric__label">Active Alerts</span>
+                <a href="#sec-alerts" class="alert-badge-link">
+                  <span class="dot-green" aria-hidden="true"></span>
+                  0 Active
+                </a>
+                <span class="status-metric__sub">All clear · 2 resolved</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               OPENING AT-A-GLANCE ROW: FLOW GRAPH (LEFT) + SYSTEM INFO (RIGHT)
+               On phone (<=560px), this row orders FIRST above everything else.
+               ============================================================ -->
+          <div class="at-a-glance-row">
+            <!-- LEFT: POWER FLOW GRAPH CARD -->
+            <section class="card flow-card" id="sec-flow" aria-labelledby="flowHeading">
+              <div class="card__header">
+                <h2 class="sr-only" id="flowHeading">Live Power Flow Graph</h2>
+                <div class="flow-tabs" role="tablist" aria-label="Power flow views">
+                  <button type="button" class="flow-tab is-active" role="tab" aria-selected="true" data-flow-tab="graph">FLOW GRAPH</button>
+                  <button type="button" class="flow-tab" role="tab" aria-selected="false" data-flow-tab="solar">SOLAR</button>
+                  <button type="button" class="flow-tab" role="tab" aria-selected="false" data-flow-tab="consumption">CONSUMPTION</button>
+                  <button type="button" class="flow-tab" role="tab" aria-selected="false" data-flow-tab="grid">GRID</button>
+                  <button type="button" class="flow-tab" role="tab" aria-selected="false" data-flow-tab="battery">BATTERY</button>
+                </div>
+                <div class="flow-updated">
+                  <span id="flowUpdatedStamp">Updated: 12:31 PM (MST)</span>
+                  <button type="button" class="btn btn--icon" id="refreshFlowBtn" aria-label="Refresh flow timestamp" title="Refresh (demo)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flow-body">
+                <!-- Tab Panel 1: Animated SVG Flow Graph (CSS-only motion) -->
+                <div id="flowPanel-graph">
+                  <div class="flow-svg-wrap">
+                    <svg class="flow-svg" viewBox="0 0 600 320" role="img" id="flowSvg"
+                         aria-label="Live power flow diagram: Solar 2,140 W producing, Grid -362 W exporting, Battery 29 percent SoC charging at +650 W, Consumption 1,128 W home load">
+                      <!-- Connection Tracks & CSS-Animated Dots -->
+                      <!-- 1. Solar (top-left, ALWAYS RED #ef4444) -> Inverter -->
+                      <path class="flow-track" stroke="#ef4444" d="M 196 68 L 264 68 Q 276 68 276 80 L 276 118"/>
+                      <path id="dotsSolar" class="flow-dots" stroke="#ef4444" d="M 196 68 L 264 68 Q 276 68 276 80 L 276 118"/>
+                      <polygon id="arrowSolar" points="236,63 245,68 236,73" fill="#ef4444" opacity="0.85"/>
+
+                      <!-- 2. Inverter -> Grid (top-right) -->
+                      <path class="flow-track" stroke="#38bdf8" d="M 324 118 L 324 80 Q 324 68 336 68 L 404 68"/>
+                      <path id="dotsGrid" class="flow-dots flow-dots--slow" stroke="#38bdf8" d="M 324 118 L 324 80 Q 324 68 336 68 L 404 68"/>
+                      <polygon id="arrowGrid" points="362,63 371,68 362,73" fill="#38bdf8" opacity="0.85"/>
+
+                      <!-- 3. Inverter -> Battery (bottom-left) -->
+                      <path class="flow-track" stroke="#4ade80" d="M 276 202 L 276 240 Q 276 252 264 252 L 196 252"/>
+                      <path id="dotsBattery" class="flow-dots" stroke="#4ade80" d="M 276 202 L 276 240 Q 276 252 264 252 L 196 252"/>
+                      <polygon id="arrowBattery" points="242,247 233,252 242,257" fill="#4ade80" opacity="0.85"/>
+
+                      <!-- 4. Inverter -> Consumption (bottom-right) -->
+                      <path class="flow-track" stroke="#a78bfa" d="M 324 202 L 324 240 Q 324 252 336 252 L 404 252"/>
+                      <path id="dotsLoad" class="flow-dots" stroke="#a78bfa" d="M 324 202 L 324 240 Q 324 252 336 252 L 404 252"/>
+                      <polygon id="arrowLoad" points="362,247 371,252 362,257" fill="#a78bfa" opacity="0.85"/>
+
+                      <!-- CENTRAL INVERTER HUB -->
+                      <g transform="translate(248, 118)">
+                        <rect class="flow-hub-box" width="104" height="84" rx="14"/>
+                        <rect x="37" y="12" width="30" height="24" rx="5" fill="rgba(240,196,56,0.14)" stroke="#f0c438" stroke-width="1.4"/>
+                        <path d="M46 24h4l2-5 3 10 2-5h3" fill="none" stroke="#f0c438" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="52" y="54" text-anchor="middle" fill="#f1f4f9" font-size="11.5" font-weight="700">INVERTER 1</text>
+                        <text x="52" y="70" text-anchor="middle" fill="#8f9bb3" font-family="ui-monospace, monospace" font-size="10.5">8 kW · Online</text>
+                      </g>
+
+                      <!-- TOP-LEFT NODE: SOLAR (RED #ef4444) -->
+                      <g transform="translate(16, 16)">
+                        <rect class="flow-node-box" width="180" height="104" rx="12" stroke="rgba(239,68,68,0.5)"/>
+                        <circle cx="32" cy="32" r="14" fill="rgba(239,68,68,0.16)"/>
+                        <circle cx="32" cy="32" r="5" fill="#ef4444"/>
+                        <path d="M32 21v3M32 40v3M21 32h3M40 32h3M24.2 24.2l2.1 2.1M37.7 37.7l2.1 2.1M39.8 24.2l-2.1 2.1M26.3 37.7l-2.1 2.1"
+                              stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/>
+                        <text x="54" y="29" class="flow-node-title" fill="#ef4444">SOLAR</text>
+                        <text id="svgSolarVal" x="54" y="54" class="flow-node-val">2,140 W</text>
+                        <rect id="svgSolarPill" x="18" y="72" width="84" height="20" rx="10" fill="rgba(239,68,68,0.16)" stroke="rgba(239,68,68,0.45)"/>
+                        <text id="svgSolarState" x="60" y="86" text-anchor="middle" fill="#ef4444" font-size="10.5" font-weight="700">Producing</text>
+                        <text x="164" y="86" text-anchor="end" fill="#75829a" font-family="ui-monospace, monospace" font-size="10.5">14.8 kWh</text>
+                      </g>
+
+                      <!-- TOP-RIGHT NODE: GRID -->
+                      <g transform="translate(404, 16)">
+                        <rect class="flow-node-box" width="180" height="104" rx="12" stroke="rgba(56,189,248,0.45)"/>
+                        <circle cx="32" cy="32" r="14" fill="rgba(56,189,248,0.14)"/>
+                        <path d="M32 22v20M26 27h12M24 33h16M28 42l4-10 4 10" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="54" y="29" class="flow-node-title" fill="#38bdf8">GRID</text>
+                        <text id="svgGridVal" x="54" y="54" class="flow-node-val">-362 W</text>
+                        <rect id="svgGridPill" x="18" y="72" width="82" height="20" rx="10" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.45)"/>
+                        <text id="svgGridState" x="59" y="86" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">Exporting</text>
+                        <text x="164" y="86" text-anchor="end" fill="#75829a" font-family="ui-monospace, monospace" font-size="10.5">60.0 Hz</text>
+                      </g>
+
+                      <!-- BOTTOM-LEFT NODE: BATTERY (with SoC ring) -->
+                      <g transform="translate(16, 200)">
+                        <rect class="flow-node-box" width="180" height="104" rx="12" stroke="rgba(74,222,128,0.45)"/>
+                        <g transform="translate(38, 40)">
+                          <circle cx="0" cy="0" r="22" fill="none" stroke="#232a38" stroke-width="4.5"/>
+                          <circle id="svgBatRing" cx="0" cy="0" r="22" fill="none" stroke="#4ade80" stroke-width="4.5"
+                                  stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="98.14"
+                                  transform="rotate(-90)"/>
+                          <text id="svgBatSoc" x="0" y="4" text-anchor="middle" fill="#f1f4f9"
+                                font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">29%</text>
+                        </g>
+                        <text x="72" y="30" class="flow-node-title" fill="#4ade80">BATTERY</text>
+                        <text id="svgBatVal" x="72" y="54" class="flow-node-val">+650 W</text>
+                        <rect id="svgBatPill" x="18" y="72" width="84" height="20" rx="10" fill="rgba(34,197,94,0.16)" stroke="rgba(74,222,128,0.45)"/>
+                        <text id="svgBatState" x="60" y="86" text-anchor="middle" fill="#4ade80" font-size="10.5" font-weight="700">Charging</text>
+                        <text x="164" y="86" text-anchor="end" fill="#75829a" font-family="ui-monospace, monospace" font-size="10.5">52.4 V</text>
+                      </g>
+
+                      <!-- BOTTOM-RIGHT NODE: CONSUMPTION -->
+                      <g transform="translate(404, 200)">
+                        <rect class="flow-node-box" width="180" height="104" rx="12" stroke="rgba(167,139,250,0.45)"/>
+                        <circle cx="32" cy="32" r="14" fill="rgba(167,139,250,0.14)"/>
+                        <path d="M23 32l9-8 9 8M26 30v10h12V30" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="54" y="29" class="flow-node-title" fill="#a78bfa">CONSUMPTION</text>
+                        <text id="svgLoadVal" x="54" y="54" class="flow-node-val">1,128 W</text>
+                        <rect x="18" y="72" width="86" height="20" rx="10" fill="rgba(167,139,250,0.16)" stroke="rgba(167,139,250,0.42)"/>
+                        <text x="61" y="86" text-anchor="middle" fill="#c4b5fd" font-size="10.5" font-weight="700">Home Load</text>
+                        <text x="164" y="86" text-anchor="end" fill="#75829a" font-family="ui-monospace, monospace" font-size="10.5">12.4 kWh</text>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <div class="flow-footer" style="margin-top:10px;">
+                    <span>Sign convention: Grid negative = exporting, positive = importing · Battery positive = charging, negative = discharging</span>
+                    <div class="segmented" role="group" aria-label="Flow state preview">
+                      <button type="button" class="segmented__btn is-active" data-flow-mode="day">Midday · Charging</button>
+                      <button type="button" class="segmented__btn" data-flow-mode="evening">Evening · Discharging</button>
+                    </div>
+                  </div>
+                  <div class="demo-caption" style="margin-top:6px;">demo values; units W, kW, kWh; SoC 0.1 % scaling applied · Solar = Load + Battery charge + Grid export</div>
+                </div>
+
+                <!-- Tab Panel 2: SOLAR -->
+                <div id="flowPanel-solar" class="flow-subpanel is-hidden">
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Total Solar Power</span>
+                    <span class="subpanel-stat__val" id="subSolarTotal" style="color:var(--color-solar);">2,140 W</span>
+                    <span class="subpanel-stat__meta" id="subSolarSplit">DC PV 1,620 W + AC Solar 520 W</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Solar Energy Today</span>
+                    <span class="subpanel-stat__val">14.8 kWh</span>
+                    <span class="subpanel-stat__meta">DC 11.2 kWh · Accessory 3.6 kWh</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">PV 1 / PV 2 (of 4 inputs)</span>
+                    <span class="subpanel-stat__val" id="subSolarPv">342.4 V / 338.1 V</span>
+                    <span class="subpanel-stat__meta" id="subSolarPvMeta">2.4 A / 2.3 A · Roof Top array</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Array Capacity</span>
+                    <span class="subpanel-stat__val">5.1 kWp</span>
+                    <span class="subpanel-stat__meta" id="subSolarCapMeta">42 % of nameplate at 12:31 PM</span>
+                  </div>
+                </div>
+
+                <!-- Tab Panel 3: CONSUMPTION -->
+                <div id="flowPanel-consumption" class="flow-subpanel is-hidden">
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Active Home Load</span>
+                    <span class="subpanel-stat__val" id="subLoadActive" style="color:var(--series-3);">1,128 W</span>
+                    <span class="subpanel-stat__meta" id="subLoadSource">100 % covered by live solar</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Load Energy Today</span>
+                    <span class="subpanel-stat__val">12.4 kWh</span>
+                    <span class="subpanel-stat__meta">Avg 0.99 kW since 00:00</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Split-Phase L1 / L2</span>
+                    <span class="subpanel-stat__val" id="subLoadPhases">612 W / 516 W</span>
+                    <span class="subpanel-stat__meta">120.8 V / 121.0 V · Balanced</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Peak Demand Today</span>
+                    <span class="subpanel-stat__val">3,420 W</span>
+                    <span class="subpanel-stat__meta">Occurred at 07:45 AM MST</span>
+                  </div>
+                </div>
+
+                <!-- Tab Panel 4: GRID -->
+                <div id="flowPanel-grid" class="flow-subpanel is-hidden">
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Net Grid Power</span>
+                    <span class="subpanel-stat__val" id="subGridNet" style="color:var(--series-2);">-362 W</span>
+                    <span class="subpanel-stat__meta" id="subGridMeta">Exporting (negative = exporting)</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Purchased / Sold Today</span>
+                    <span class="subpanel-stat__val">4.1 / 2.9 kWh</span>
+                    <span class="subpanel-stat__meta">Net +1.2 kWh imported today</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Grid Voltage &amp; Frequency</span>
+                    <span class="subpanel-stat__val">241.8 V · 60.0 Hz</span>
+                    <span class="subpanel-stat__meta">IEEE 1547 · On Grid</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Work Mode</span>
+                    <span class="subpanel-stat__val">Limit Grid Consumption</span>
+                    <span class="subpanel-stat__meta">Grid selling enabled (demo)</span>
+                  </div>
+                </div>
+
+                <!-- Tab Panel 5: BATTERY -->
+                <div id="flowPanel-battery" class="flow-subpanel is-hidden">
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Battery State of Charge</span>
+                    <span class="subpanel-stat__val" id="subBatSoc" style="color:var(--status-green);">29 %</span>
+                    <span class="subpanel-stat__meta" id="subBatSocMeta">Scaled 0.1 % (raw 290) · 1 Pack</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Battery Power</span>
+                    <span class="subpanel-stat__val" id="subBatPower">+650 W</span>
+                    <span class="subpanel-stat__meta" id="subBatPowerMeta">Charging (+ = charging) · 52.4 V · +12.4 A</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">Charge / Discharge Today</span>
+                    <span class="subpanel-stat__val">6.3 / 5.1 kWh</span>
+                    <span class="subpanel-stat__meta">Pack temp 24.5 °C · BMS OK</span>
+                  </div>
+                  <div class="subpanel-stat">
+                    <span class="subpanel-stat__label">BMS Limits</span>
+                    <span class="subpanel-stat__val">150 A / 90 % DoD</span>
+                    <span class="subpanel-stat__meta">10 % SoC floor · Lithium Closed-Loop (CAN)</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- RIGHT: CONDENSED SYSTEM INFO CARD (Scrollable inside card, PII masked by default) -->
+            <section class="card sysinfo-card" id="sec-sysinfo-quick" aria-labelledby="sysInfoQuickHeading">
+              <div class="card__header">
+                <div class="sysinfo-head-left">
+                  <span class="wifi-badge" title="Online via Wi-Fi" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
+                  </span>
+                  <h2 class="card__title" id="sysInfoQuickHeading">System Info</h2>
+                  <span class="tag tag--sky">Role-gated PII</span>
+                </div>
+                <div class="menu-wrap">
+                  <button type="button" class="btn btn--icon" id="sysInfoMenuBtn" aria-label="System Info menu" aria-expanded="false">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+                  </button>
+                  <div class="dropdown-menu" id="sysInfoMenu" role="menu">
+                    <a href="#sec-system" class="dropdown-item" role="menuitem">Jump to full System details</a>
+                    <button type="button" class="dropdown-item" id="copyIdBtn" role="menuitem">Copy Device ID (SAN-DEMO-0042)</button>
+                    <a href="settings.html" class="dropdown-item" role="menuitem">Open Settings (read-only in beta)</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pii-bar">
+                <span style="color:var(--text-secondary);">Customer PII masked by default</span>
+                <button type="button" class="btn btn--xs" data-pii-toggle aria-pressed="false">Show (audited, role: Support Admin)</button>
+              </div>
+
+              <div class="sysinfo-scroll" tabindex="0" aria-label="Condensed system information">
+                <dl class="kv-list">
+                  <div class="kv-row"><dt>Nickname</dt><dd>Sanctuary 2 — Demo Unit</dd></div>
+                  <div class="kv-row"><dt>Address</dt><dd><span class="pii-masked" data-pii data-masked="*** *********** *******, Demo City, UT 84***" data-unmasked="742 Evergreen Terrace, Demo City, UT 84000">*** *********** *******, Demo City, UT 84***</span></dd></div>
+                  <div class="kv-row"><dt>Recent Alerts</dt><dd><span class="tag tag--green">None</span></dd></div>
+                  <div class="kv-row"><dt>System Format</dt><dd>1 Inverter × 1 Battery</dd></div>
+                  <div class="kv-row"><dt>Solar Capacity</dt><dd class="kv-mono">5.1 kWp</dd></div>
+                  <div class="kv-row"><dt>Install Date</dt><dd class="kv-mono">2025-06-14</dd></div>
+                  <div class="kv-row"><dt>Installer</dt><dd>Demo Solar Installations</dd></div>
+                  <div class="kv-row"><dt>Installer Phone</dt><dd class="kv-mono"><span class="pii-masked" data-pii data-masked="(***) ***-0142" data-unmasked="(555) 010-0142">(***) ***-0142</span></dd></div>
+                  <div class="kv-row"><dt>Shared Access</dt><dd>3 users</dd></div>
+                  <div class="kv-row"><dt>Customer Phone</dt><dd class="kv-mono"><span class="pii-masked" data-pii data-masked="(***) ***-0199" data-unmasked="(555) 010-0199">(***) ***-0199</span></dd></div>
+                  <div class="kv-row"><dt>Grid Type</dt><dd>On Grid</dd></div>
+                  <div class="kv-row"><dt>Solar Array Location</dt><dd>Roof Top</dd></div>
+                  <div class="kv-row"><dt>Device Name</dt><dd class="kv-mono">SAN-DEMO-0042</dd></div>
+                </dl>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================
+               HISTORY CHART CARD ("<Name> History")
+               ============================================================ -->
+          <section class="card" id="sec-history" aria-labelledby="historyHeading">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h2 class="chart-title" id="historyHeading">Sanctuary 2 — Demo Unit History</h2>
+                <span class="chart-subtitle" id="historySubtitle">kW left axis (Grid negative = export; Battery positive = charge, negative = discharge) · SoC % right axis · demo values; units W, kW, kWh; SoC 0.1 % scaling applied</span>
+              </div>
+
+              <div class="chart-controls">
+                <div class="segmented" role="group" aria-label="History time range">
+                  <button type="button" class="segmented__btn is-active" data-range="DAY">DAY</button>
+                  <button type="button" class="segmented__btn" data-range="WEEK">WEEK</button>
+                  <button type="button" class="segmented__btn" data-range="MONTH">MONTH</button>
+                  <button type="button" class="segmented__btn" data-range="YEAR">YEAR</button>
+                </div>
+
+                <div class="date-nav">
+                  <button type="button" class="btn btn--icon" id="prevDateBtn" aria-label="Previous period" title="Previous">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <label for="historyDate" class="sr-only">History date</label>
+                  <input type="date" id="historyDate" class="date-input" value="2026-12-11">
+                  <button type="button" class="btn btn--icon" id="nextDateBtn" aria-label="Next period" title="Next">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                  <button type="button" class="btn btn--sm" id="todayBtn">TODAY</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-toolbar">
+              <div class="chart-controls">
+                <label for="presetSelect" class="sr-only">Chart preset</label>
+                <select id="presetSelect" class="select-input" aria-label="Chart preset">
+                  <option value="system" selected>Preset: System Info</option>
+                  <option value="solar_grid">Preset: Solar &amp; Grid</option>
+                  <option value="battery_soc">Preset: Battery &amp; SoC</option>
+                </select>
+                <button type="button" class="btn btn--sm" id="selectParamsBtn" aria-expanded="false" aria-controls="paramPickerPanel">
+                  SELECT PARAMETERS (<span id="paramCountSpan">6</span>)
+                </button>
+              </div>
+
+              <div class="chart-controls">
+                <div class="segmented" role="group" aria-label="History view mode">
+                  <button type="button" class="segmented__btn is-active" id="viewChartBtn" aria-pressed="true">Chart</button>
+                  <button type="button" class="segmented__btn" id="viewTableBtn" aria-pressed="false">Table</button>
+                </div>
+                <button type="button" class="btn btn--icon" id="downloadCsvBtn" aria-label="Download history CSV" title="Download CSV (demo)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible Grouped Parameter Picker -->
+            <div class="param-picker-panel" id="paramPickerPanel">
+              <div class="param-groups-grid">
+                <div>
+                  <p class="param-group__title">Product (kW)</p>
+                  <div class="param-check-list">
+                    <label class="param-check-pill"><input type="checkbox" data-series="solar" checked> Solar</label>
+                    <label class="param-check-pill"><input type="checkbox" data-series="consumption" checked> Consumption</label>
+                    <label class="param-check-pill"><input type="checkbox" data-series="grid" checked> Grid</label>
+                    <label class="param-check-pill"><input type="checkbox" data-series="generator" checked> Generator</label>
+                    <label class="param-check-pill"><input type="checkbox" data-series="dc_solar"> DC Solar</label>
+                    <label class="param-check-pill"><input type="checkbox" data-series="ac_solar"> AC Solar</label>
+                  </div>
+                </div>
+                <div>
+                  <p class="param-group__title">Battery</p>
+                  <div class="param-check-list">
+                    <label class="param-check-pill"><input type="checkbox" data-series="soc" checked> SoC (%)</label>
+                    <label class="param-check-pill"><input type="checkbox" data-series="battery" checked> Battery (kW)</label>
+                  </div>
+                </div>
+                <div>
+                  <p class="param-group__title">Alerts Overlay</p>
+                  <div class="param-check-list">
+                    <label class="param-check-pill"><input type="checkbox" disabled> Alarms (0 today)</label>
+                    <label class="param-check-pill"><input type="checkbox" disabled> Faults (0 today)</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-body">
+              <div id="historyChartWrap">
+                <div class="chart-canvas-wrap" id="chartCanvasWrap">
+                  <svg id="historySvg" class="chart-svg" viewBox="0 0 980 320" role="img"
+                       aria-label="System power and battery SoC history chart"></svg>
+                  <div class="chart-tooltip" id="historyTooltip" role="status" aria-live="polite"></div>
+                </div>
+                <div class="chart-legend" id="historyLegend"></div>
+              </div>
+
+              <div class="data-table-wrap is-hidden" id="historyTableWrap">
+                <table class="data-table">
+                  <thead id="historyTableHead"></thead>
+                  <tbody id="historyTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               COMPONENTS CARD (Chips -> Read-Only Detail Drawer)
+               ============================================================ -->
+          <section class="card" id="sec-components" aria-labelledby="componentsHeading">
+            <div class="card__header">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <h2 class="card__title" id="componentsHeading">Components</h2>
+                <span class="tag tag--neutral">3 linked · Click chip to inspect</span>
+              </div>
+              <div class="chart-controls">
+                <a href="compare.html" class="btn btn--sm btn--primary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+                  Compare
+                </a>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="btn btn--sm btn--icon" disabled aria-disabled="true" title="Read-only beta" aria-label="Add component" aria-describedby="tipAddComp">+</button>
+                  <span class="tip-bubble" role="tooltip" id="tipAddComp">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="components-strip">
+              <button type="button" class="comp-chip" data-comp-id="inverter_1">
+                <span class="comp-chip__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 12h3l2-4 2 8 2-4h2"/></svg>
+                </span>
+                <span class="comp-chip__info">
+                  <span class="comp-chip__name">INVERTER 1 (PARENT) <span class="dot-green"></span></span>
+                  <span class="comp-chip__meta" id="chipInvMeta">Sanctuary 2 · 8 kW · Load 1,128 W</span>
+                </span>
+              </button>
+
+              <button type="button" class="comp-chip" data-comp-id="battery_1">
+                <span class="comp-chip__icon" style="color:var(--status-green);" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></svg>
+                </span>
+                <span class="comp-chip__info">
+                  <span class="comp-chip__name">BATTERY 1 <span class="dot-green"></span></span>
+                  <span class="comp-chip__meta" id="chipBatMeta">29 % SoC · 52.4 V · Charging +650 W</span>
+                </span>
+              </button>
+
+              <button type="button" class="comp-chip" data-comp-id="EMS-C">
+                <span class="comp-chip__icon" style="color:var(--status-sky);" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
+                </span>
+                <span class="comp-chip__info">
+                  <span class="comp-chip__name">EMS-C <span class="dot-green"></span></span>
+                  <span class="comp-chip__meta">Communicator · Wi-Fi -58 dBm</span>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               PRO COLLAPSIBLE SECTIONS BELOW
+               ============================================================ -->
+
+          <!-- 1. INSIGHTS -->
+          <section class="section-card" id="sec-insights" data-collapsible>
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
+                <h2 class="section-title">Insights</h2>
+                <span class="tag tag--green">All clear</span>
+              </button>
+              <span class="mono-tag">Updated 12:31 PM</span>
+            </div>
+            <div class="section-card__body">
+              <div class="insight-banner">
+                <span class="dot-green" style="margin-top:5px;" aria-hidden="true"></span>
+                <div>
+                  <div class="insight-banner__title" id="insightBannerTitle">All clear — Healthy midday solar surplus (demo)</div>
+                  <p class="insight-banner__text" id="insightBannerText">Solar output (2,140 W) covers active load (1,128 W), charges Battery 1 at +650 W, and exports 362 W to the grid (Grid -362 W). Energy balance: 2,140 = 1,128 + 650 + 362 W.</p>
+                </div>
+              </div>
+              <div class="insight-grid">
+                <div class="insight-tile">
+                  <div class="insight-tile__label">Battery Trajectory</div>
+                  <p class="insight-tile__text" id="insightBatTraj">Currently 29 % SoC (+6.3 kWh charged today). On a 14.3 kWh pack, +650 W adds ~4.5 % SoC/hr (~12.3 h to reach 85 % at this constant rate).</p>
+                </div>
+                <div class="insight-tile">
+                  <div class="insight-tile__label">Grid &amp; Energy Balance</div>
+                  <p class="insight-tile__text" id="insightGridBal">Grid reads -362 W (negative = exporting) at 60.0 Hz. Solar = Load + Battery charge + Grid export (2,140 = 1,128 + 650 + 362 W).</p>
+                </div>
+                <div class="insight-tile">
+                  <div class="insight-tile__label">Demo Telemetry Caption</div>
+                  <p class="insight-tile__text">demo values; units W, kW, kWh; SoC 0.1 % scaling applied. Sign convention: Grid negative = exporting; Battery positive = charging, negative = discharging.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. SYSTEM DETAILS (includes Install Date, Installer, Phones, Shared Access) -->
+          <section class="section-card" id="sec-system" data-collapsible>
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
+                <h2 class="section-title">System Details</h2>
+                <span class="status-chip status-chip--online"><span class="dot-green"></span> Online</span>
+                <span class="tag tag--sky">Role-gated PII</span>
+              </button>
+              <div class="section-header-right">
+                <button type="button" class="btn btn--xs" data-pii-toggle aria-pressed="false">Show (audited, role: Support Admin)</button>
+                <span class="mono-tag">Demo metadata</span>
+              </div>
+            </div>
+            <div class="section-card__body">
+              <div class="meta-grid">
+                <div class="meta-tile"><span class="meta-tile__label">Model</span><span class="meta-tile__val">Sanctuary 2 (8 kW)</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Product Line</span><span class="meta-tile__val">Sanctuary Residential ESS</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Organization</span><span class="meta-tile__val">Demo Energy Org</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Source</span><span class="meta-tile__val">Lion Energy</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Simulated</span><span class="meta-tile__val">Demo Prototype Data</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Solar Capacity</span><span class="meta-tile__val meta-tile__val--mono">5.1 kWp</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Grid Type</span><span class="meta-tile__val">On Grid</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Solar Array Location</span><span class="meta-tile__val">Roof Top</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Install Date</span><span class="meta-tile__val meta-tile__val--mono">2025-06-14</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Installer</span><span class="meta-tile__val">Demo Solar Installations</span></div>
+                <div class="meta-tile">
+                  <span class="meta-tile__label">Installer Phone · Role-gated</span>
+                  <span class="meta-tile__val meta-tile__val--mono pii-masked" data-pii data-masked="(***) ***-0142" data-unmasked="(555) 010-0142">(***) ***-0142</span>
+                </div>
+                <div class="meta-tile"><span class="meta-tile__label">Shared Access</span><span class="meta-tile__val">3 users</span></div>
+                <div class="meta-tile">
+                  <span class="meta-tile__label">Customer Phone · Role-gated</span>
+                  <span class="meta-tile__val meta-tile__val--mono pii-masked" data-pii data-masked="(***) ***-0199" data-unmasked="(555) 010-0199">(***) ***-0199</span>
+                </div>
+                <div class="meta-tile"><span class="meta-tile__label">Asset Tag</span><span class="meta-tile__val meta-tile__val--mono">AST-DEMO-0042</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Serial Number</span><span class="meta-tile__val meta-tile__val--mono">S2-DEMO-000042</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">MAC Address</span><span class="meta-tile__val meta-tile__val--mono">AA:BB:CC:DD:EE:42</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Model Number</span><span class="meta-tile__val meta-tile__val--mono">DEMO-SAN2-8K</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">IoT Thing Name</span><span class="meta-tile__val meta-tile__val--mono">SAN-DEMO-0042</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Internal ID</span><span class="meta-tile__val meta-tile__val--mono">prd_demo_0042_9f8a</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Created</span><span class="meta-tile__val meta-tile__val--mono">2025-06-14 09:12 MST</span></div>
+                <div class="meta-tile"><span class="meta-tile__label">Last Updated</span><span class="meta-tile__val meta-tile__val--mono">2026-12-11 12:31 MST</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. LOCATION (Address & Lat/Long masked by default) -->
+          <section class="section-card is-collapsed" id="sec-location" data-collapsible>
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="false">
+                <span class="section-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
+                <h2 class="section-title">Location</h2>
+                <span class="tag tag--neutral">Demo City, UT</span>
+                <span class="tag tag--sky">Role-gated PII</span>
+              </button>
+              <div class="section-header-right">
+                <button type="button" class="btn btn--xs" data-pii-toggle aria-pressed="false">Show (audited, role: Support Admin)</button>
+                <span class="mono-tag">America/Denver (MST)</span>
+              </div>
+            </div>
+            <div class="section-card__body">
+              <div class="location-grid">
+                <div class="meta-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+                  <div class="meta-tile" style="grid-column:span 2;">
+                    <span class="meta-tile__label">Street Address · Role-gated</span>
+                    <span class="meta-tile__val pii-masked" data-pii data-masked="*** *********** *******, Demo City, UT 84***" data-unmasked="742 Evergreen Terrace, Demo City, UT 84000">*** *********** *******, Demo City, UT 84***</span>
+                  </div>
+                  <div class="meta-tile"><span class="meta-tile__label">Timezone</span><span class="meta-tile__val meta-tile__val--mono">America/Denver (UTC-7)</span></div>
+                  <div class="meta-tile">
+                    <span class="meta-tile__label">Coordinates · Role-gated</span>
+                    <span class="meta-tile__val meta-tile__val--mono pii-masked" data-pii data-masked="40.****, -111.****" data-unmasked="40.7608, -111.8910">40.****, -111.****</span>
+                  </div>
+                </div>
+                <div class="map-placeholder">
+                  <svg viewBox="0 0 360 170" role="img" aria-label="Static site schematic map placeholder for Demo City, UT">
+                    <rect width="360" height="170" fill="#0d1118"/>
+                    <path d="M0 40h360M0 95h360M0 142h360M65 0v170M160 0v170M255 0v170M325 0v170" stroke="#1e2534" stroke-width="1"/>
+                    <path d="M20 150 L135 88 L260 94 L345 28" fill="none" stroke="#2c364b" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="180" cy="86" r="26" fill="rgba(240,196,56,0.12)" stroke="rgba(240,196,56,0.35)"/>
+                    <circle cx="180" cy="86" r="7" fill="#f0c438"/>
+                    <circle cx="180" cy="86" r="2.5" fill="#0b0d11"/>
+                    <text x="194" y="82" fill="#f1f4f9" font-size="11" font-weight="600">SAN-DEMO-0042</text>
+                    <text x="194" y="96" fill="#75829a" font-family="ui-monospace, monospace" font-size="10">Offline schematic</text>
+                  </svg>
+                  <div class="map-caption">
+                    <span>Static schematic (no external map tiles)</span>
+                    <span class="pii-masked" data-pii data-masked="40.**° N, 111.**° W" data-unmasked="40.76° N, 111.89° W">40.**° N, 111.**° W</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. REAL-TIME DATA (20 Value Cards, demo values; W, kW, kWh; SoC 0.1 % scaling applied) -->
+          <section class="section-card" id="sec-realtime" data-collapsible>
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
+                <h2 class="section-title">Real-time Data</h2>
+                <span class="tag tag--neutral">20 telemetry points</span>
+              </button>
+              <span class="mono-tag">demo values; units W, kW, kWh; SoC 0.1 % scaling applied</span>
+            </div>
+            <div class="section-card__body">
+              <div class="rt-toolbar">
+                <label for="rtFilterInput" class="sr-only">Filter real-time telemetry cards</label>
+                <input type="search" id="rtFilterInput" class="search-input" placeholder="Filter 20 real-time fields…">
+                <span class="demo-caption" id="rtCaption">Synced with Flow Graph (Midday) · Grid negative = exporting · Battery positive = charging, negative = discharging</span>
+              </div>
+              <div class="rt-grid" id="rtGrid">
+                <!-- Rendered by JS from active flow snapshot -->
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. ALERTS & SUPPORT (Pro Alerts + Smart Support Tabs) -->
+          <section class="section-card" id="sec-alerts" data-collapsible>
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
+                <h2 class="section-title">Alerts &amp; Support</h2>
+                <span class="tag tag--green">0 Active</span>
+              </button>
+              <div class="section-header-right">
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="btn btn--sm" disabled aria-disabled="true" title="Read-only beta" aria-describedby="tipIncident">Create Incident</button>
+                  <span class="tip-bubble" role="tooltip" id="tipIncident">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+            <div class="section-card__body">
+              <div class="support-tabs" role="tablist" aria-label="Support and alert logs">
+                <button type="button" class="support-tab is-active" role="tab" aria-selected="true" data-sup-tab="incidents">Incidents (2)</button>
+                <button type="button" class="support-tab" role="tab" aria-selected="false" data-sup-tab="notifications">Product Notifications</button>
+                <button type="button" class="support-tab" role="tab" aria-selected="false" data-sup-tab="logs">Email &amp; SMS Logs</button>
+                <button type="button" class="support-tab" role="tab" aria-selected="false" data-sup-tab="features">Features &amp; Debug</button>
+                <button type="button" class="support-tab" role="tab" aria-selected="false" data-sup-tab="info">Support Info</button>
+              </div>
+
+              <div id="supPanel-incidents">
+                <ul class="timeline-list">
+                  <li class="timeline-item">
+                    <div>
+                      <strong>INC-DEMO-104 · Wi-Fi brief disconnect (3 min)</strong>
+                      <div style="font-size:12px;color:var(--text-secondary);">Auto-recovered when local router rebooted. No backup interruption.</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span class="tag tag--green">Resolved</span>
+                      <span class="mono-tag">2026-12-08 02:14 MST</span>
+                    </div>
+                  </li>
+                  <li class="timeline-item">
+                    <div>
+                      <strong>INC-DEMO-091 · Commissioning CT orientation check</strong>
+                      <div style="font-size:12px;color:var(--text-secondary);">Checked L1/L2 CT direction on grid import and solar export.</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span class="tag tag--green">Resolved</span>
+                      <span class="mono-tag">2025-06-14 14:22 MST</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div id="supPanel-notifications" class="is-hidden">
+                <ul class="timeline-list">
+                  <li class="timeline-item"><span>Offline Detection Alert (demo threshold)</span><span class="tag tag--green">Enabled</span></li>
+                  <li class="timeline-item"><span>Grid Outage / EPS Mode Notification</span><span class="tag tag--green">Enabled</span></li>
+                  <li class="timeline-item"><span>Low Battery SoC Warning (&lt; 15 %)</span><span class="tag tag--neutral">Muted</span></li>
+                </ul>
+              </div>
+
+              <div id="supPanel-logs" class="is-hidden">
+                <div class="pii-bar pii-bar--inline">
+                  <span style="display:inline-flex;align-items:center;gap:8px;">
+                    <span class="tag tag--sky">Role-gated PII</span>
+                    <span style="color:var(--text-secondary);">Email addresses &amp; SMS phone logs masked by default</span>
+                  </span>
+                  <button type="button" class="btn btn--xs" data-pii-toggle aria-pressed="false">Show (audited, role: Support Admin)</button>
+                </div>
+                <ul class="timeline-list">
+                  <li class="timeline-item">
+                    <span>Email · Monthly Performance Digest &rarr; <span class="pii-masked" data-pii data-masked="d***@example.invalid" data-unmasked="demo-owner@example.invalid">d***@example.invalid</span></span>
+                    <span class="mono-tag">2026-12-01 08:00</span>
+                  </li>
+                  <li class="timeline-item">
+                    <span>SMS · System Online Restored &rarr; <span class="pii-masked" data-pii data-masked="(***) ***-0199" data-unmasked="(555) 010-0199">(***) ***-0199</span></span>
+                    <span class="mono-tag">2026-12-08 02:17</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div id="supPanel-features" class="is-hidden">
+                <div class="meta-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+                  <div class="meta-tile"><span class="meta-tile__label">Debug Tool</span><span class="meta-tile__val">Disabled in read-only beta</span></div>
+                  <div class="meta-tile"><span class="meta-tile__label">Banner Controls</span><span class="meta-tile__val">Disabled in read-only beta</span></div>
+                  <div class="meta-tile"><span class="meta-tile__label">Offline Detection</span><span class="meta-tile__val">Read-only view</span></div>
+                </div>
+              </div>
+
+              <div id="supPanel-info" class="is-hidden">
+                <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">Support tier: Standard Residential Warranty · Commissioning ticket #DEMO-4201 · No open escalations. For writeable register or settings diagnostics, use the legacy Smart portal during beta.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. COMMANDS (EXACT 16 Pro Product-Page Commands: Battery 2, Communicator 6, Inverter 4, Registers 4) -->
+          <section class="section-card section-card--danger" id="sec-commands" data-collapsible>
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="true">
+                <span class="section-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
+                <h2 class="section-title">Commands</h2>
+                <span class="tag tag--danger">16 Pro commands · Writes disabled in beta</span>
+              </button>
+              <a href="settings.html#sec-commands" class="btn btn--sm">Open Settings (read-only in beta)</a>
+            </div>
+
+            <div class="section-card__body">
+              <div class="danger-banner" role="alert">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div>
+                  <strong>Read-only beta:</strong> All write and device-action command buttons below are disabled. Severity tags match Pro's exact 16-command inventory: <strong>Disruptive</strong> actions require an acknowledgement checkbox, and <strong>Set HECO Settings</strong> is <strong>Irreversible</strong> (requires typing <code>CONFIRM</code>). Read-only commands (Alert History, Read Registers, Read Register Batch) trigger demo reads only. Firmware updates are never available here without explicit authorization.
+                </div>
+              </div>
+
+              <!-- Group 1: Battery (2) -->
+              <div class="cmd-group">
+                <h3 class="cmd-group__title">Battery <span class="tag tag--neutral">2</span></h3>
+                <div class="cmd-grid">
+                  <div class="cmd-tile">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Activate Battery</span><span class="tag tag--neutral">Standard</span></div>
+                      <p class="cmd-tile__desc">Sends BMS wake-up / pre-charge pulse to recover a sleeping battery pack.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Pro tag: none</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                  <div class="cmd-tile cmd-tile--risk">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Reset BMS SOC</span><span class="tag tag--danger">Disruptive</span></div>
+                      <p class="cmd-tile__desc">Resets BMS state-of-charge coulomb counter (<code>RST BMS SOC</code>).</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Confirm step: checkbox ack</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm btn--danger" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group 2: Communicator (6) -->
+              <div class="cmd-group">
+                <h3 class="cmd-group__title">Communicator <span class="tag tag--neutral">6</span></h3>
+                <div class="cmd-grid">
+                  <div class="cmd-tile">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Sync Time</span><span class="tag tag--neutral">Write</span></div>
+                      <p class="cmd-tile__desc">Synchronizes communicator clock with server time (treat as a write).</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Pro tag: none · treat as write</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                  <div class="cmd-tile">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Sync Date &amp; Time</span><span class="tag tag--neutral">Write</span></div>
+                      <p class="cmd-tile__desc">Writes local date/time to the settings shadow (treat as a write).</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Pro tag: none · treat as write</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                  <div class="cmd-tile">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Activate Communicator Bluetooth</span><span class="tag tag--neutral">Standard</span></div>
+                      <p class="cmd-tile__desc">Activates local Bluetooth pairing on the WCM communicator.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Pro tag: none</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                  <div class="cmd-tile">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">CT Self Test</span><span class="tag tag--neutral">Standard</span></div>
+                      <p class="cmd-tile__desc">Runs CT polarity check. Requires on-grid operation and SoC &le; 98 % per field notes.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Pro tag: none · on-grid &amp; SoC &le; 98 %</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                  <div class="cmd-tile">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Alert History</span><span class="tag tag--neutral">Read</span></div>
+                      <p class="cmd-tile__desc">Reads stored communicator/inverter alert history buffer.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Pro tag: none (read)</span>
+                      <button type="button" class="btn btn--sm" data-readonly-cmd="Alert History" data-severity="read">Read</button>
+                    </div>
+                  </div>
+                  <div class="cmd-tile cmd-tile--risk">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Reset Communicator</span><span class="tag tag--danger">Disruptive</span></div>
+                      <p class="cmd-tile__desc">Reboots the WCM telemetry module (~2 min portal offline window).</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Confirm step: checkbox ack</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm btn--danger" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group 3: Inverter (4) -->
+              <div class="cmd-group">
+                <h3 class="cmd-group__title">Inverter <span class="tag tag--neutral">4</span></h3>
+                <div class="cmd-grid">
+                  <div class="cmd-tile cmd-tile--risk">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Reset Inverter</span><span class="tag tag--danger">Disruptive</span></div>
+                      <p class="cmd-tile__desc">Soft-reboots inverter controllers; momentarily interrupts backup loads.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Confirm step: checkbox ack</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm btn--danger" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                  <div class="cmd-tile cmd-tile--risk">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Set Default Settings</span><span class="tag tag--danger">Disruptive</span></div>
+                      <p class="cmd-tile__desc">Restores default TOU, battery, and grid settings; requires re-applying custom site settings.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Confirm step: checkbox ack</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm btn--danger" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                  <div class="cmd-tile cmd-tile--risk">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Set HECO Settings</span><span class="tag tag--irreversible">Irreversible</span></div>
+                      <p class="cmd-tile__desc">Overwrites Grid &amp; Work Mode registers with Hawaiian Electric (HECO) profile.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Confirm step: checkbox + type CONFIRM</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm btn--danger" data-severity="Irreversible" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                  <div class="cmd-tile cmd-tile--risk">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Texas Grid Standard</span><span class="tag tag--danger">Disruptive</span></div>
+                      <p class="cmd-tile__desc">Applies Texas grid standard profile (<code>TX GRID STD</code>); momentarily drops grid sync.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Confirm step: checkbox ack</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm btn--danger" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group 4: Registers (4) -->
+              <div class="cmd-group">
+                <h3 class="cmd-group__title">Registers <span class="tag tag--neutral">4</span></h3>
+                <div class="cmd-grid">
+                  <div class="cmd-tile">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Read Registers</span><span class="tag tag--neutral">Read</span></div>
+                      <p class="cmd-tile__desc">Reads Modbus holding register address (hex) from inverter.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Pro tag: none (read)</span>
+                      <button type="button" class="btn btn--sm" data-readonly-cmd="Read Registers" data-severity="read">Read</button>
+                    </div>
+                  </div>
+                  <div class="cmd-tile cmd-tile--risk">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Write Registers</span><span class="tag tag--danger">Disruptive</span></div>
+                      <p class="cmd-tile__desc">Writes a single raw Modbus register directly, bypassing UI validation.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Confirm step: checkbox + raw diff</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm btn--danger" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                  <div class="cmd-tile">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Read Register Batch</span><span class="tag tag--neutral">Read</span></div>
+                      <p class="cmd-tile__desc">Reads a contiguous block of Modbus holding registers.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Pro tag: none (read)</span>
+                      <button type="button" class="btn btn--sm" data-readonly-cmd="Read Register Batch" data-severity="read">Read</button>
+                    </div>
+                  </div>
+                  <div class="cmd-tile cmd-tile--risk">
+                    <div>
+                      <div class="cmd-tile__head"><span class="cmd-tile__name">Write Register Batch</span><span class="tag tag--danger">Disruptive</span></div>
+                      <p class="cmd-tile__desc">Writes multiple contiguous Modbus registers at once; may desync portal shadow.</p>
+                    </div>
+                    <div class="cmd-tile__foot">
+                      <span class="confirm-note">Confirm step: checkbox + raw diff</span>
+                      <span class="tip-wrap" tabindex="0"><button type="button" class="btn btn--sm btn--danger" data-severity="Disruptive" disabled aria-disabled="true" title="Read-only beta">Send Request</button><span class="tip-bubble" role="tooltip">Read-only beta</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Command Activity -->
+              <h3 class="cmd-group__title" style="margin-top:8px;">Recent Command Activity</h3>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Timestamp (MST)</th>
+                      <th>Command</th>
+                      <th>Actor</th>
+                      <th>Result</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>2026-12-10 09:14</td><td>Alert History</td><td><span class="pii-masked" data-pii data-masked="d***-tech@example.invalid" data-unmasked="demo-tech@example.invalid">d***-tech@example.invalid</span></td><td><span class="tag tag--green">OK</span></td></tr>
+                    <tr><td>2026-11-28 16:40</td><td>Sync Date &amp; Time</td><td>system-scheduler</td><td><span class="tag tag--green">ACK</span></td></tr>
+                    <tr><td>2025-06-14 14:19</td><td>CT Self Test</td><td><span class="pii-masked" data-pii data-masked="i***@example.invalid" data-unmasked="installer-demo@example.invalid">i***@example.invalid</span></td><td><span class="tag tag--green">PASS</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. PRODUCT ACCESS (Collapsed by default, emails masked) -->
+          <section class="section-card is-collapsed" id="sec-access" data-collapsible>
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="false">
+                <span class="section-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
+                <h2 class="section-title">Product Access</h2>
+                <span class="tag tag--neutral">3 users</span>
+                <span class="tag tag--sky">Role-gated PII</span>
+              </button>
+              <div class="section-header-right">
+                <button type="button" class="btn btn--xs" data-pii-toggle aria-pressed="false">Show (audited, role: Support Admin)</button>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="btn btn--sm" disabled aria-disabled="true" title="Read-only beta">Manage Access</button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+            <div class="section-card__body">
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>User</th><th>Organization</th><th>Role</th><th>Added</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="pii-masked" data-pii data-masked="d***@example.invalid" data-unmasked="demo-owner@example.invalid">d***@example.invalid</span></td><td>Homeowner</td><td>Owner</td><td>2025-06-14</td></tr>
+                    <tr><td><span class="pii-masked" data-pii data-masked="i***@example.invalid" data-unmasked="installer-demo@example.invalid">i***@example.invalid</span></td><td>Demo Solar Installations</td><td>Installer Read-Only</td><td>2025-06-14</td></tr>
+                    <tr><td><span class="pii-masked" data-pii data-masked="d***-tech@example.invalid" data-unmasked="demo-tech@example.invalid">d***-tech@example.invalid</span></td><td>Lion Support (Demo)</td><td>Support Admin</td><td>2025-06-15</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. SUBSCRIBERS (Collapsed by default, emails masked) -->
+          <section class="section-card is-collapsed" id="sec-subscribers" data-collapsible>
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="false">
+                <span class="section-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
+                <h2 class="section-title">Subscribers</h2>
+                <span class="tag tag--neutral" id="subCountTag">2 subscribers</span>
+                <span class="tag tag--sky">Role-gated PII</span>
+              </button>
+              <div class="section-header-right">
+                <button type="button" class="btn btn--xs" data-pii-toggle aria-pressed="false">Show (audited, role: Support Admin)</button>
+                <span class="tip-wrap" tabindex="0">
+                  <button type="button" class="btn btn--sm" disabled aria-disabled="true" title="Read-only beta">Add Subscriber</button>
+                  <span class="tip-bubble" role="tooltip">Read-only beta</span>
+                </span>
+              </div>
+            </div>
+            <div class="section-card__body">
+              <ul class="timeline-list" id="subscribersList">
+                <li class="timeline-item"><span class="pii-masked" data-pii data-masked="d***@example.invalid" data-unmasked="demo-owner@example.invalid">d***@example.invalid</span><span class="tag tag--neutral">Email + SMS</span></li>
+                <li class="timeline-item"><span class="pii-masked" data-pii data-masked="n***@example.invalid" data-unmasked="noc-demo@example.invalid">n***@example.invalid</span><span class="tag tag--neutral">Critical Alerts Only</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 9. IMAGES (Collapsed by default) -->
+          <section class="section-card is-collapsed" id="sec-images" data-collapsible>
+            <div class="section-card__header">
+              <button type="button" class="section-toggle-btn" aria-expanded="false">
+                <span class="section-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
+                <h2 class="section-title">Images</h2>
+                <span class="tag tag--neutral">3 photos</span>
+              </button>
+              <span class="tip-wrap" tabindex="0">
+                <button type="button" class="btn btn--sm" disabled aria-disabled="true" title="Read-only beta">Upload Image</button>
+                <span class="tip-bubble" role="tooltip">Read-only beta</span>
+              </span>
+            </div>
+            <div class="section-card__body">
+              <div class="images-grid">
+                <figure class="image-card" style="margin:0;">
+                  <svg viewBox="0 0 260 130" role="img" aria-label="Schematic placeholder: Inverter and battery wall installation">
+                    <rect width="260" height="130" fill="#0d1118"/>
+                    <rect x="46" y="24" width="66" height="82" rx="6" fill="#1a202c" stroke="#323c50"/>
+                    <rect x="132" y="34" width="82" height="72" rx="6" fill="#1a202c" stroke="#4ade80" stroke-opacity="0.5"/>
+                    <rect x="64" y="42" width="30" height="18" rx="3" fill="#0f131b" stroke="#f0c438"/>
+                    <text x="130" y="120" text-anchor="middle" fill="#75829a" font-size="10">Static placeholder · No external image</text>
+                  </svg>
+                  <figcaption class="image-card__meta">
+                    <div class="image-card__title">Inverter &amp; Battery Wall</div>
+                    <div class="image-card__sub">2025-06-14 · Garage East Wall</div>
+                  </figcaption>
+                </figure>
+                <figure class="image-card" style="margin:0;">
+                  <svg viewBox="0 0 260 130" role="img" aria-label="Schematic placeholder: Utility panel and CT clamp orientation">
+                    <rect width="260" height="130" fill="#0d1118"/>
+                    <rect x="78" y="18" width="104" height="88" rx="6" fill="#1a202c" stroke="#323c50"/>
+                    <path d="M112 36v52M148 36v52" stroke="#38bdf8" stroke-width="3"/>
+                    <circle cx="112" cy="62" r="9" fill="none" stroke="#f0c438" stroke-width="2"/>
+                    <circle cx="148" cy="62" r="9" fill="none" stroke="#f0c438" stroke-width="2"/>
+                    <text x="130" y="120" text-anchor="middle" fill="#75829a" font-size="10">CT Clamps L1 / L2 · Arrows toward grid</text>
+                  </svg>
+                  <figcaption class="image-card__meta">
+                    <div class="image-card__title">Main Panel &amp; CT Clamps</div>
+                    <div class="image-card__sub">2025-06-14 · Orientation Check</div>
+                  </figcaption>
+                </figure>
+                <figure class="image-card" style="margin:0;">
+                  <svg viewBox="0 0 260 130" role="img" aria-label="Schematic placeholder: Rooftop solar array layout">
+                    <rect width="260" height="130" fill="#0d1118"/>
+                    <polygon points="36,96 130,26 224,96" fill="#141821" stroke="#323c50"/>
+                    <rect x="86" y="54" width="88" height="34" rx="2" fill="rgba(239,68,68,0.16)" stroke="#ef4444"/>
+                    <path d="M108 54v34M130 54v34M152 54v34M86 71h88" stroke="#ef4444" stroke-opacity="0.5"/>
+                    <text x="130" y="120" text-anchor="middle" fill="#75829a" font-size="10">5.1 kWp South-facing Roof Array</text>
+                  </svg>
+                  <figcaption class="image-card__meta">
+                    <div class="image-card__title">Roof Array Overview</div>
+                    <div class="image-card__sub">2025-06-14 · 12 Panels (2 Strings)</div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================
+             STICKY RIGHT-HAND SECTIONS INDEX
+             ============================================================ -->
+        <aside class="sections-rail" aria-label="Page sections index">
+          <div class="sections-rail__head">
+            <span class="sections-rail__title">Sections</span>
+            <button type="button" class="collapse-all-link" id="collapseAllBtn">Collapse all</button>
+          </div>
+          <nav>
+            <ul class="sections-index-list" id="sectionsIndex">
+              <li class="index-divider">At a Glance</li>
+              <li><a href="#sec-flow" class="index-link is-active"><span>Power Flow</span><span class="index-count">Live</span></a></li>
+              <li><a href="#sec-history" class="index-link"><span>History Chart</span><span class="index-count">6</span></a></li>
+              <li><a href="#sec-components" class="index-link"><span>Components</span><span class="index-count">3</span></a></li>
+              <li class="index-divider">System &amp; Ops</li>
+              <li><a href="#sec-insights" class="index-link"><span>Insights</span><span class="index-count">OK</span></a></li>
+              <li><a href="#sec-system" class="index-link"><span>System Details</span><span class="index-count">21</span></a></li>
+              <li><a href="#sec-location" class="index-link"><span>Location</span></a></li>
+              <li><a href="#sec-realtime" class="index-link"><span>Real-time Data</span><span class="index-count">20</span></a></li>
+              <li><a href="#sec-alerts" class="index-link"><span>Alerts &amp; Support</span><span class="index-count">0</span></a></li>
+              <li><a href="#sec-commands" class="index-link index-link--danger"><span>Commands</span><span class="index-count">16</span></a></li>
+              <li><a href="#sec-access" class="index-link"><span>Product Access</span><span class="index-count">3</span></a></li>
+              <li><a href="#sec-subscribers" class="index-link"><span>Subscribers</span><span class="index-count">2</span></a></li>
+              <li><a href="#sec-images" class="index-link"><span>Images</span><span class="index-count">3</span></a></li>
+            </ul>
+          </nav>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       READ-ONLY COMPONENT DETAIL DRAWER (NOT an edit dialog)
+       ============================================================ -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="detail-drawer" id="compDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer__header">
+      <div>
+        <span class="tag tag--neutral" id="drawerTypeTag" style="margin-bottom:6px;">Read-Only Component Inspector</span>
+        <h2 class="drawer__title" id="drawerTitle">Component</h2>
+      </div>
+      <button type="button" class="btn btn--icon" id="closeDrawerBtn" aria-label="Close component drawer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+    <div class="drawer__footer">
+      <a href="compare.html" class="btn btn--sm btn--primary">Open in Compare</a>
+      <span class="tip-wrap" tabindex="0">
+        <button type="button" class="btn btn--sm" disabled aria-disabled="true" title="Read-only beta">Edit Component</button>
+        <span class="tip-bubble" role="tooltip">Read-only beta</span>
+      </span>
+    </div>
+  </aside>
+
+  <!-- Polite Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. Toast Helper
+         -------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2600);
+      }
+
+      /* --------------------------------------------------------------------
+         2. Privacy / PII Role-Gated Mask Toggle (Demo Only) & System Info Menu
+         -------------------------------------------------------------------- */
+      let piiRevealed = false;
+      const piiToggles = Array.from(document.querySelectorAll('[data-pii-toggle]'));
+      const piiFields = Array.from(document.querySelectorAll('[data-pii]'));
+
+      function syncPiiMask() {
+        piiFields.forEach(el => {
+          el.textContent = piiRevealed ? el.dataset.unmasked : el.dataset.masked;
+          el.classList.toggle('is-revealed', piiRevealed);
+        });
+        piiToggles.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(piiRevealed));
+          btn.textContent = piiRevealed
+            ? 'Hide PII (Support Admin)'
+            : 'Show (audited, role: Support Admin)';
+        });
+      }
+
+      piiToggles.forEach(btn => {
+        btn.addEventListener('click', () => {
+          piiRevealed = !piiRevealed;
+          syncPiiMask();
+          showToast(piiRevealed
+            ? 'Demo only: PII revealed (production logs audit event for Support Admin)'
+            : 'Customer PII masked');
+        });
+      });
+
+      const sysInfoMenuBtn = document.getElementById('sysInfoMenuBtn');
+      const sysInfoMenu = document.getElementById('sysInfoMenu');
+      sysInfoMenuBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = sysInfoMenu.classList.toggle('is-open');
+        sysInfoMenuBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', () => {
+        sysInfoMenu.classList.remove('is-open');
+        sysInfoMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+      document.getElementById('copyIdBtn').addEventListener('click', () => {
+        if (navigator.clipboard) navigator.clipboard.writeText('SAN-DEMO-0042').catch(() => {});
+        showToast('Copied SAN-DEMO-0042');
+      });
+
+      // Read-only command demo triggers (Alert History, Read Registers, Read Register Batch)
+      document.querySelectorAll('[data-readonly-cmd]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showToast(`Demo read: ${btn.dataset.readonlyCmd} returned static sample data (no write)`);
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         3. Unified Live Snapshots (Midday / Evening) — Energy Balanced
+            Sign convention everywhere:
+            - Grid: negative = exporting, positive = importing
+            - Battery: positive = charging, negative = discharging
+            Energy balance: Solar = Load + Battery_power + (-Grid_power)
+            Midday:  2,140 = 1,128 + (+650) + (+362)
+            Evening:     0 = 1,430 + (-540) + (-890)
+         -------------------------------------------------------------------- */
+      let currentFlowMode = 'day';
+
+      const SNAPSHOTS = {
+        day: {
+          label: 'Midday',
+          solarW: 2140, solarText: '2,140 W', solarState: 'Producing',
+          dcPvW: '1,620 W', acPvW: '520 W',
+          pvVoltText: '342.4 V / 338.1 V', pvAmpText: '2.4 A / 2.3 A · Roof Top array',
+          capMeta: '42 % of nameplate at 12:31 PM',
+          loadW: 1128, loadText: '1,128 W', loadSource: '100 % covered by live solar',
+          loadPhases: '612 W / 516 W',
+          gridW: -362, gridText: '-362 W', gridState: 'Exporting', gridNote: 'Negative = Exporting',
+          batW: 650, batText: '+650 W', batState: 'Charging', batNote: 'Positive = Charging',
+          batAmp: '+12.4 A', soc: 29, socRaw: 290,
+          insightTitle: 'All clear — Healthy midday solar surplus (demo)',
+          insightText: 'Solar output (2,140 W) covers active load (1,128 W), charges Battery 1 at +650 W, and exports 362 W to the grid (Grid -362 W). Energy balance: 2,140 = 1,128 + 650 + 362 W.',
+          batTraj: 'Currently 29 % SoC (+6.3 kWh charged today). On a 14.3 kWh pack, +650 W adds ~4.5 % SoC/hr (~12.3 h to reach 85 % at this constant rate).',
+          gridBal: 'Grid reads -362 W (negative = exporting) at 60.0 Hz. Solar = Load + Battery charge + Grid export (2,140 = 1,128 + 650 + 362 W).'
+        },
+        evening: {
+          label: 'Evening',
+          solarW: 0, solarText: '0 W', solarState: 'Idle (Night)',
+          dcPvW: '0 W', acPvW: '0 W',
+          pvVoltText: '0.0 V / 0.0 V', pvAmpText: '0.0 A / 0.0 A · Night standby',
+          capMeta: '0 % of nameplate (Evening demo)',
+          loadW: 1430, loadText: '1,430 W', loadSource: 'Supplied by Grid (+890 W) + Battery (-540 W)',
+          loadPhases: '770 W / 660 W',
+          gridW: 890, gridText: '+890 W', gridState: 'Importing', gridNote: 'Positive = Importing',
+          batW: -540, batText: '-540 W', batState: 'Discharging', batNote: 'Negative = Discharging',
+          batAmp: '-10.3 A', soc: 64, socRaw: 640,
+          insightTitle: 'Evening load — Battery discharging with grid assist (demo)',
+          insightText: 'Solar output (0 W) is idle. Active load (1,430 W) is served by Battery 1 discharging (-540 W) and Grid importing (+890 W). Energy balance: 0 = 1,430 + (-540) + (-890) W.',
+          batTraj: 'Currently 64 % SoC. On a 14.3 kWh pack, -540 W discharging uses ~3.8 % SoC/hr (~14.3 h to reach 10 % SoC floor at this constant load).',
+          gridBal: 'Grid reads +890 W (positive = importing) at 60.0 Hz. Solar = Load + Battery + (-Grid): 0 = 1,430 + (-540) - 890 W.'
+        }
+      };
+
+      function getRealtimePoints(mode) {
+        const s = SNAPSHOTS[mode];
+        return [
+          { label: 'Solar Power', val: s.solarText, note: 'DC PV + AC Solar' },
+          { label: 'DC PV Power', val: s.dcPvW, note: 'PV 1–4 DC strings' },
+          { label: 'Accessory Power', val: s.acPvW, note: 'AC-coupled solar' },
+          { label: 'Load Power', val: s.loadText, note: 'Active consumption' },
+          { label: 'Grid Power', val: s.gridText, note: s.gridNote },
+          { label: 'Battery Power', val: s.batText, note: s.batNote },
+          { label: 'Battery State of Charge', val: `${s.soc} %`, note: `Raw ${s.socRaw} × 0.1 %` },
+          { label: 'Generator Total Power', val: '0 W', note: 'Standby' },
+          { label: 'Solar Energy Today', val: '14.8 kWh', note: 'Since 00:00 MST' },
+          { label: 'DC PV Energy Today', val: '11.2 kWh', note: 'DC strings' },
+          { label: 'Accessory PV Energy Today', val: '3.6 kWh', note: 'AC port' },
+          { label: 'Load Energy Today', val: '12.4 kWh', note: 'Home total' },
+          { label: 'Energy Purchased Today', val: '4.1 kWh', note: 'Grid import' },
+          { label: 'Energy Sold Today', val: '2.9 kWh', note: 'Grid export' },
+          { label: 'Battery Charge Today', val: '6.3 kWh', note: 'Into battery' },
+          { label: 'Battery Discharge Today', val: '5.1 kWh', note: 'From battery' },
+          { label: 'Number of Parallel Inverters', val: '1', note: 'Parent only' },
+          { label: 'Number of Batteries in Parallel', val: '1', note: 'BMS online' },
+          { label: 'Alarms', val: '0', note: 'None active' },
+          { label: 'Faults', val: '0', note: 'None active' }
+        ];
+      }
+
+      const rtGrid = document.getElementById('rtGrid');
+      const rtFilterInput = document.getElementById('rtFilterInput');
+      function renderRealtime(q = '') {
+        const points = getRealtimePoints(currentFlowMode);
+        const term = q.trim().toLowerCase();
+        const items = term ? points.filter(p => p.label.toLowerCase().includes(term) || p.note.toLowerCase().includes(term)) : points;
+        rtGrid.innerHTML = items.length ? items.map(p => `
+          <div class="rt-tile">
+            <span class="rt-tile__label">${p.label}</span>
+            <span class="rt-tile__val">${p.val}</span>
+            <span class="rt-tile__note">${p.note}</span>
+          </div>
+        `).join('') : '<div style="grid-column:1/-1;color:var(--text-muted);font-size:13px;">No telemetry fields match your filter.</div>';
+      }
+      rtFilterInput.addEventListener('input', e => renderRealtime(e.target.value));
+
+      /* --------------------------------------------------------------------
+         4. Flow Graph Tabs & Midday / Evening State Preview
+         -------------------------------------------------------------------- */
+      const flowTabs = document.querySelectorAll('[data-flow-tab]');
+      const flowPanels = ['graph', 'solar', 'consumption', 'grid', 'battery'];
+
+      flowTabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.flowTab;
+          flowTabs.forEach(t => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          flowPanels.forEach(p => {
+            document.getElementById('flowPanel-' + p).classList.toggle('is-hidden', p !== target);
+          });
+        });
+      });
+
+      document.getElementById('refreshFlowBtn').addEventListener('click', () => {
+        const now = new Date();
+        const hh = now.getHours() % 12 || 12;
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
+        document.getElementById('flowUpdatedStamp').textContent = `Updated: ${hh}:${mm} ${ampm} (MST)`;
+        document.getElementById('stripUpdatedVal').textContent = `${hh}:${mm} ${ampm}`;
+        showToast('Refreshed demo snapshot timestamp (static fake data)');
+      });
+
+      const flowModeBtns = document.querySelectorAll('[data-flow-mode]');
+      function applyFlowMode(mode) {
+        currentFlowMode = mode;
+        const isDay = mode === 'day';
+        const s = SNAPSHOTS[mode];
+
+        // Flow SVG
+        document.getElementById('flowSvg').setAttribute('aria-label',
+          `Live power flow diagram: Solar ${s.solarText} ${s.solarState.toLowerCase()}, Grid ${s.gridText} ${s.gridState.toLowerCase()}, Battery ${s.soc} percent SoC ${s.batState.toLowerCase()} at ${s.batText}, Consumption ${s.loadText} home load`);
+        document.getElementById('svgSolarVal').textContent = s.solarText;
+        document.getElementById('svgSolarState').textContent = s.solarState;
+        document.getElementById('dotsSolar').classList.toggle('flow-dots--idle', !isDay);
+        document.getElementById('arrowSolar').setAttribute('opacity', isDay ? '0.85' : '0.18');
+
+        document.getElementById('svgGridVal').textContent = s.gridText;
+        document.getElementById('svgGridState').textContent = s.gridState;
+        document.getElementById('svgGridState').setAttribute('fill', isDay ? '#38bdf8' : '#fbbf24');
+        document.getElementById('svgGridPill').setAttribute('fill', isDay ? 'rgba(56,189,248,0.16)' : 'rgba(251,191,36,0.16)');
+        document.getElementById('svgGridPill').setAttribute('stroke', isDay ? 'rgba(56,189,248,0.45)' : 'rgba(251,191,36,0.45)');
+        document.getElementById('dotsGrid').classList.toggle('flow-dots--reverse', !isDay);
+        document.getElementById('arrowGrid').setAttribute('points', isDay ? '362,63 371,68 362,73' : '371,63 362,68 371,73');
+
+        document.getElementById('svgBatSoc').textContent = s.soc + '%';
+        document.getElementById('svgBatRing').setAttribute('stroke-dashoffset', (138.23 * (1 - s.soc / 100)).toFixed(2));
+        document.getElementById('svgBatVal').textContent = s.batText;
+        document.getElementById('svgBatState').textContent = s.batState;
+        document.getElementById('svgBatState').setAttribute('fill', isDay ? '#4ade80' : '#fb923c');
+        document.getElementById('svgBatPill').setAttribute('fill', isDay ? 'rgba(34,197,94,0.16)' : 'rgba(251,146,60,0.16)');
+        document.getElementById('svgBatPill').setAttribute('stroke', isDay ? 'rgba(74,222,128,0.45)' : 'rgba(251,146,60,0.45)');
+        document.getElementById('dotsBattery').classList.toggle('flow-dots--reverse', !isDay);
+        document.getElementById('arrowBattery').setAttribute('points', isDay ? '242,247 233,252 242,257' : '233,247 242,252 233,257');
+
+        document.getElementById('svgLoadVal').textContent = s.loadText;
+
+        // Status strip sync
+        document.getElementById('stripSocTxt').textContent = s.soc + '%';
+        document.getElementById('stripSocArc').setAttribute('stroke-dashoffset', (100.53 * (1 - s.soc / 100)).toFixed(2));
+        document.getElementById('stripBatVal').textContent = `${s.soc} %`;
+        document.getElementById('stripBatSub').textContent = `${s.batState} · ${s.batText}`;
+        document.getElementById('stripSolarSub').textContent = `Live ${s.solarText} · Peak 2.4 kW`;
+
+        // All 4 Flow Subpanels sync
+        document.getElementById('subSolarTotal').textContent = s.solarText;
+        document.getElementById('subSolarSplit').textContent = `DC PV ${s.dcPvW} + AC Solar ${s.acPvW}`;
+        document.getElementById('subSolarPv').textContent = s.pvVoltText;
+        document.getElementById('subSolarPvMeta').textContent = s.pvAmpText;
+        document.getElementById('subSolarCapMeta').textContent = s.capMeta;
+
+        document.getElementById('subLoadActive').textContent = s.loadText;
+        document.getElementById('subLoadSource').textContent = s.loadSource;
+        document.getElementById('subLoadPhases').textContent = s.loadPhases;
+
+        document.getElementById('subGridNet').textContent = s.gridText;
+        document.getElementById('subGridMeta').textContent = `${s.gridState} (${s.gridNote.toLowerCase()})`;
+
+        document.getElementById('subBatSoc').textContent = `${s.soc} %`;
+        document.getElementById('subBatSocMeta').textContent = `Scaled 0.1 % (raw ${s.socRaw}) · 1 Pack`;
+        document.getElementById('subBatPower').textContent = s.batText;
+        document.getElementById('subBatPowerMeta').textContent = `${s.batState} (${s.batNote.toLowerCase()}) · 52.4 V · ${s.batAmp}`;
+
+        // Component chips & Insights sync
+        document.getElementById('chipInvMeta').textContent = `Sanctuary 2 · 8 kW · Load ${s.loadText}`;
+        document.getElementById('chipBatMeta').textContent = `${s.soc} % SoC · 52.4 V · ${s.batState} ${s.batText}`;
+        document.getElementById('insightBannerTitle').textContent = s.insightTitle;
+        document.getElementById('insightBannerText').textContent = s.insightText;
+        document.getElementById('insightBatTraj').textContent = s.batTraj;
+        document.getElementById('insightGridBal').textContent = s.gridBal;
+
+        // Real-time Data (20 cards) sync
+        document.getElementById('rtCaption').textContent = `Synced with Flow Graph (${s.label}) · Grid negative = exporting · Battery positive = charging, negative = discharging`;
+        renderRealtime(rtFilterInput.value);
+      }
+
+      flowModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          flowModeBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+          applyFlowMode(btn.dataset.flowMode);
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         5. History Chart (Dual-Axis kW + SoC %, Combined Tooltip, Bar Month/Year)
+            Solar ALWAYS RED (#ef4444 family); Generator ALWAYS YELLOW (#facc15).
+            Unified sign convention:
+            - Grid: negative = exporting, positive = importing
+            - Battery: positive = charging, negative = discharging
+         -------------------------------------------------------------------- */
+      const HOURS = [
+        '00:00','01:00','02:00','03:00','04:00','05:00','06:00','07:00',
+        '08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00',
+        '16:00','17:00','18:00','19:00','20:00','21:00','22:00','23:00'
+      ];
+
+      const DAY_SERIES = {
+        solar:       { name: 'Solar',       unit: 'kW', axis: 'L', color: '#ef4444', values: [0,0,0,0,0,0,0.02,0.34,0.96,1.62,2.08,2.38,2.14,2.42,2.18,1.54,0.68,0.12,0,0,0,0,0,0] },
+        consumption: { name: 'Consumption', unit: 'kW', axis: 'L', color: '#a78bfa', values: [0.52,0.46,0.44,0.42,0.45,0.58,0.92,1.68,1.34,1.08,1.04,1.10,1.13,1.18,1.09,1.22,1.64,2.18,2.36,1.94,1.42,1.08,0.78,0.61] },
+        grid:        { name: 'Grid',        unit: 'kW', axis: 'L', color: '#38bdf8', values: [0.52,0.46,0.44,0.42,0.45,0.58,0.90,0.62,0.12,-0.10,-0.24,-0.42,-0.36,-0.48,-0.35,-0.08,0.22,0.76,0.98,0.64,0.48,0.44,0.38,0.32] },
+        soc:         { name: 'SoC',         unit: '%',  axis: 'R', color: '#4ade80', values: [34,34,34,33,33,33,32,27,25,24,25,27,29,34,40,44,41,34,26,21,18,16,15,15] },
+        battery:     { name: 'Battery',     unit: 'kW', axis: 'L', color: '#fb923c', values: [0,0,0,0,0,0,0,-0.72,-0.26,0.44,0.80,0.86,0.65,0.76,0.74,0.24,-0.74,-1.30,-1.38,-1.30,-0.94,-0.64,-0.40,-0.29] },
+        generator:   { name: 'Generator',   unit: 'kW', axis: 'L', color: '#facc15', values: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+        dc_solar:    { name: 'DC Solar',    unit: 'kW', axis: 'L', color: '#dc2626', values: [0,0,0,0,0,0,0.02,0.26,0.72,1.22,1.58,1.80,1.62,1.84,1.66,1.16,0.52,0.09,0,0,0,0,0,0] },
+        ac_solar:    { name: 'AC Solar',    unit: 'kW', axis: 'L', color: '#f87171', values: [0,0,0,0,0,0,0,0.08,0.24,0.40,0.50,0.58,0.52,0.58,0.52,0.38,0.16,0.03,0,0,0,0,0,0] }
+      };
+
+      const BAR_DATA = {
+        MONTH: {
+          labels: ['Dec 1','Dec 2','Dec 3','Dec 4','Dec 5','Dec 6','Dec 7','Dec 8','Dec 9','Dec 10','Dec 11'],
+          solar: [16.4, 18.2, 11.5, 19.1, 17.8, 14.2, 9.4, 15.6, 18.9, 17.1, 14.8],
+          sold:  [3.8,  4.9,  1.2,  5.6,  4.4,  2.7,  0.6, 3.1,  5.2,  4.1,  2.9]
+        },
+        YEAR: {
+          labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+          solar: [410, 485, 620, 740, 865, 920, 955, 890, 760, 610, 465, 298],
+          sold:  [82,  118, 195, 260, 340, 390, 415, 370, 285, 180, 102, 58]
+        }
+      };
+
+      let histRange = 'DAY';
+      let histView = 'chart';
+      let activeSeriesIds = ['solar', 'consumption', 'grid', 'soc', 'battery', 'generator'];
+      let mutedSeries = new Set();
+
+      const historySvg = document.getElementById('historySvg');
+      const historyTooltip = document.getElementById('historyTooltip');
+      const historyLegend = document.getElementById('historyLegend');
+      const historySubtitle = document.getElementById('historySubtitle');
+      const historyDate = document.getElementById('historyDate');
+      const paramCountSpan = document.getElementById('paramCountSpan');
+      const paramCheckboxes = document.querySelectorAll('[data-series]');
+
+      function renderHistory() {
+        paramCountSpan.textContent = activeSeriesIds.length;
+        const isBar = histRange === 'MONTH' || histRange === 'YEAR';
+
+        if (isBar) {
+          historySubtitle.textContent = `${histRange === 'MONTH' ? 'Daily' : 'Monthly'} Solar & Sold To Grid totals (kWh) · demo values; units W, kW, kWh; SoC 0.1 % scaling applied`;
+          renderBarChart(BAR_DATA[histRange]);
+          renderBarTable(BAR_DATA[histRange]);
+        } else {
+          historySubtitle.textContent = `${histRange === 'WEEK' ? '7-day sample profile' : '24-hour profile'} · Grid negative = exporting; Battery positive = charging, negative = discharging · demo values; units W, kW, kWh; SoC 0.1 % scaling applied`;
+          const visible = activeSeriesIds.filter(id => !mutedSeries.has(id)).map(id => ({ id, ...DAY_SERIES[id] }));
+          renderLineChart(visible);
+          renderLineLegend(activeSeriesIds.map(id => ({ id, ...DAY_SERIES[id] })));
+          renderLineTable(activeSeriesIds.map(id => ({ id, ...DAY_SERIES[id] })));
+        }
+
+        document.getElementById('historyChartWrap').classList.toggle('is-hidden', histView !== 'chart');
+        document.getElementById('historyTableWrap').classList.toggle('is-hidden', histView !== 'table');
+      }
+
+      function renderLineChart(series) {
+        const W = 980, H = 320;
+        const padL = 58, padR = 54, padT = 20, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const minKw = -1.5, maxKw = 3.0;
+        const xFor = i => padL + (i / (HOURS.length - 1)) * plotW;
+        const yKw = v => padT + ((maxKw - v) / (maxKw - minKw)) * plotH;
+        const ySoc = v => padT + ((100 - v) / 100) * plotH;
+
+        let svg = '';
+        const kwTicks = [-1.5, -0.5, 0, 1.0, 2.0, 3.0];
+        kwTicks.forEach(t => {
+          const y = yKw(t);
+          svg += `<line class="${t === 0 ? 'grid-line--zero' : 'grid-line'}" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"/>`;
+          svg += `<text class="axis-label" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${t.toFixed(1)}</text>`;
+        });
+
+        [0, 25, 50, 75, 100].forEach(pct => {
+          const y = ySoc(pct);
+          svg += `<text class="axis-label" x="${W - padR + 8}" y="${(y + 4).toFixed(1)}" text-anchor="start">${pct}%</text>`;
+        });
+
+        svg += `<text class="axis-title" x="${padL}" y="12">Power (kW)</text>`;
+        svg += `<text class="axis-title" x="${W - padR}" y="12" text-anchor="end">SoC (%)</text>`;
+
+        HOURS.forEach((h, i) => {
+          if (i % 3 === 0 || i === HOURS.length - 1) {
+            svg += `<text class="axis-label" x="${xFor(i).toFixed(1)}" y="${H - 10}" text-anchor="middle">${h}</text>`;
+          }
+        });
+
+        series.forEach(s => {
+          const pts = s.values.map((v, i) => `${xFor(i).toFixed(1)},${(s.axis === 'R' ? ySoc(v) : yKw(v)).toFixed(1)}`).join(' ');
+          const dash = s.axis === 'R' ? ' stroke-dasharray="5 3"' : '';
+          svg += `<polyline fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"${dash} points="${pts}"/>`;
+        });
+
+        svg += `<line id="histHoverLine" class="hover-line" x1="0" y1="${padT}" x2="0" y2="${H - padB}" opacity="0"/>`;
+        svg += `<g id="histHoverDots"></g>`;
+        svg += `<rect id="histCapture" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" tabindex="0" aria-label="Interactive history chart plot. Use left and right arrow keys to inspect hourly values."/>`;
+
+        historySvg.innerHTML = svg;
+
+        const capture = document.getElementById('histCapture');
+        const hoverLine = document.getElementById('histHoverLine');
+        const hoverDots = document.getElementById('histHoverDots');
+        let activeIdx = 12;
+
+        function showAt(idx) {
+          idx = Math.max(0, Math.min(HOURS.length - 1, idx));
+          activeIdx = idx;
+          const x = xFor(idx);
+          hoverLine.setAttribute('x1', x);
+          hoverLine.setAttribute('x2', x);
+          hoverLine.setAttribute('opacity', '1');
+
+          hoverDots.innerHTML = series.map(s => {
+            const y = s.axis === 'R' ? ySoc(s.values[idx]) : yKw(s.values[idx]);
+            return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${s.color}" stroke="#0b0d11" stroke-width="1.5"/>`;
+          }).join('');
+
+          const dt = historyDate.value || '2026-12-11';
+          historyTooltip.innerHTML = `
+            <div class="tooltip-time">${dt} · ${HOURS[idx]} MST</div>
+            ${series.map(s => `
+              <div class="tooltip-row">
+                <span class="tooltip-row__name"><span class="series-swatch" style="background:${s.color}"></span>${s.name}</span>
+                <span class="tooltip-row__val">${s.axis === 'R' ? s.values[idx] + ' %' : (s.values[idx] > 0 && (s.id === 'battery' || s.id === 'grid') ? '+' : '') + s.values[idx].toFixed(2) + ' kW'}</span>
+              </div>
+            `).join('')}
+          `;
+          const pct = x / W;
+          historyTooltip.style.left = pct > 0.62 ? 'auto' : Math.min(pct * 100 + 2, 65) + '%';
+          historyTooltip.style.right = pct > 0.62 ? (100 - pct * 100 + 2) + '%' : 'auto';
+          historyTooltip.classList.add('is-visible');
+        }
+
+        function hideHover() {
+          hoverLine.setAttribute('opacity', '0');
+          hoverDots.innerHTML = '';
+          historyTooltip.classList.remove('is-visible');
+        }
+
+        capture.addEventListener('mousemove', e => {
+          const rect = historySvg.getBoundingClientRect();
+          const relX = ((e.clientX - rect.left) / rect.width) * W;
+          const idx = Math.round(((relX - padL) / plotW) * (HOURS.length - 1));
+          showAt(idx);
+        });
+        capture.addEventListener('mouseleave', hideHover);
+        capture.addEventListener('focus', () => showAt(activeIdx));
+        capture.addEventListener('blur', hideHover);
+        capture.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); showAt(activeIdx + 1); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); showAt(activeIdx - 1); }
+        });
+      }
+
+      function renderBarChart(barData) {
+        const W = 980, H = 320;
+        const padL = 58, padR = 24, padT = 22, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const maxVal = Math.ceil(Math.max(...barData.solar) * 1.15);
+        const yFor = v => padT + ((maxVal - v) / maxVal) * plotH;
+        const step = plotW / barData.labels.length;
+
+        let svg = '';
+        for (let t = 0; t <= 4; t++) {
+          const val = (maxVal / 4) * t;
+          const y = yFor(val);
+          svg += `<line class="grid-line" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"/>`;
+          svg += `<text class="axis-label" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${Math.round(val)}</text>`;
+        }
+        svg += `<text class="axis-title" x="${padL}" y="13">Energy (kWh)</text>`;
+
+        barData.labels.forEach((lbl, i) => {
+          const gx = padL + i * step + step * 0.16;
+          const bw = Math.min(24, step * 0.3);
+          const sY = yFor(barData.solar[i]);
+          const eY = yFor(barData.sold[i]);
+          svg += `<rect x="${gx.toFixed(1)}" y="${sY.toFixed(1)}" width="${bw.toFixed(1)}" height="${(H - padB - sY).toFixed(1)}" rx="3" fill="#ef4444"/>`;
+          svg += `<rect x="${(gx + bw + 4).toFixed(1)}" y="${eY.toFixed(1)}" width="${bw.toFixed(1)}" height="${(H - padB - eY).toFixed(1)}" rx="3" fill="#38bdf8"/>`;
+          svg += `<text class="axis-label" x="${(gx + bw + 2).toFixed(1)}" y="${H - 10}" text-anchor="middle">${lbl}</text>`;
+        });
+
+        historySvg.innerHTML = svg;
+        historyTooltip.classList.remove('is-visible');
+        const totSolar = barData.solar.reduce((a, b) => a + b, 0).toFixed(1);
+        const totSold = barData.sold.reduce((a, b) => a + b, 0).toFixed(1);
+        historyLegend.innerHTML = `
+          <div class="legend-item"><span class="legend-line" style="background:#ef4444"></span><div><div class="legend-name">Solar Generation</div><div class="legend-stats">Total ${totSolar} kWh</div></div></div>
+          <div class="legend-item"><span class="legend-line" style="background:#38bdf8"></span><div><div class="legend-name">Sold To Grid</div><div class="legend-stats">Total ${totSold} kWh</div></div></div>
+        `;
+      }
+
+      function renderLineLegend(series) {
+        historyLegend.innerHTML = series.map(s => {
+          const min = Math.min(...s.values);
+          const max = Math.max(...s.values);
+          const avg = (s.values.reduce((a, b) => a + b, 0) / s.values.length).toFixed(s.axis === 'R' ? 0 : 2);
+          const fmt = v => s.axis === 'R' ? `${v}%` : `${v.toFixed(2)}`;
+          const isMuted = mutedSeries.has(s.id);
+          return `
+            <button type="button" class="legend-item ${isMuted ? 'is-muted' : ''}" data-toggle-series="${s.id}" aria-pressed="${!isMuted}">
+              <span class="legend-line" style="background:${s.color}"></span>
+              <div>
+                <div class="legend-name">${s.name}</div>
+                <div class="legend-stats">Min ${fmt(min)} · Avg ${avg}${s.axis === 'R' ? '%' : ''} · Max ${fmt(max)} ${s.unit}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderLineTable(series) {
+        const dt = historyDate.value || '2026-12-11';
+        document.getElementById('historyTableHead').innerHTML = `<tr><th>Timestamp</th>${series.map(s => `<th>${s.name} (${s.unit})</th>`).join('')}</tr>`;
+        document.getElementById('historyTableBody').innerHTML = HOURS.map((h, i) => `
+          <tr>
+            <td>${dt} ${h}</td>
+            ${series.map(s => `<td>${s.axis === 'R' ? s.values[i] : s.values[i].toFixed(2)}</td>`).join('')}
+          </tr>
+        `).join('');
+      }
+
+      function renderBarTable(barData) {
+        document.getElementById('historyTableHead').innerHTML = '<tr><th>Period</th><th>Solar (kWh)</th><th>Sold To Grid (kWh)</th></tr>';
+        document.getElementById('historyTableBody').innerHTML = barData.labels.map((l, i) => `
+          <tr><td>${l}</td><td>${barData.solar[i]}</td><td>${barData.sold[i]}</td></tr>
+        `).join('');
+      }
+
+      historyLegend.addEventListener('click', e => {
+        const btn = e.target.closest('[data-toggle-series]');
+        if (!btn) return;
+        const id = btn.dataset.toggleSeries;
+        if (mutedSeries.has(id)) mutedSeries.delete(id); else mutedSeries.add(id);
+        renderHistory();
+      });
+
+      document.querySelectorAll('[data-range]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-range]').forEach(b => b.classList.toggle('is-active', b === btn));
+          histRange = btn.dataset.range;
+          renderHistory();
+        });
+      });
+
+      document.getElementById('viewChartBtn').addEventListener('click', () => {
+        histView = 'chart';
+        document.getElementById('viewChartBtn').classList.add('is-active');
+        document.getElementById('viewTableBtn').classList.remove('is-active');
+        renderHistory();
+      });
+      document.getElementById('viewTableBtn').addEventListener('click', () => {
+        histView = 'table';
+        document.getElementById('viewTableBtn').classList.add('is-active');
+        document.getElementById('viewChartBtn').classList.remove('is-active');
+        renderHistory();
+      });
+
+      const selectParamsBtn = document.getElementById('selectParamsBtn');
+      const paramPickerPanel = document.getElementById('paramPickerPanel');
+      selectParamsBtn.addEventListener('click', () => {
+        const open = paramPickerPanel.classList.toggle('is-open');
+        selectParamsBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      paramCheckboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          activeSeriesIds = Array.from(paramCheckboxes).filter(x => x.checked).map(x => x.dataset.series);
+          if (!activeSeriesIds.length) {
+            cb.checked = true;
+            activeSeriesIds = [cb.dataset.series];
+            showToast('Keep at least one series selected');
+          }
+          renderHistory();
+        });
+      });
+
+      document.getElementById('presetSelect').addEventListener('change', e => {
+        const presets = {
+          system: ['solar', 'consumption', 'grid', 'soc', 'battery', 'generator'],
+          solar_grid: ['solar', 'dc_solar', 'ac_solar', 'grid'],
+          battery_soc: ['soc', 'battery', 'consumption']
+        };
+        activeSeriesIds = presets[e.target.value] || presets.system;
+        mutedSeries.clear();
+        paramCheckboxes.forEach(cb => { cb.checked = activeSeriesIds.includes(cb.dataset.series); });
+        renderHistory();
+      });
+
+      function shiftDate(deltaDays) {
+        const d = new Date((historyDate.value || '2026-12-11') + 'T12:00:00');
+        d.setDate(d.getDate() + deltaDays);
+        historyDate.value = d.toISOString().slice(0, 10);
+        renderHistory();
+      }
+      document.getElementById('prevDateBtn').addEventListener('click', () => shiftDate(-1));
+      document.getElementById('nextDateBtn').addEventListener('click', () => shiftDate(1));
+      document.getElementById('todayBtn').addEventListener('click', () => {
+        historyDate.value = '2026-12-11';
+        renderHistory();
+      });
+      document.getElementById('downloadCsvBtn').addEventListener('click', () => {
+        showToast('Demo CSV export ready (static prototype, no network call)');
+      });
+
+      /* --------------------------------------------------------------------
+         6. Alerts & Support Sub-Tabs
+         -------------------------------------------------------------------- */
+      const supTabs = document.querySelectorAll('[data-sup-tab]');
+      const supPanels = ['incidents', 'notifications', 'logs', 'features', 'info'];
+      supTabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.supTab;
+          supTabs.forEach(t => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          supPanels.forEach(p => {
+            document.getElementById('supPanel-' + p).classList.toggle('is-hidden', p !== target);
+          });
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         7. Read-Only Component Detail Drawer (Real IDs: inverter_1, battery_1, EMS-C)
+         -------------------------------------------------------------------- */
+      function getCompData(compId) {
+        const s = SNAPSHOTS[currentFlowMode];
+        const map = {
+          inverter_1: {
+            title: 'INVERTER 1 (PARENT)',
+            type: 'Hybrid Inverter · Read-Only',
+            rows: [
+              ['Component Key', 'inverter_1'],
+              ['Model', 'Sanctuary 2 (8 kW)'],
+              ['Serial Number', 'INV-DEMO-0042-A'],
+              ['Status', 'Online · Normal Run'],
+              ['DC PV Power', `${s.dcPvW} (${s.pvVoltText})`],
+              ['AC Output Load', `${s.loadText} (${s.loadPhases})`],
+              ['Grid Power', `${s.gridText} (${s.gridState})`],
+              ['Grid Voltage / Freq', '241.8 V / 60.0 Hz'],
+              ['Internal Temp', '36.2 °C'],
+              ['Active Faults', 'None (0)']
+            ]
+          },
+          battery_1: {
+            title: 'BATTERY 1',
+            type: 'Lithium BMS Pack · Read-Only',
+            rows: [
+              ['Component Key', 'battery_1'],
+              ['Chemistry / Protocol', 'LiFePO4 · Closed-Loop CAN'],
+              ['Serial Number', 'BAT-DEMO-0042-01'],
+              ['State of Charge', `${s.soc} % (raw ${s.socRaw} × 0.1 %)`],
+              ['Power / State', `${s.batText} · ${s.batState} (${s.batNote})`],
+              ['Pack Voltage', '52.4 V (0.1 V scaled)'],
+              ['Pack Current', s.batAmp],
+              ['On-Grid DoD Limit', '90 % DoD (10 % SoC floor)'],
+              ['Cell Min / Max', '3.27 V / 3.28 V (Δ 10 mV)'],
+              ['Pack Temp', '24.5 °C']
+            ]
+          },
+          'EMS-C': {
+            title: 'EMS-C (Communicator)',
+            type: 'WCM Gateway · Read-Only',
+            rows: [
+              ['Component Key', 'EMS-C'],
+              ['IoT Thing Name', 'SAN-DEMO-0042'],
+              ['MAC Address', 'AA:BB:CC:DD:EE:42'],
+              ['Network', 'Wi-Fi (-58 dBm, Good)'],
+              ['Last Heartbeat', '2026-12-11 12:31:04 MST']
+            ]
+          }
+        };
+        return map[compId];
+      }
+
+      const compDrawer = document.getElementById('compDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      let lastTriggerEl = null;
+
+      function openDrawer(compId, triggerEl) {
+        const data = getCompData(compId);
+        if (!data) return;
+        lastTriggerEl = triggerEl || null;
+        document.getElementById('drawerTypeTag').textContent = data.type;
+        document.getElementById('drawerTitle').textContent = data.title;
+        document.getElementById('drawerBody').innerHTML = `
+          <div class="readonly-banner" style="padding:8px 12px;border:1px solid var(--status-amber-border);border-radius:var(--radius-md);">
+            <span class="readonly-banner__left"><span class="dot-amber"></span><span>Read-only inspector. Component edits are disabled in beta.</span></span>
+          </div>
+          <dl class="kv-list">
+            ${data.rows.map(([k, v]) => `<div class="kv-row"><dt>${k}</dt><dd class="kv-mono">${v}</dd></div>`).join('')}
+          </dl>
+        `;
+        compDrawer.classList.add('is-open');
+        compDrawer.setAttribute('aria-hidden', 'false');
+        drawerBackdrop.classList.add('is-open');
+        closeDrawerBtn.focus();
+      }
+
+      function closeDrawer() {
+        compDrawer.classList.remove('is-open');
+        compDrawer.setAttribute('aria-hidden', 'true');
+        drawerBackdrop.classList.remove('is-open');
+        if (lastTriggerEl) lastTriggerEl.focus();
+      }
+
+      document.querySelectorAll('[data-comp-id]').forEach(chip => {
+        chip.addEventListener('click', () => openDrawer(chip.dataset.compId, chip));
+      });
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && compDrawer.classList.contains('is-open')) closeDrawer();
+      });
+
+      /* --------------------------------------------------------------------
+         8. Collapsible Section Cards, SECTIONS Index & Mobile Sidebar
+         -------------------------------------------------------------------- */
+      const collapsibleCards = Array.from(document.querySelectorAll('[data-collapsible]'));
+      const collapseAllBtn = document.getElementById('collapseAllBtn');
+
+      function updateCollapseAllLabel() {
+        const anyOpen = collapsibleCards.some(c => !c.classList.contains('is-collapsed'));
+        collapseAllBtn.textContent = anyOpen ? 'Collapse all' : 'Expand all';
+      }
+
+      collapsibleCards.forEach(card => {
+        const toggle = card.querySelector('.section-toggle-btn');
+        toggle.addEventListener('click', () => {
+          const collapsed = card.classList.toggle('is-collapsed');
+          toggle.setAttribute('aria-expanded', String(!collapsed));
+          updateCollapseAllLabel();
+        });
+      });
+
+      collapseAllBtn.addEventListener('click', () => {
+        const shouldCollapse = collapsibleCards.some(c => !c.classList.contains('is-collapsed'));
+        collapsibleCards.forEach(card => {
+          card.classList.toggle('is-collapsed', shouldCollapse);
+          card.querySelector('.section-toggle-btn').setAttribute('aria-expanded', String(!shouldCollapse));
+        });
+        updateCollapseAllLabel();
+      });
+
+      const indexLinks = Array.from(document.querySelectorAll('#sectionsIndex .index-link'));
+      indexLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          indexLinks.forEach(l => l.classList.remove('is-active'));
+          link.classList.add('is-active');
+          const target = document.querySelector(link.getAttribute('href'));
+          if (target && target.classList.contains('is-collapsed')) {
+            target.classList.remove('is-collapsed');
+            target.querySelector('.section-toggle-btn').setAttribute('aria-expanded', 'true');
+            updateCollapseAllLabel();
+          }
+        });
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+      function toggleSidebar(open) {
+        sidebar.classList.toggle('is-open', open);
+        sidebarBackdrop.classList.toggle('is-open', open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+      mobileMenuBtn.addEventListener('click', () => toggleSidebar(!sidebar.classList.contains('is-open')));
+      sidebarBackdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // Initial renders
+      syncPiiMask();
+      applyFlowMode('day');
+      renderHistory();
+      updateCollapseAllLabel();
+    })();
+  </script>
+</body>
+</html>

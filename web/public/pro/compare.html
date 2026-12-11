@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Component History — Lion Pro (Beta Prototype)</title>
+  <link rel="stylesheet" href="compare.css">
+</head>
+<!-- HANDOFF NOTE: parameter IDs, units, and component IDs here are invented placeholders; real components are EMS-C, battery_1, inverter_1. Visual direction only. -->
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="mobile-bar">
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      Menu
+    </button>
+    <span class="brand-name">Lion Pro <span class="brand-badge">Beta</span></span>
+    <a href="settings.html" class="btn btn--sm">Settings</a>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">L</div>
+        <div class="brand-text">
+          <span class="brand-name">Lion Energy</span>
+          <span class="brand-badge">Pro Portal · Beta</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Navigation</div>
+      <nav>
+        <ul class="nav-list">
+          <li>
+            <a href="#workspace" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Workspace
+            </a>
+          </li>
+          <li>
+            <a href="#dashboard" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="#users" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              Users
+            </a>
+          </li>
+          <li>
+            <a href="#organizations" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+              Organizations
+            </a>
+          </li>
+          <li>
+            <a href="product.html" class="nav-link is-active" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+              Products
+            </a>
+          </li>
+          <li>
+            <a href="product.html#sec-alerts" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+              Alerts
+            </a>
+          </li>
+          <li>
+            <a href="#applogs" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+              App logs
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="env-pill"><span class="dot-green"></span> Static Design Prototype</span>
+        <span>Fake data only · Read-only beta</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-area">
+      <header class="page-header">
+        <div class="header-top-row">
+          <div>
+            <div class="breadcrumbs">
+              <span>Products</span>
+              <span aria-hidden="true">/</span>
+              <strong>Sanctuary 2 — Demo Unit</strong>
+              <span aria-hidden="true">/</span>
+              <span>Compare</span>
+            </div>
+            <div class="product-title-row">
+              <h1 class="product-title">Sanctuary 2 — Demo Unit</h1>
+              <span class="mono-tag">SAN-DEMO-0042</span>
+              <span class="status-chip status-chip--online"><span class="dot-green"></span> Online</span>
+            </div>
+          </div>
+
+          <!-- Instant prototype preview toggle for populated vs empty state -->
+          <div class="demo-switcher" role="group" aria-label="Prototype state preview">
+            <span class="demo-switcher-label">Preview state</span>
+            <div class="segmented segmented--pill">
+              <button type="button" class="segmented__btn is-active" id="demoPopulatedBtn">Populated (3)</button>
+              <button type="button" class="segmented__btn" id="demoEmptyBtn">Empty state</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="pill-tabs" aria-label="Product sections">
+          <a href="product.html" class="pill-tab">Overview</a>
+          <a href="product.html#sec-history" class="pill-tab">History</a>
+          <a href="compare.html" class="pill-tab is-active" aria-current="page">Compare</a>
+          <a href="settings.html" class="pill-tab">Settings</a>
+          <a href="#compliance" class="pill-tab">Compliance</a>
+          <a href="#wcm" class="pill-tab">WCM</a>
+        </nav>
+      </header>
+
+      <!-- Persistent Read-only Beta Banner -->
+      <div class="readonly-banner" role="note" aria-label="Read-only beta notice">
+        <span class="readonly-banner__left">
+          <span class="dot-amber" aria-hidden="true"></span>
+          <span><strong>READ-ONLY BETA:</strong> Saving or renaming comparison presets is disabled in this preview. Plotting, filtering, presets playback, and CSV export remain interactive.</span>
+        </span>
+        <span class="mono-tag">Demo telemetry · SAN-DEMO-0042</span>
+      </div>
+
+      <main class="page-content" id="main-content">
+        <!-- Saved Presets Strip -->
+        <section class="card presets-bar" aria-label="Saved comparison presets">
+          <div class="presets-left" id="presetChips">
+            <span class="bar-label">Saved Presets</span>
+            <!-- Rendered by JS -->
+          </div>
+          <div class="presets-right">
+            <label for="savedSetsSelect" class="sr-only">Saved sets dropdown</label>
+            <select id="savedSetsSelect" class="select-input" aria-label="Saved sets">
+              <option value="">Saved Sets…</option>
+            </select>
+            <span class="tip-wrap" tabindex="0">
+              <button type="button" class="btn btn--sm" id="renamePresetBtn" disabled aria-disabled="true" title="Read-only beta" aria-describedby="tipRenamePreset">Rename</button>
+              <span class="tip-bubble" role="tooltip" id="tipRenamePreset">Read-only beta</span>
+            </span>
+            <span class="tip-wrap" tabindex="0">
+              <button type="button" class="btn btn--sm btn--primary" id="savePresetBtn" disabled aria-disabled="true" title="Read-only beta" aria-describedby="tipSaveSet">Save Set</button>
+              <span class="tip-bubble" role="tooltip" id="tipSaveSet">Read-only beta</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Top Chart Card -->
+        <section class="card chart-card" aria-labelledby="chartHeading">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h2 class="chart-title" id="chartHeading">Compare Component History</h2>
+              <span class="chart-subtitle" id="chartSubtitle">Single product · 2 components · Dual-axis unit scaling (V left, % right)</span>
+            </div>
+
+            <div class="chart-controls">
+              <div class="segmented" role="group" aria-label="Time range">
+                <button type="button" class="segmented__btn is-active" data-range="DAY">DAY</button>
+                <button type="button" class="segmented__btn" data-range="WEEK">WEEK</button>
+                <button type="button" class="segmented__btn" data-range="MONTH">MONTH</button>
+                <button type="button" class="segmented__btn" data-range="YEAR">YEAR</button>
+              </div>
+
+              <div class="date-nav">
+                <button type="button" class="btn btn--icon" id="prevDateBtn" aria-label="Previous period" title="Previous">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <label for="datePicker" class="sr-only">Select date</label>
+                <input type="date" id="datePicker" class="date-input" value="2026-12-11">
+                <button type="button" class="btn btn--icon" id="nextDateBtn" aria-label="Next period" title="Next">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+                <button type="button" class="btn btn--sm" id="todayBtn">TODAY</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pro Filter Chips & Chart / Table Toggle -->
+          <div class="chart-toolbar">
+            <div class="filter-chips-row">
+              <span class="filter-chip filter-chip--accent">Parameters <strong id="paramCountChip">3</strong></span>
+              <span class="filter-chip">Date Range <strong id="dateRangeChip">Today</strong></span>
+              <button type="button" class="link-btn" id="clearAllChipBtn">Clear all</button>
+            </div>
+
+            <div class="chart-controls">
+              <div class="segmented" role="group" aria-label="Display mode">
+                <button type="button" class="segmented__btn is-active" id="modeChartBtn" aria-pressed="true">Chart</button>
+                <button type="button" class="segmented__btn" id="modeTableBtn" aria-pressed="false">Table</button>
+              </div>
+              <button type="button" class="btn btn--icon" id="downloadBtn" aria-label="Export CSV" title="Download CSV (demo)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selected Series Removable Chips -->
+          <div class="selected-series-strip" id="selectedChips" aria-label="Selected series" aria-live="polite"></div>
+
+          <!-- Main Chart / Empty / Table Body -->
+          <div class="chart-body">
+            <!-- Populated SVG Chart Container -->
+            <div id="chartView">
+              <div class="chart-canvas-wrap" id="chartCanvasWrap">
+                <svg id="compareSvg" class="chart-svg" viewBox="0 0 980 340" role="img" aria-label="Component comparison time-series chart"></svg>
+                <div class="chart-tooltip" id="chartTooltip" role="status" aria-live="polite"></div>
+              </div>
+              <div class="chart-legend" id="chartLegend"></div>
+            </div>
+
+            <!-- Empty State ("No Parameters Selected") -->
+            <div class="chart-empty is-hidden" id="emptyView">
+              <div class="chart-empty__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6" stroke-dasharray="2 2"/></svg>
+              </div>
+              <h3 class="chart-empty__title">No Parameters Selected</h3>
+              <p class="chart-empty__desc">
+                Select any combination of parameters and components below, or load a saved preset to plot them together on one timeline.
+              </p>
+              <div class="chart-empty__actions">
+                <button type="button" class="btn btn--primary" id="emptyLoadPresetBtn">Load "Battery &amp; Inverter Volts - 3x6"</button>
+                <button type="button" class="btn" id="emptyLoadSolarBtn">Load "4x Solar Volts - 1x3"</button>
+              </div>
+            </div>
+
+            <!-- Table View (Pro parity) -->
+            <div class="data-table-wrap is-hidden" id="tableView">
+              <table class="data-table" id="dataTable">
+                <thead id="dataTableHead"></thead>
+                <tbody id="dataTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Parameter Picker Card -->
+        <section class="card picker-card" aria-labelledby="pickerHeading">
+          <div class="picker-header">
+            <div class="picker-title-row">
+              <h2 class="picker-title" id="pickerHeading">Parameter Picker</h2>
+              <span class="filter-chip">Components <strong>Inverter 1 (Parent), Battery 1</strong></span>
+            </div>
+
+            <div class="picker-actions">
+              <button type="button" class="btn btn--sm btn--primary" id="plotBtn">PLOT</button>
+              <button type="button" class="btn btn--sm" id="clearBtn">CLEAR</button>
+              <span class="tip-wrap" tabindex="0">
+                <button type="button" class="btn btn--sm" id="pickerSaveBtn" disabled aria-disabled="true" title="Read-only beta" aria-describedby="tipPickerSave">SAVE</button>
+                <span class="tip-bubble" role="tooltip" id="tipPickerSave">Read-only beta</span>
+              </span>
+              <div class="segmented" role="group" aria-label="Picker layout">
+                <button type="button" class="segmented__btn is-active" id="viewTabsBtn" title="Category tabs + checkbox matrix" aria-pressed="true">Tabs</button>
+                <button type="button" class="segmented__btn" id="viewAccordionBtn" title="Collapsible accordion list view" aria-pressed="false">
+                  <span style="display:inline-flex;align-items:center;gap:4px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    List
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="picker-controls-bar">
+            <div class="search-box">
+              <svg class="search-box__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <label for="paramSearch" class="sr-only">Search all parameters</label>
+              <input type="search" id="paramSearch" class="search-box__input" placeholder="Search all 72 parameters (e.g. SoC, Cell Max, Solar, Grid L1)…">
+              <button type="button" class="search-box__clear" id="searchClearBtn" aria-label="Clear search">×</button>
+            </div>
+
+            <label class="toggle-inline">
+              <input type="checkbox" id="autoPlotToggle" class="sr-only" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Auto-plot on selection change</span>
+            </label>
+          </div>
+
+          <!-- Category Tabs (hidden in List/Accordion mode or while searching) -->
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Parameter categories"></div>
+
+          <!-- Matrix View -->
+          <div class="matrix-wrap" id="matrixView"></div>
+
+          <!-- Accordion List View -->
+          <div class="accordion-list is-hidden" id="accordionView"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Save / Rename Preset Modal (non-submitting in read-only beta) -->
+  <div class="modal-backdrop" id="presetModal" role="dialog" aria-modal="true" aria-labelledby="presetModalTitle">
+    <div class="modal">
+      <h3 class="modal__title" id="presetModalTitle">Save Parameter Set</h3>
+      <p class="modal__desc" id="presetModalDesc">Save the current component and parameter selection as a reusable preset.</p>
+      <div class="field-group">
+        <label class="field-label" for="presetNameInput">Preset Name (include layout suffix e.g. - 3x6)</label>
+        <input type="text" id="presetNameInput" class="text-input" placeholder="e.g. Battery &amp; Inverter Volts - 3x6">
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn" id="cancelPresetModalBtn">Cancel</button>
+        <span class="tip-wrap" tabindex="0">
+          <button type="button" class="btn btn--primary" id="confirmPresetModalBtn" disabled aria-disabled="true" title="Read-only beta">Save Preset</button>
+          <span class="tip-bubble" role="tooltip">Read-only beta</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. Complete Smart Parameter Catalogue (all 9 categories)
+         -------------------------------------------------------------------- */
+      const COMPONENTS = [
+        { id: 'inv1', name: 'Inverter 1 (Parent)' },
+        { id: 'bat1', name: 'Battery 1' }
+      ];
+
+      /* Semantic colours: Solar parameters are always red, Generator parameters always yellow.
+         Everything else cycles through the palette, which deliberately avoids red and yellow. */
+      const SOLAR_COLORS = ['#ef4444', '#dc2626', '#f87171', '#b91c1c', '#fca5a5', '#991b1b'];
+      const GENERATOR_COLORS = ['#facc15', '#eab308', '#fde047', '#ca8a04', '#fef08a', '#a16207'];
+      const SERIES_COLORS = [
+        '#38bdf8', // Sky
+        '#a78bfa', // Violet
+        '#34d399', // Emerald
+        '#fb923c', // Orange
+        '#22d3ee', // Cyan
+        '#c084fc'  // Purple
+      ];
+      function colorForSeries(name, idx) {
+        if (/solar|ac coupled|leakage/i.test(name)) return SOLAR_COLORS[idx % SOLAR_COLORS.length];
+        if (/^generator/i.test(name)) return GENERATOR_COLORS[idx % GENERATOR_COLORS.length];
+        return SERIES_COLORS[idx % SERIES_COLORS.length];
+      }
+
+      const CATALOG = [
+        {
+          id: 'battery',
+          label: 'Battery',
+          params: [
+            { id: 'bat_volts', name: 'Battery Volts', unit: 'V', base: 52.8, amp: 2.1, min: 48, max: 56 },
+            { id: 'bat_curr', name: 'Battery Current', unit: 'A', base: 14.0, amp: 48.0, min: -60, max: 75 },
+            { id: 'bat_soc', name: 'Battery SoC', unit: '%', base: 58, amp: 34, min: 0, max: 100 },
+            { id: 'bat_avg_temp', name: 'Battery Avg Temp', unit: '°C', base: 24.5, amp: 4.5, min: 15, max: 35 },
+            { id: 'bat_cap_rem', name: 'Bat Cap Rem', unit: 'Ah', base: 145, amp: 85, min: 0, max: 250 },
+            { id: 'cell_max_v', name: 'Cell Max Volts', unit: 'mV', base: 3320, amp: 145, min: 3000, max: 3600 },
+            { id: 'cell_min_v', name: 'Cell Min Volts', unit: 'mV', base: 3298, amp: 140, min: 3000, max: 3600 },
+            { id: 'cell_max_t', name: 'Cell Max Temp', unit: '°C', base: 26.2, amp: 4.8, min: 15, max: 38 },
+            { id: 'cell_min_t', name: 'Cell Min Temp', unit: '°C', base: 23.1, amp: 4.1, min: 15, max: 35 },
+            { id: 'bat_state', name: 'Battery State', unit: 'code', base: 2, amp: 1, min: 0, max: 4 },
+            { id: 'bat_mosfet1', name: 'Battery Mosfet Temp 1', unit: '°C', base: 29.0, amp: 6.5, min: 15, max: 45 },
+            { id: 'bat_mosfet2', name: 'Battery Mosfet Temp 2', unit: '°C', base: 28.4, amp: 6.0, min: 15, max: 45 },
+            { id: 'bat_cycles', name: 'Battery Cycles', unit: 'cnt', base: 142, amp: 0.4, min: 140, max: 145 },
+            { id: 'bat_power', name: 'Battery Power', unit: 'W', base: 650, amp: 2400, min: -3000, max: 3500 }
+          ]
+        },
+        {
+          id: 'bms',
+          label: 'Battery Management System',
+          params: [
+            { id: 'bms_volts', name: 'BMS Volts', unit: 'V', base: 52.9, amp: 2.0, min: 48, max: 56 },
+            { id: 'bms_curr', name: 'BMS Current', unit: 'A', base: 13.5, amp: 46.0, min: -60, max: 75 },
+            { id: 'bms_max_v', name: 'BMS Max Volts', unit: 'V', base: 55.8, amp: 0.2, min: 52, max: 57 },
+            { id: 'bms_min_v', name: 'BMS Min Volts', unit: 'V', base: 46.0, amp: 0.2, min: 44, max: 50 },
+            { id: 'bms_max_t', name: 'BMS Max Temp', unit: '°C', base: 26.8, amp: 4.6, min: 15, max: 40 },
+            { id: 'bms_min_t', name: 'BMS Min Temp', unit: '°C', base: 22.9, amp: 3.9, min: 15, max: 36 },
+            { id: 'bat_qty', name: 'Bat Qty', unit: 'cnt', base: 2, amp: 0, min: 0, max: 4 },
+            { id: 'bms_on_qty', name: 'BMS On Qty', unit: 'cnt', base: 2, amp: 0, min: 0, max: 4 }
+          ]
+        },
+        {
+          id: 'consumption',
+          label: 'Consumption',
+          params: [
+            { id: 'load_l1_v', name: 'Load L1 Volts', unit: 'V', base: 120.4, amp: 1.4, min: 114, max: 126 },
+            { id: 'load_l1_i', name: 'Load L1 Current', unit: 'A', base: 7.5, amp: 6.2, min: 0, max: 20 },
+            { id: 'load_l1_p', name: 'Load L1 Power', unit: 'W', base: 920, amp: 740, min: 0, max: 2500 },
+            { id: 'load_l1_f', name: 'Load L1 Frequency', unit: 'Hz', base: 60.0, amp: 0.04, min: 59.5, max: 60.5 },
+            { id: 'load_l2_v', name: 'Load L2 Volts', unit: 'V', base: 120.1, amp: 1.5, min: 114, max: 126 },
+            { id: 'load_l2_i', name: 'Load L2 Current', unit: 'A', base: 6.8, amp: 5.5, min: 0, max: 20 },
+            { id: 'load_l2_p', name: 'Load L2 Power', unit: 'W', base: 810, amp: 680, min: 0, max: 2500 },
+            { id: 'load_l2_f', name: 'Load L2 Frequency', unit: 'Hz', base: 60.0, amp: 0.04, min: 59.5, max: 60.5 },
+            { id: 'total_load_p', name: 'Total Load Power', unit: 'W', base: 1730, amp: 1380, min: 0, max: 4500 }
+          ]
+        },
+        {
+          id: 'dcbus',
+          label: 'DC Bus',
+          params: [
+            { id: 'p_bus_v', name: 'P Bus Voltage', unit: 'V', base: 382.0, amp: 14.0, min: 350, max: 420 },
+            { id: 'n_bus_v', name: 'N Bus Voltage', unit: 'V', base: 381.4, amp: 13.5, min: 350, max: 420 }
+          ]
+        },
+        {
+          id: 'generator',
+          label: 'Generator',
+          params: [
+            { id: 'gen_in1_v', name: 'Generator Input1 Voltage', unit: 'V', base: 0, amp: 0, min: 0, max: 130 },
+            { id: 'gen_in1_i', name: 'Generator Input1 Current', unit: 'A', base: 0, amp: 0, min: 0, max: 40 },
+            { id: 'gen_in1_p', name: 'Generator Input1 Power', unit: 'W', base: 0, amp: 0, min: 0, max: 4500 },
+            { id: 'gen_in2_v', name: 'Generator Input2 Voltage', unit: 'V', base: 0, amp: 0, min: 0, max: 130 },
+            { id: 'gen_in2_i', name: 'Generator Input2 Current', unit: 'A', base: 0, amp: 0, min: 0, max: 40 },
+            { id: 'gen_in2_p', name: 'Generator Input2 Power', unit: 'W', base: 0, amp: 0, min: 0, max: 4500 },
+            { id: 'gen_freq', name: 'Generator Frequency', unit: 'Hz', base: 0, amp: 0, min: 0, max: 65 }
+          ]
+        },
+        {
+          id: 'grid',
+          label: 'Grid Power',
+          params: [
+            { id: 'grid_l1_v', name: 'Grid L1 Volts', unit: 'V', base: 121.2, amp: 1.6, min: 114, max: 128 },
+            { id: 'grid_l1_i', name: 'Grid L1 Current', unit: 'A', base: 3.1, amp: 4.5, min: -10, max: 15 },
+            { id: 'grid_l1_p', name: 'Grid L1 Power', unit: 'W', base: 360, amp: 520, min: -1000, max: 2000 },
+            { id: 'grid_l2_v', name: 'Grid L2 Volts', unit: 'V', base: 120.8, amp: 1.7, min: 114, max: 128 },
+            { id: 'grid_l2_i', name: 'Grid L2 Current', unit: 'A', base: 2.9, amp: 4.2, min: -10, max: 15 },
+            { id: 'grid_l2_p', name: 'Grid L2 Power', unit: 'W', base: 320, amp: 490, min: -1000, max: 2000 },
+            { id: 'grid_freq', name: 'Grid Frequency', unit: 'Hz', base: 60.0, amp: 0.03, min: 59.5, max: 60.5 },
+            { id: 'grid_line_v', name: 'Grid Line Voltage', unit: 'V', base: 242.0, amp: 3.1, min: 230, max: 252 },
+            { id: 'total_grid_p', name: 'Total Grid Power', unit: 'W', base: 680, amp: 980, min: -2000, max: 3500 }
+          ]
+        },
+        {
+          id: 'solar',
+          label: 'Solar',
+          params: [
+            { id: 'pv1_v', name: 'Solar 1 Volts', unit: 'V', base: 342, amp: 45, min: 0, max: 450, solarCurve: true },
+            { id: 'pv1_i', name: 'Solar 1 Current', unit: 'A', base: 6.4, amp: 4.2, min: 0, max: 14, solarCurve: true },
+            { id: 'pv1_p', name: 'Solar 1 Power', unit: 'W', base: 1850, amp: 1400, min: 0, max: 3800, solarCurve: true },
+            { id: 'pv2_v', name: 'Solar 2 Volts', unit: 'V', base: 336, amp: 42, min: 0, max: 450, solarCurve: true },
+            { id: 'pv2_i', name: 'Solar 2 Current', unit: 'A', base: 6.1, amp: 4.0, min: 0, max: 14, solarCurve: true },
+            { id: 'pv2_p', name: 'Solar 2 Power', unit: 'W', base: 1740, amp: 1320, min: 0, max: 3800, solarCurve: true },
+            { id: 'pv3_v', name: 'Solar 3 Volts', unit: 'V', base: 318, amp: 38, min: 0, max: 450, solarCurve: true },
+            { id: 'pv3_i', name: 'Solar 3 Current', unit: 'A', base: 5.5, amp: 3.6, min: 0, max: 14, solarCurve: true },
+            { id: 'pv3_p', name: 'Solar 3 Power', unit: 'W', base: 1490, amp: 1120, min: 0, max: 3800, solarCurve: true },
+            { id: 'pv4_v', name: 'Solar 4 Volts', unit: 'V', base: 310, amp: 36, min: 0, max: 450, solarCurve: true },
+            { id: 'pv4_i', name: 'Solar 4 Current', unit: 'A', base: 5.2, amp: 3.4, min: 0, max: 14, solarCurve: true },
+            { id: 'pv4_p', name: 'Solar 4 Power', unit: 'W', base: 1380, amp: 1050, min: 0, max: 3800, solarCurve: true },
+            { id: 'ac_cpl_f', name: 'AC Coupled Frequency', unit: 'Hz', base: 60.0, amp: 0.04, min: 59.5, max: 60.5 },
+            { id: 'ac_cpl_i', name: 'AC Coupled Current', unit: 'A', base: 4.1, amp: 3.2, min: 0, max: 12, solarCurve: true },
+            { id: 'ac_cpl_p', name: 'AC Coupled Power', unit: 'W', base: 940, amp: 780, min: 0, max: 2500, solarCurve: true },
+            { id: 'rt_dc_solar', name: 'Real Time DC Solar', unit: 'W', base: 4600, amp: 2900, min: 0, max: 8500, solarCurve: true },
+            { id: 'rt_solar', name: 'Real Time Solar', unit: 'W', base: 5400, amp: 3400, min: 0, max: 9500, solarCurve: true },
+            { id: 'leakage_i', name: 'Leakage Current', unit: 'mA', base: 14, amp: 5, min: 0, max: 40 }
+          ]
+        },
+        {
+          id: 'status',
+          label: 'Status',
+          params: [
+            { id: 'sys_status', name: 'Status', unit: 'code', base: 2, amp: 0, min: 0, max: 5 }
+          ]
+        },
+        {
+          id: 'temperature',
+          label: 'Temperature',
+          params: [
+            { id: 'inv_temp', name: 'Inv Temp', unit: '°C', base: 36.5, amp: 8.5, min: 20, max: 55 },
+            { id: 'amb_temp', name: 'Amb Temp', unit: '°C', base: 22.0, amp: 5.5, min: 10, max: 35 },
+            { id: 'bat_temp', name: 'Bat Temp', unit: '°C', base: 24.4, amp: 4.2, min: 15, max: 35 },
+            { id: 'dcdc_temp', name: 'DC/DC Temp', unit: '°C', base: 39.2, amp: 9.0, min: 20, max: 58 }
+          ]
+        }
+      ];
+
+      // Flatten lookup map
+      const PARAM_MAP = {};
+      CATALOG.forEach(cat => {
+        cat.params.forEach(p => {
+          PARAM_MAP[p.id] = { ...p, categoryId: cat.id, categoryLabel: cat.label };
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         2. Deterministic Fake Time-Series Generator (24 hourly points)
+         -------------------------------------------------------------------- */
+      const HOURS = Array.from({ length: 25 }, (_, i) => {
+        const hh = String(i % 24).padStart(2, '0');
+        return i === 24 ? '24:00' : `${hh}:00`;
+      });
+
+      function generateSeriesData(paramId, compId) {
+        const p = PARAM_MAP[paramId];
+        if (!p) return HOURS.map(() => 0);
+        const compOffset = compId === 'bat1' ? 0.35 : 0;
+
+        // Tailored realistic shapes for default 3 series
+        if (paramId === 'bat_soc') {
+          const curve = [
+            44, 41, 38, 35, 33, 31, 29, 30, 35, 44, 56, 69,
+            81, 90, 96, 98, 95, 88, 79, 71, 64, 58, 53, 49, 46
+          ];
+          return curve.map(v => Math.max(0, Math.min(100, +(v + (compId === 'bat1' ? 1 : 0)).toFixed(1))));
+        }
+
+        if (paramId === 'bat_volts') {
+          const curve = [
+            52.2, 52.0, 51.8, 51.7, 51.5, 51.4, 51.2, 51.5, 52.1, 52.9, 53.6, 54.3,
+            54.9, 55.3, 55.6, 55.4, 54.6, 53.8, 53.3, 53.0, 52.8, 52.6, 52.5, 52.3, 52.2
+          ];
+          return curve.map((v, i) => {
+            const delta = compId === 'bat1' ? (i >= 8 && i <= 15 ? -0.25 : 0.22) : 0;
+            return +(v + delta).toFixed(2);
+          });
+        }
+
+        if (p.solarCurve) {
+          return HOURS.map((_, i) => {
+            if (i < 6 || i > 19) return 0;
+            const norm = Math.sin(((i - 6) / 13) * Math.PI);
+            const cloud = i === 13 ? 0.84 : 1;
+            const val = (p.base * 0.35 + p.amp * norm) * cloud * (compId === 'bat1' ? 0.96 : 1);
+            return +Math.max(0, val).toFixed(p.unit === 'A' ? 1 : 0);
+          });
+        }
+
+        return HOURS.map((_, i) => {
+          const wave = Math.sin((i / 24) * Math.PI * 2 - 1.4) * (p.amp * 0.55)
+                     + Math.cos((i / 12) * Math.PI) * (p.amp * 0.22);
+          const v = p.base + wave + compOffset;
+          const decimals = (p.unit === 'Hz' || p.unit === 'V') ? 1 : (p.unit === '°C' || p.unit === 'A' ? 1 : 0);
+          return +Math.max(p.min, Math.min(p.max, v)).toFixed(decimals);
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         3. State & Presets
+         -------------------------------------------------------------------- */
+      let presets = [
+        {
+          id: 'preset-bat-inv',
+          name: 'Battery & Inverter Volts - 3x6',
+          items: [
+            { compId: 'inv1', paramId: 'bat_soc' },
+            { compId: 'bat1', paramId: 'bat_volts' },
+            { compId: 'inv1', paramId: 'bat_volts' }
+          ]
+        },
+        {
+          id: 'preset-line-v',
+          name: '3x Line Voltage - 3x6',
+          items: [
+            { compId: 'inv1', paramId: 'grid_l1_v' },
+            { compId: 'inv1', paramId: 'grid_l2_v' },
+            { compId: 'inv1', paramId: 'grid_line_v' }
+          ]
+        },
+        {
+          id: 'preset-solar-v',
+          name: '4x Solar Volts - 1x3',
+          items: [
+            { compId: 'inv1', paramId: 'pv1_v' },
+            { compId: 'inv1', paramId: 'pv2_v' },
+            { compId: 'inv1', paramId: 'pv3_v' },
+            { compId: 'inv1', paramId: 'pv4_v' }
+          ]
+        }
+      ];
+
+      const state = {
+        selected: presets[0].items.map(x => ({ ...x })),
+        plotted: presets[0].items.map(x => ({ ...x })),
+        activePresetId: presets[0].id,
+        activeCategory: 'battery',
+        pickerView: 'tabs',
+        displayMode: 'chart',
+        range: 'DAY',
+        search: '',
+        autoPlot: true,
+        modalMode: 'save'
+      };
+
+      /* --------------------------------------------------------------------
+         4. DOM References
+         -------------------------------------------------------------------- */
+      const els = {
+        presetChips: document.getElementById('presetChips'),
+        savedSetsSelect: document.getElementById('savedSetsSelect'),
+        renamePresetBtn: document.getElementById('renamePresetBtn'),
+        savePresetBtn: document.getElementById('savePresetBtn'),
+        pickerSaveBtn: document.getElementById('pickerSaveBtn'),
+        selectedChips: document.getElementById('selectedChips'),
+        paramCountChip: document.getElementById('paramCountChip'),
+        dateRangeChip: document.getElementById('dateRangeChip'),
+        chartSubtitle: document.getElementById('chartSubtitle'),
+        chartView: document.getElementById('chartView'),
+        emptyView: document.getElementById('emptyView'),
+        tableView: document.getElementById('tableView'),
+        compareSvg: document.getElementById('compareSvg'),
+        chartTooltip: document.getElementById('chartTooltip'),
+        chartLegend: document.getElementById('chartLegend'),
+        dataTableHead: document.getElementById('dataTableHead'),
+        dataTableBody: document.getElementById('dataTableBody'),
+        categoryTabs: document.getElementById('categoryTabs'),
+        matrixView: document.getElementById('matrixView'),
+        accordionView: document.getElementById('accordionView'),
+        paramSearch: document.getElementById('paramSearch'),
+        searchClearBtn: document.getElementById('searchClearBtn'),
+        autoPlotToggle: document.getElementById('autoPlotToggle'),
+        plotBtn: document.getElementById('plotBtn'),
+        clearBtn: document.getElementById('clearBtn'),
+        clearAllChipBtn: document.getElementById('clearAllChipBtn'),
+        modeChartBtn: document.getElementById('modeChartBtn'),
+        modeTableBtn: document.getElementById('modeTableBtn'),
+        viewTabsBtn: document.getElementById('viewTabsBtn'),
+        viewAccordionBtn: document.getElementById('viewAccordionBtn'),
+        demoPopulatedBtn: document.getElementById('demoPopulatedBtn'),
+        demoEmptyBtn: document.getElementById('demoEmptyBtn'),
+        datePicker: document.getElementById('datePicker'),
+        todayBtn: document.getElementById('todayBtn'),
+        prevDateBtn: document.getElementById('prevDateBtn'),
+        nextDateBtn: document.getElementById('nextDateBtn'),
+        downloadBtn: document.getElementById('downloadBtn'),
+        emptyLoadPresetBtn: document.getElementById('emptyLoadPresetBtn'),
+        emptyLoadSolarBtn: document.getElementById('emptyLoadSolarBtn'),
+        presetModal: document.getElementById('presetModal'),
+        presetModalTitle: document.getElementById('presetModalTitle'),
+        presetModalDesc: document.getElementById('presetModalDesc'),
+        presetNameInput: document.getElementById('presetNameInput'),
+        cancelPresetModalBtn: document.getElementById('cancelPresetModalBtn'),
+        confirmPresetModalBtn: document.getElementById('confirmPresetModalBtn'),
+        toast: document.getElementById('toast'),
+        mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+        sidebar: document.getElementById('sidebar'),
+        sidebarBackdrop: document.getElementById('sidebarBackdrop')
+      };
+
+      /* --------------------------------------------------------------------
+         5. Helpers
+         -------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('is-visible'), 2600);
+      }
+
+      function keyOf(item) {
+        return `${item.compId}::${item.paramId}`;
+      }
+
+      function compName(compId) {
+        const c = COMPONENTS.find(x => x.id === compId);
+        return c ? c.name : compId;
+      }
+
+      function isSelected(compId, paramId) {
+        return state.selected.some(s => s.compId === compId && s.paramId === paramId);
+      }
+
+      function parsePresetLabel(name) {
+        const m = name.match(/^(.*?)\s*-\s*(\d+x\d+)$/i);
+        return m ? { title: m[1], layout: m[2] } : { title: name, layout: '' };
+      }
+
+      function buildPlottedSeries() {
+        const units = [];
+        state.plotted.forEach(item => {
+          const u = PARAM_MAP[item.paramId].unit;
+          if (!units.includes(u)) units.push(u);
+        });
+        const leftUnit = units[0] || '';
+        const rightUnit = units[1] || null;
+
+        return {
+          leftUnit,
+          rightUnit,
+          extraUnits: units.slice(2),
+          series: state.plotted.map((item, idx) => {
+            const meta = PARAM_MAP[item.paramId];
+            const axis = (rightUnit && meta.unit === rightUnit) ? 'R' : 'L';
+            const values = generateSeriesData(item.paramId, item.compId);
+            return {
+              key: keyOf(item),
+              compId: item.compId,
+              compLabel: compName(item.compId),
+              paramId: item.paramId,
+              paramLabel: meta.name,
+              fullName: `${compName(item.compId)} ${meta.name}`,
+              unit: meta.unit,
+              axis,
+              color: colorForSeries(meta.name, idx),
+              values
+            };
+          })
+        };
+      }
+
+      /* --------------------------------------------------------------------
+         6. Render Presets
+         -------------------------------------------------------------------- */
+      function renderPresets() {
+        const labelHtml = '<span class="bar-label">Saved Presets</span>';
+        const chipsHtml = presets.map(p => {
+          const parsed = parsePresetLabel(p.name);
+          const active = state.activePresetId === p.id ? 'is-active' : '';
+          return `
+            <button type="button" class="preset-chip ${active}" data-preset-id="${p.id}">
+              <span>${parsed.title}</span>
+              ${parsed.layout ? `<span class="preset-chip__layout">${parsed.layout}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+        els.presetChips.innerHTML = labelHtml + chipsHtml;
+
+        els.savedSetsSelect.innerHTML = '<option value="">Saved Sets…</option>' +
+          presets.map(p => `<option value="${p.id}" ${p.id === state.activePresetId ? 'selected' : ''}>${p.name}</option>`).join('');
+
+        // Keep write actions permanently disabled in Read-only Beta
+        els.renamePresetBtn.disabled = true;
+        els.savePresetBtn.disabled = true;
+        els.pickerSaveBtn.disabled = true;
+      }
+
+      /* --------------------------------------------------------------------
+         7. Render Selected Chips, Chart SVG, Legend & Table
+         -------------------------------------------------------------------- */
+      function renderChartAndSummary() {
+        const { leftUnit, rightUnit, extraUnits, series } = buildPlottedSeries();
+        const count = series.length;
+
+        els.paramCountChip.textContent = String(count);
+        els.demoPopulatedBtn.classList.toggle('is-active', count > 0);
+        els.demoEmptyBtn.classList.toggle('is-active', count === 0);
+
+        if (count === 0) {
+          els.chartSubtitle.textContent = 'Single product · Select parameters below to plot';
+          els.selectedChips.innerHTML = '<span class="selected-empty-hint">No parameters selected yet. Check any parameter/component pair below.</span>';
+          els.chartView.classList.add('is-hidden');
+          els.tableView.classList.add('is-hidden');
+          els.emptyView.classList.remove('is-hidden');
+          return;
+        }
+
+        const uniqueComps = new Set(series.map(s => s.compId)).size;
+        const axisDesc = rightUnit
+          ? `Dual Y-axes (${leftUnit} left, ${rightUnit} right${extraUnits.length ? `; +${extraUnits.join(', ')} on left axis` : ''})`
+          : `Single Y-axis (${leftUnit})`;
+        els.chartSubtitle.textContent = `Single product · ${uniqueComps} component${uniqueComps > 1 ? 's' : ''} · ${axisDesc}`;
+
+        els.selectedChips.innerHTML = series.map(s => `
+          <span class="series-chip">
+            <span class="series-swatch" style="background:${s.color}"></span>
+            <span class="series-chip__comp">${s.compLabel}</span>
+            <span class="series-chip__param">${s.paramLabel}</span>
+            <span class="unit-badge">${s.unit}</span>
+            ${rightUnit ? `<span class="axis-badge" title="${s.axis === 'L' ? 'Left Y-axis' : 'Right Y-axis'}">${s.axis}</span>` : ''}
+            <button type="button" class="series-chip__remove" data-remove-comp="${s.compId}" data-remove-param="${s.paramId}" aria-label="Remove ${s.fullName}">×</button>
+          </span>
+        `).join('');
+
+        els.emptyView.classList.add('is-hidden');
+        if (state.displayMode === 'table') {
+          els.chartView.classList.add('is-hidden');
+          els.tableView.classList.remove('is-hidden');
+          renderTable(series);
+        } else {
+          els.tableView.classList.add('is-hidden');
+          els.chartView.classList.remove('is-hidden');
+          renderSvgChart(series, leftUnit, rightUnit);
+          renderLegend(series);
+        }
+      }
+
+      function computeDomain(seriesList, unit) {
+        if (unit === '%') return { min: 0, max: 100 };
+        let min = Infinity;
+        let max = -Infinity;
+        seriesList.forEach(s => {
+          s.values.forEach(v => {
+            if (v < min) min = v;
+            if (v > max) max = v;
+          });
+        });
+        if (min === max) {
+          min -= 1;
+          max += 1;
+        }
+        const pad = (max - min) * 0.12;
+        return {
+          min: Math.floor((min - pad) * 10) / 10,
+          max: Math.ceil((max + pad) * 10) / 10
+        };
+      }
+
+      function renderSvgChart(series, leftUnit, rightUnit) {
+        const W = 980;
+        const H = 340;
+        const padL = 64;
+        const padR = rightUnit ? 66 : 24;
+        const padT = 22;
+        const padB = 42;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const leftSeries = series.filter(s => s.axis === 'L');
+        const rightSeries = series.filter(s => s.axis === 'R');
+        const leftDomain = computeDomain(leftSeries, leftUnit);
+        const rightDomain = rightSeries.length ? computeDomain(rightSeries, rightUnit) : null;
+
+        const xAt = idx => padL + (idx / (HOURS.length - 1)) * plotW;
+        const yFor = (val, domain) => {
+          const ratio = (val - domain.min) / (domain.max - domain.min || 1);
+          return padT + plotH - ratio * plotH;
+        };
+
+        let svg = '';
+
+        const steps = 4;
+        for (let i = 0; i <= steps; i++) {
+          const frac = i / steps;
+          const y = padT + plotH - frac * plotH;
+          svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="${i === 0 ? 'grid-line' : 'grid-line grid-line--dashed'}" />`;
+
+          const lVal = leftDomain.min + frac * (leftDomain.max - leftDomain.min);
+          const lTxt = Math.abs(lVal) >= 100 ? Math.round(lVal) : lVal.toFixed(1);
+          svg += `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="axis-label">${lTxt}</text>`;
+
+          if (rightDomain) {
+            const rVal = rightDomain.min + frac * (rightDomain.max - rightDomain.min);
+            const rTxt = Math.abs(rVal) >= 100 ? Math.round(rVal) : rVal.toFixed(0);
+            svg += `<text x="${W - padR + 10}" y="${(y + 4).toFixed(1)}" text-anchor="start" class="axis-label">${rTxt}</text>`;
+          }
+        }
+
+        svg += `<text x="${padL}" y="13" class="axis-title">Left Axis (${leftUnit})</text>`;
+        if (rightDomain) {
+          svg += `<text x="${W - padR}" y="13" text-anchor="end" class="axis-title">Right Axis (${rightUnit})</text>`;
+        }
+
+        HOURS.forEach((lbl, idx) => {
+          if (idx % 3 === 0) {
+            const x = xAt(idx);
+            svg += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" class="grid-line" opacity="0.35" />`;
+            svg += `<text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="middle" class="axis-label">${lbl}</text>`;
+          }
+        });
+
+        series.forEach(s => {
+          const domain = s.axis === 'R' && rightDomain ? rightDomain : leftDomain;
+          const pts = s.values.map((v, i) => `${xAt(i).toFixed(1)},${yFor(v, domain).toFixed(1)}`).join(' ');
+          svg += `<polyline fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="${pts}" />`;
+          s.values.forEach((v, i) => {
+            if (i % 4 === 0) {
+              svg += `<circle cx="${xAt(i).toFixed(1)}" cy="${yFor(v, domain).toFixed(1)}" r="3" fill="#141821" stroke="${s.color}" stroke-width="2" />`;
+            }
+          });
+        });
+
+        svg += `<g id="hoverGroup" opacity="0">`;
+        svg += `<line id="hoverLine" x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" class="hover-line" />`;
+        series.forEach((s, idx) => {
+          svg += `<circle id="hoverDot-${idx}" cx="${padL}" cy="${padT}" r="5" fill="${s.color}" stroke="#0b0d11" stroke-width="2" />`;
+        });
+        svg += `</g>`;
+
+        svg += `<rect id="chartCapture" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" tabindex="0" aria-label="Use left and right arrow keys to inspect series values over time" />`;
+
+        els.compareSvg.innerHTML = svg;
+
+        const capture = document.getElementById('chartCapture');
+        const hoverGroup = document.getElementById('hoverGroup');
+        const hoverLine = document.getElementById('hoverLine');
+        let activeIdx = 14;
+
+        function showHoverAt(idx) {
+          activeIdx = Math.max(0, Math.min(HOURS.length - 1, idx));
+          const x = xAt(activeIdx);
+          hoverLine.setAttribute('x1', x.toFixed(1));
+          hoverLine.setAttribute('x2', x.toFixed(1));
+          hoverGroup.setAttribute('opacity', '1');
+
+          const rows = series.map((s, sIdx) => {
+            const domain = s.axis === 'R' && rightDomain ? rightDomain : leftDomain;
+            const val = s.values[activeIdx];
+            const dot = document.getElementById(`hoverDot-${sIdx}`);
+            if (dot) {
+              dot.setAttribute('cx', x.toFixed(1));
+              dot.setAttribute('cy', yFor(val, domain).toFixed(1));
+            }
+            return `
+              <div class="tooltip-row">
+                <span class="tooltip-row__name"><span class="series-swatch" style="background:${s.color}"></span>${s.fullName}</span>
+                <span class="tooltip-row__val">${val} ${s.unit}</span>
+              </div>
+            `;
+          }).join('');
+
+          const dateVal = els.datePicker.value || '2026-12-11';
+          els.chartTooltip.innerHTML = `<div class="tooltip-time">${dateVal} · ${HOURS[activeIdx]}</div>${rows}`;
+          els.chartTooltip.classList.add('is-visible');
+
+          if (window.innerWidth > 640) {
+            const pct = x / W;
+            els.chartTooltip.style.left = pct > 0.58 ? 'auto' : `calc(${(pct * 100).toFixed(1)}% + 14px)`;
+            els.chartTooltip.style.right = pct > 0.58 ? `calc(${((1 - pct) * 100).toFixed(1)}% + 14px)` : 'auto';
+          }
+        }
+
+        function hideHover() {
+          hoverGroup.setAttribute('opacity', '0');
+          els.chartTooltip.classList.remove('is-visible');
+        }
+
+        capture.addEventListener('mousemove', e => {
+          const rect = els.compareSvg.getBoundingClientRect();
+          const relX = ((e.clientX - rect.left) / rect.width) * W;
+          const idx = Math.round(((relX - padL) / plotW) * (HOURS.length - 1));
+          showHoverAt(idx);
+        });
+
+        capture.addEventListener('mouseleave', hideHover);
+        capture.addEventListener('focus', () => showHoverAt(activeIdx));
+        capture.addEventListener('blur', hideHover);
+        capture.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); showHoverAt(activeIdx + 1); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); showHoverAt(activeIdx - 1); }
+        });
+      }
+
+      function renderLegend(series) {
+        els.chartLegend.innerHTML = series.map(s => {
+          const min = Math.min(...s.values);
+          const max = Math.max(...s.values);
+          const avg = (s.values.reduce((a, b) => a + b, 0) / s.values.length).toFixed(1);
+          return `
+            <div class="legend-item">
+              <span class="legend-line" style="background:${s.color}"></span>
+              <div>
+                <div class="legend-name">${s.fullName}</div>
+                <div class="legend-stats">Min ${min} · Avg ${avg} · Max ${max} ${s.unit}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderTable(series) {
+        els.dataTableHead.innerHTML = `<tr><th>Timestamp</th>${series.map(s => `<th>${s.fullName} (${s.unit})</th>`).join('')}</tr>`;
+        const dateVal = els.datePicker.value || '2026-12-11';
+        els.dataTableBody.innerHTML = HOURS.map((h, i) => `
+          <tr>
+            <td>${dateVal} ${h}</td>
+            ${series.map(s => `<td>${s.values[i]}</td>`).join('')}
+          </tr>
+        `).join('');
+      }
+
+      /* --------------------------------------------------------------------
+         8. Render Parameter Picker (Category Tabs + Matrix & Accordion List)
+         -------------------------------------------------------------------- */
+      function countSelectedInCategory(catId) {
+        return state.selected.filter(s => PARAM_MAP[s.paramId]?.categoryId === catId).length;
+      }
+
+      function renderCategoryTabs() {
+        const searching = state.search.trim().length > 0;
+        els.categoryTabs.classList.toggle('is-hidden', state.pickerView === 'accordion' || searching);
+
+        els.categoryTabs.innerHTML = CATALOG.map(cat => {
+          const selCount = countSelectedInCategory(cat.id);
+          const active = cat.id === state.activeCategory ? 'is-active' : '';
+          return `
+            <button type="button" role="tab" aria-selected="${cat.id === state.activeCategory}" class="cat-tab ${active}" data-cat-id="${cat.id}">
+              <span>${cat.label}</span>
+              <span class="cat-tab__count ${selCount ? 'cat-tab__count--selected' : ''}">${selCount || cat.params.length}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function buildMatrixTable(params, showCategoryTag) {
+        if (!params.length) {
+          return '<div style="padding:28px;text-align:center;color:var(--text-muted);">No parameters match your search.</div>';
+        }
+        const rows = params.map(p => {
+          const checks = COMPONENTS.map(c => isSelected(c.id, p.id));
+          const allChecked = checks.every(Boolean);
+          const anyChecked = checks.some(Boolean);
+          return `
+            <tr class="${anyChecked ? 'is-row-selected' : ''}">
+              <td>
+                <div class="param-cell">
+                  <span class="param-cell__name">${p.name}</span>
+                  <span class="unit-badge">${p.unit}</span>
+                  ${showCategoryTag ? `<span class="param-cell__cat">${p.categoryLabel}</span>` : ''}
+                </div>
+              </td>
+              <td class="col-all">
+                <input type="checkbox" class="matrix-checkbox" data-select-all="${p.id}" ${allChecked ? 'checked' : ''} aria-label="Select all components for ${p.name}">
+              </td>
+              ${COMPONENTS.map((c, i) => `
+                <td class="col-check">
+                  <input type="checkbox" class="matrix-checkbox" data-comp="${c.id}" data-param="${p.id}" ${checks[i] ? 'checked' : ''} aria-label="${c.name} ${p.name}">
+                </td>
+              `).join('')}
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th class="col-all">Select All</th>
+                ${COMPONENTS.map(c => `<th class="col-check">${c.name}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      function renderPicker() {
+        renderCategoryTabs();
+        const q = state.search.trim().toLowerCase();
+        els.searchClearBtn.classList.toggle('is-visible', q.length > 0);
+
+        if (state.pickerView === 'tabs') {
+          els.matrixView.classList.remove('is-hidden');
+          els.accordionView.classList.add('is-hidden');
+
+          let params;
+          if (q) {
+            params = Object.values(PARAM_MAP).filter(p =>
+              p.name.toLowerCase().includes(q) || p.categoryLabel.toLowerCase().includes(q) || p.unit.toLowerCase().includes(q)
+            );
+          } else {
+            const cat = CATALOG.find(c => c.id === state.activeCategory) || CATALOG[0];
+            params = cat.params.map(p => ({ ...p, categoryLabel: cat.label }));
+          }
+          els.matrixView.innerHTML = buildMatrixTable(params, Boolean(q));
+        } else {
+          els.matrixView.classList.add('is-hidden');
+          els.accordionView.classList.remove('is-hidden');
+
+          const groupsHtml = CATALOG.map((cat, idx) => {
+            const matching = q
+              ? cat.params.filter(p => p.name.toLowerCase().includes(q) || cat.label.toLowerCase().includes(q))
+              : cat.params;
+            if (q && !matching.length) return '';
+            const selCount = countSelectedInCategory(cat.id);
+            const collapsed = (!q && idx > 0 && selCount === 0) ? 'is-collapsed' : '';
+            return `
+              <div class="accordion-group ${collapsed}" data-acc-group="${cat.id}">
+                <button type="button" class="accordion-trigger" aria-expanded="${collapsed ? 'false' : 'true'}">
+                  <span class="accordion-trigger__left">
+                    <svg class="chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    <span>${cat.label}</span>
+                    <span class="cat-tab__count">${matching.length}</span>
+                    ${selCount ? `<span class="cat-tab__count cat-tab__count--selected">${selCount} selected</span>` : ''}
+                  </span>
+                </button>
+                <div class="accordion-panel matrix-wrap">
+                  ${buildMatrixTable(matching.map(p => ({ ...p, categoryLabel: cat.label })), false)}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          els.accordionView.innerHTML = groupsHtml || '<div style="padding:28px;text-align:center;color:var(--text-muted);">No parameters match your search.</div>';
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         9. Mutation & Event Handlers (Read-only interactions only)
+         -------------------------------------------------------------------- */
+      function applySelectionChange(forcePlot = false) {
+        state.activePresetId = null;
+        if (state.autoPlot || forcePlot) {
+          state.plotted = state.selected.map(x => ({ ...x }));
+        }
+        renderPresets();
+        renderChartAndSummary();
+        renderPicker();
+      }
+
+      function loadPresetById(id) {
+        const p = presets.find(x => x.id === id);
+        if (!p) return;
+        state.activePresetId = p.id;
+        state.selected = p.items.map(x => ({ ...x }));
+        state.plotted = p.items.map(x => ({ ...x }));
+        renderPresets();
+        renderChartAndSummary();
+        renderPicker();
+        showToast(`Loaded preset "${p.name}"`);
+      }
+
+      function clearAll() {
+        state.activePresetId = null;
+        state.selected = [];
+        state.plotted = [];
+        renderPresets();
+        renderChartAndSummary();
+        renderPicker();
+      }
+
+      els.presetChips.addEventListener('click', e => {
+        const btn = e.target.closest('[data-preset-id]');
+        if (btn) loadPresetById(btn.dataset.presetId);
+      });
+
+      els.savedSetsSelect.addEventListener('change', e => {
+        if (e.target.value) loadPresetById(e.target.value);
+      });
+
+      els.demoPopulatedBtn.addEventListener('click', () => loadPresetById(presets[0].id));
+      els.demoEmptyBtn.addEventListener('click', () => {
+        clearAll();
+        showToast('Showing Empty State ("No Parameters Selected")');
+      });
+
+      els.emptyLoadPresetBtn.addEventListener('click', () => loadPresetById(presets[0].id));
+      els.emptyLoadSolarBtn.addEventListener('click', () => loadPresetById(presets[2].id));
+
+      els.clearBtn.addEventListener('click', clearAll);
+      els.clearAllChipBtn.addEventListener('click', clearAll);
+      els.plotBtn.addEventListener('click', () => {
+        state.plotted = state.selected.map(x => ({ ...x }));
+        renderChartAndSummary();
+        showToast(state.plotted.length ? `Plotted ${state.plotted.length} series` : 'Cleared plot');
+      });
+
+      els.selectedChips.addEventListener('click', e => {
+        const btn = e.target.closest('[data-remove-comp]');
+        if (!btn) return;
+        const { removeComp, removeParam } = btn.dataset;
+        state.selected = state.selected.filter(s => !(s.compId === removeComp && s.paramId === removeParam));
+        applySelectionChange(true);
+      });
+
+      function handleCheckboxChange(e) {
+        const input = e.target;
+        if (!input.matches('.matrix-checkbox')) return;
+
+        if (input.dataset.selectAll) {
+          const paramId = input.dataset.selectAll;
+          state.selected = state.selected.filter(s => s.paramId !== paramId);
+          if (input.checked) {
+            COMPONENTS.forEach(c => state.selected.push({ compId: c.id, paramId }));
+          }
+          applySelectionChange();
+          return;
+        }
+
+        const { comp, param } = input.dataset;
+        if (input.checked) {
+          if (!isSelected(comp, param)) state.selected.push({ compId: comp, paramId: param });
+        } else {
+          state.selected = state.selected.filter(s => !(s.compId === comp && s.paramId === param));
+        }
+        applySelectionChange();
+      }
+
+      els.matrixView.addEventListener('change', handleCheckboxChange);
+      els.accordionView.addEventListener('change', handleCheckboxChange);
+
+      els.accordionView.addEventListener('click', e => {
+        const trigger = e.target.closest('.accordion-trigger');
+        if (!trigger) return;
+        const group = trigger.closest('.accordion-group');
+        const collapsed = group.classList.toggle('is-collapsed');
+        trigger.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      els.categoryTabs.addEventListener('click', e => {
+        const tab = e.target.closest('[data-cat-id]');
+        if (!tab) return;
+        state.activeCategory = tab.dataset.catId;
+        renderPicker();
+      });
+
+      els.paramSearch.addEventListener('input', e => {
+        state.search = e.target.value;
+        renderPicker();
+      });
+      els.searchClearBtn.addEventListener('click', () => {
+        state.search = '';
+        els.paramSearch.value = '';
+        renderPicker();
+        els.paramSearch.focus();
+      });
+
+      els.autoPlotToggle.addEventListener('change', e => {
+        state.autoPlot = e.target.checked;
+        if (state.autoPlot) {
+          state.plotted = state.selected.map(x => ({ ...x }));
+          renderChartAndSummary();
+        }
+        showToast(state.autoPlot ? 'Auto-plot enabled' : 'Manual Plot mode — click PLOT after selecting');
+      });
+
+      els.modeChartBtn.addEventListener('click', () => {
+        state.displayMode = 'chart';
+        els.modeChartBtn.classList.add('is-active');
+        els.modeTableBtn.classList.remove('is-active');
+        els.modeChartBtn.setAttribute('aria-pressed', 'true');
+        els.modeTableBtn.setAttribute('aria-pressed', 'false');
+        renderChartAndSummary();
+      });
+
+      els.modeTableBtn.addEventListener('click', () => {
+        state.displayMode = 'table';
+        els.modeTableBtn.classList.add('is-active');
+        els.modeChartBtn.classList.remove('is-active');
+        els.modeTableBtn.setAttribute('aria-pressed', 'true');
+        els.modeChartBtn.setAttribute('aria-pressed', 'false');
+        renderChartAndSummary();
+      });
+
+      els.viewTabsBtn.addEventListener('click', () => {
+        state.pickerView = 'tabs';
+        els.viewTabsBtn.classList.add('is-active');
+        els.viewAccordionBtn.classList.remove('is-active');
+        els.viewTabsBtn.setAttribute('aria-pressed', 'true');
+        els.viewAccordionBtn.setAttribute('aria-pressed', 'false');
+        renderPicker();
+      });
+
+      els.viewAccordionBtn.addEventListener('click', () => {
+        state.pickerView = 'accordion';
+        els.viewAccordionBtn.classList.add('is-active');
+        els.viewTabsBtn.classList.remove('is-active');
+        els.viewAccordionBtn.setAttribute('aria-pressed', 'true');
+        els.viewTabsBtn.setAttribute('aria-pressed', 'false');
+        renderPicker();
+      });
+
+      document.querySelectorAll('[data-range]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          state.range = btn.dataset.range;
+          const labels = { DAY: 'Today', WEEK: 'This Week', MONTH: 'This Month', YEAR: 'This Year' };
+          els.dateRangeChip.textContent = labels[state.range] || state.range;
+          showToast(`Range set to ${state.range}`);
+        });
+      });
+
+      function shiftDate(days) {
+        const d = new Date((els.datePicker.value || '2026-12-11') + 'T12:00:00');
+        d.setDate(d.getDate() + days);
+        const iso = d.toISOString().slice(0, 10);
+        els.datePicker.value = iso;
+        els.dateRangeChip.textContent = iso === '2026-12-11' ? 'Today' : iso;
+      }
+
+      els.prevDateBtn.addEventListener('click', () => shiftDate(-1));
+      els.nextDateBtn.addEventListener('click', () => shiftDate(1));
+      els.todayBtn.addEventListener('click', () => {
+        els.datePicker.value = '2026-12-11';
+        els.dateRangeChip.textContent = 'Today';
+      });
+      els.datePicker.addEventListener('change', () => {
+        els.dateRangeChip.textContent = els.datePicker.value === '2026-12-11' ? 'Today' : els.datePicker.value;
+      });
+      els.downloadBtn.addEventListener('click', () => showToast('Demo export: CSV download triggered'));
+
+      // Preset modal close handlers (Save/Rename triggers are disabled in read-only beta)
+      function closePresetModal() {
+        els.presetModal.classList.remove('is-open');
+      }
+      els.cancelPresetModalBtn.addEventListener('click', closePresetModal);
+      els.presetModal.addEventListener('click', e => {
+        if (e.target === els.presetModal) closePresetModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && els.presetModal.classList.contains('is-open')) closePresetModal();
+      });
+
+      // Mobile sidebar toggle
+      function toggleSidebar(open) {
+        els.sidebar.classList.toggle('is-open', open);
+        els.sidebarBackdrop.classList.toggle('is-open', open);
+        els.mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+      els.mobileMenuBtn.addEventListener('click', () => toggleSidebar(!els.sidebar.classList.contains('is-open')));
+      els.sidebarBackdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // Initial render (Populated with 3 series)
+      renderPresets();
+      renderChartAndSummary();
+      renderPicker();
+    })();
+  </script>
+</body>
+</html>
