@@ -18,7 +18,7 @@ export const faultStepText = (s: FaultStep): string => (typeof s === 'string' ? 
 const T = (...pages: number[]): SourceRef[] => [{ source: 'tsm', pages }]
 
 /**
- * Alarm / Fault / Status codes from the Sanctuary Technical Service Manual, updated 9/30/2026, pp.67-96.
+ * Alarm / Fault / Status codes from the Sanctuary Technical Service Manual, updated 11/3/2026, pp.68-98.
  * It supersedes the table in the Installation Guide 4/25/25 (2), pp.32-35, which had 24 codes. Where the two
  * disagree (A1_12, A2_8, A2_9, A2_10) the entry carries a todo. The author confirmed all codes apply to all Sanctuaries.
  * Codes with an empty description or troubleshooting cell in the manual are listed as the manual has them.
@@ -32,7 +32,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Either wait five minutes for the alarm to clear, or power cycle the inverter. It should clear after that.",
       "Limit load usage to 4kW per leg per inverter for Sanctuary 2, or 6kW per leg for Sanctuary 3.",
     ],
-    sources: T(67),
+    sources: T(68),
   },
   {
     code: "A1_1",
@@ -42,7 +42,7 @@ export const FAULT_CODES: FaultCode[] = [
       "The alarm clears after 5 minutes (default delay), depending on the fault restart time setting.",
       "Turn off high power loads such as appliances with motors until it powers back on.",
     ],
-    sources: T(67),
+    sources: T(68, 69),
   },
   {
     code: "A1_2",
@@ -54,7 +54,7 @@ export const FAULT_CODES: FaultCode[] = [
       "If the battery's internal voltage is greater than the inverter's battery terminals, it will not see charging current and will not re-enable.",
       "A power supply can also help. See \"Sanctuary 2: One Battery is Low and its Breaker is Off\" in the Technical Service Manual.",
     ],
-    sources: T(67, 68),
+    sources: T(69),
   },
   {
     code: "A1_3",
@@ -70,7 +70,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Check the advanced settings and make sure Solar Charge Only is disabled if you want to be able to charge from grid or generator.",
       "DoD settings should allow a sufficient range (default is 90%).",
     ],
-    sources: T(68, 69),
+    sources: T(69, 70),
   },
   {
     code: "A1_4",
@@ -82,7 +82,7 @@ export const FAULT_CODES: FaultCode[] = [
       "If all else fails, power cycle the inverter.",
       "Also refer to the A1_3 troubleshooting.",
     ],
-    sources: T(69),
+    sources: T(70, 71),
   },
   {
     code: "A1_5",
@@ -92,7 +92,7 @@ export const FAULT_CODES: FaultCode[] = [
       "On old firmware, this alarm would occasionally happen when the inverter powered on. It should clear on its own after a minute or so.",
       "If the inverter's battery terminal voltage is less than 56.5 V and the alarm has not cleared, power-cycle the inverter.",
     ],
-    sources: T(69, 70),
+    sources: T(71),
   },
   {
     code: "A1_6",
@@ -104,7 +104,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Make sure the inverter's grid setting matches the grid. 120/240 V is the most common. Three-phase 208 V is also supported for one or three inverter configurations.",
       "If the inverter detected a grid port or load port wiring error, it requires a power-cycle to clear that alarm.",
     ],
-    sources: T(70, 71),
+    sources: T(71, 72),
   },
   {
     code: "A1_7",
@@ -113,7 +113,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "The grid reconnect voltage settings need to be adjusted for voltages over 126 V.",
     ],
-    sources: T(71),
+    sources: T(72),
   },
   {
     code: "A1_8",
@@ -127,7 +127,7 @@ export const FAULT_CODES: FaultCode[] = [
       "If using a generator, check the generator frequency settings or reduce battery charge current from the generator.",
       "If that all looks right and it does not clear, try a power cycle.",
     ],
-    sources: T(71, 72),
+    sources: T(72, 73),
   },
   {
     code: "A1_9",
@@ -136,7 +136,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "The grid reconnect high frequency setting might need to be adjusted. Sometimes the grid exceeds 60.1 Hz.",
     ],
-    sources: T(72),
+    sources: T(73),
   },
   {
     code: "A1_10",
@@ -149,7 +149,7 @@ export const FAULT_CODES: FaultCode[] = [
       "For leakage less than 1 A, the leakage current may be measured while the DC PV disconnect switch is on. Use a clamp-on DC ammeter with 1 mA resolution: at the inverter, clamp the meter around both the positive and negative leads of the string at the same time, and it reads the difference, which is the ground leakage current. Measure each string.",
       "For leakage greater than 1 A, turn off the DC PV disconnect switch. Measure DC voltage between each terminal of the string and ground. A voltage reading may indicate which string has the ground leakage. A string isolated from ground should not read any DC voltage to ground.",
     ],
-    sources: T(72, 73),
+    sources: T(73, 74),
   },
   {
     code: "A1_11",
@@ -161,7 +161,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Make sure all inverters are on the same firmware versions.",
       "If someone attempted to commission a child inverter separately, that could cause this alarm.",
     ],
-    sources: T(73),
+    sources: T(74, 75),
   },
   {
     code: "A1_12",
@@ -170,8 +170,8 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Check to be sure the CTs are installed correctly. The arrow should be pointing away from the inverter. See the CT manual online.",
     ],
-    sources: T(74),
-    todo: ["The older Installation Guide (4/25/25 (2), p.33) said A1_12 means the CTs were installed improperly. The Technical Service Manual (9/30/2026) says the alarm does not detect that, so check the CTs by their data, not by this alarm."],
+    sources: T(75),
+    todo: ["The older Installation Guide (4/25/25 (2), p.33) said A1_12 means the CTs were installed improperly. The Technical Service Manual (11/3/2026) says the alarm does not detect that, so check the CTs by their data, not by this alarm."],
   },
   {
     code: "A1_13",
@@ -180,7 +180,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "If the fault does not clear after five minutes, try power-cycling the inverter.",
     ],
-    sources: T(74),
+    sources: T(75),
   },
   {
     code: "A1_14",
@@ -191,7 +191,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Check settings for charging voltage, max cell V, battery cell derating voltage, derating charging voltage, and inverter max charging current.",
       "Check battery voltage calibration. When charging is enabled, the BMS battery voltage and the inverter battery voltage should agree within 0.3 V.",
     ],
-    sources: T(74),
+    sources: T(75, 76),
   },
   {
     code: "A1_15",
@@ -202,7 +202,7 @@ export const FAULT_CODES: FaultCode[] = [
       "This can also be caused by a grid relay that is stuck closed. A relay can get stuck due to over-current. See the relay check section in the Technical Service Manual.",
       "If this alarm happens when the grid goes down and the inverter restarts five minutes later, check the grid relay delay setting. If it is less than 4 ms, try 4 ms. If it is already 4 ms, try 8 ms. The Lion Energy ESS support team has access to update this setting.",
     ],
-    sources: T(75),
+    sources: T(76),
   },
   {
     code: "A1_22",
@@ -212,7 +212,7 @@ export const FAULT_CODES: FaultCode[] = [
       "The EMS-C battery has disabled discharging and the charge controller chip does not sense a battery and is not giving the battery charging voltage.",
       "Try power-cycling the EMS-C several times in a few seconds.",
     ],
-    sources: T(75),
+    sources: T(77),
   },
   {
     code: "A1_23",
@@ -222,7 +222,52 @@ export const FAULT_CODES: FaultCode[] = [
       "Try reconnecting WiFi.",
       "Try connecting an Ethernet cable between the customer's router and the EMS-C's Ethernet port.",
     ],
-    sources: T(75, 76),
+    sources: T(77),
+  },
+  {
+    code: "A1_26",
+    name: "Grid CT Backwards, Discharge",
+    description: "The EMS-C data shows that the grid CTs are oriented either backwards or L1/L2 is swapped. This was detected while discharging the battery.",
+    solutions: [
+      "Refer to the CT manual for details on correct CT orientation and placement.",
+    ],
+    sources: T(77),
+  },
+  {
+    code: "A1_27",
+    name: "Grid CT Backwards, Charge",
+    description: "The EMS-C data shows that the grid CTs are oriented either backwards or L1/L2 is swapped. This was detected while charging the battery.",
+    solutions: [
+      "Refer to the CT manual for details on correct CT orientation and placement.",
+    ],
+    sources: T(77),
+  },
+  {
+    code: "A1_28",
+    name: "Grid CT Disconnected",
+    description: "The EMS-C data shows that the grid CTs are disconnected.",
+    solutions: [
+      "Refer to the CT manual for details on correct CT orientation and placement.",
+    ],
+    sources: T(77),
+  },
+  {
+    code: "A1_29",
+    name: "Grid CTs Opposing",
+    description: "The data read by the EMS-C shows that one of the grid CTs may be oriented backwards.",
+    solutions: [
+      "Refer to the CT manual for details on correct CT orientation and placement.",
+    ],
+    sources: T(77),
+  },
+  {
+    code: "A1_30",
+    name: "Parallel Inverter CT Opposition",
+    description: "One of the parallel inverters may have the CTs facing the wrong direction.",
+    solutions: [
+      "Refer to the CT manual for details on correct CT orientation and placement.",
+    ],
+    sources: T(78),
   },
   {
     code: "A2_0",
@@ -235,7 +280,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Check the setting for System Charge Current for the total current from all inverters to charge the batteries.",
       "If the charging current per battery is less than 140 A on each battery, power-cycle the inverter to clear the alarm.",
     ],
-    sources: T(76),
+    sources: T(78),
   },
   {
     code: "A2_1",
@@ -244,7 +289,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(76),
+    sources: T(78),
   },
   {
     code: "A2_2",
@@ -253,7 +298,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(77),
+    sources: T(79),
   },
   {
     code: "A2_3",
@@ -262,7 +307,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(77),
+    sources: T(79),
   },
   {
     code: "A2_4",
@@ -271,7 +316,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(77),
+    sources: T(79),
   },
   {
     code: "A2_5",
@@ -283,7 +328,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Make sure there are no obstructions to the fans.",
       "Make sure all fans are working properly.",
     ],
-    sources: T(77),
+    sources: T(79),
   },
   {
     code: "A2_6",
@@ -292,7 +337,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "See the BMS communication failure alarm (A2_11) for ideas on clearing it. If that does not work, try a power cycle.",
     ],
-    sources: T(77),
+    sources: T(79),
   },
   {
     code: "A2_7",
@@ -302,7 +347,7 @@ export const FAULT_CODES: FaultCode[] = [
       "This alarm is triggered by the BMS alarm \"cell over-temperature charging\".",
       "Ensure the battery has adequate ventilation and is not installed in direct sunlight.",
     ],
-    sources: T(77),
+    sources: T(79),
   },
   {
     code: "A2_8",
@@ -312,8 +357,8 @@ export const FAULT_CODES: FaultCode[] = [
       "This alarm is triggered by the BMS alarm \"cell under-temperature discharging\" or \"cell under-temperature charging\".",
       "It is best to install the battery in a temperature-controlled environment. If the battery is outdoors, the alarm persists as long as the battery is too cold to charge.",
     ],
-    sources: T(78),
-    todo: ["The older Installation Guide (4/25/25 (2), p.34) told the specialist to check the temperature of the inverter and whether the fans work. The Technical Service Manual (9/30/2026) describes a cold battery. Confirm which one applies."],
+    sources: T(80),
+    todo: ["The older Installation Guide (4/25/25 (2), p.34) told the specialist to check the temperature of the inverter and whether the fans work. The Technical Service Manual (11/3/2026) describes a cold battery. Confirm which one applies."],
   },
   {
     code: "A2_9",
@@ -323,8 +368,8 @@ export const FAULT_CODES: FaultCode[] = [
       "If the inverter status is on-grid and one load line is not getting power, a bad relay may be the cause. If on-grid and both load lines are not getting power, the grid relays might not be closing.",
       "On Revs 1-3 this can be an old firmware problem, since there are two sets of grid relays: one controlled by the DSP and the other controlled by the ARM. Make sure the inverter firmware is up to date.",
     ],
-    sources: T(78),
-    todo: ["The older Installation Guide (4/25/25 (2), p.34) listed A2_9 as \"Battery Cell Unbalanced\" (cell voltage difference over 0.4 V: charge the low cells with a power supply). The Technical Service Manual (9/30/2026) lists A2_9 as \"Relay open\". Confirm which one applies to the system on the call."],
+    sources: T(80),
+    todo: ["The older Installation Guide (4/25/25 (2), p.34) listed A2_9 as \"Battery Cell Unbalanced\" (cell voltage difference over 0.4 V: charge the low cells with a power supply). The Technical Service Manual (11/3/2026) lists A2_9 as \"Relay open\". Confirm which one applies to the system on the call."],
   },
   {
     code: "A2_10",
@@ -333,8 +378,8 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Connect battery positive to the positive terminal and battery negative to the negative terminal. There is no reverse polarity protection on the battery terminal.",
     ],
-    sources: T(78),
-    todo: ["The older Installation Guide (4/25/25 (2), p.34) said A2_10 happens when the battery cables are reversed, and to power cycle after fixing them. The Technical Service Manual (9/30/2026) says the alarm is a place-holder, so a reversed battery will not necessarily show A2_10. Confirm."],
+    sources: T(80),
+    todo: ["The older Installation Guide (4/25/25 (2), p.34) said A2_10 happens when the battery cables are reversed, and to power cycle after fixing them. The Technical Service Manual (11/3/2026) says the alarm is a place-holder, so a reversed battery will not necessarily show A2_10. Confirm."],
   },
   {
     code: "A2_11",
@@ -351,7 +396,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Check any Ethernet style cables and couplers used for BMS communication with an Ethernet cable tester. If a BMS cable connector needs to be replaced, unplug the cable from the battery before changing the end. On the RJ-45 connector, pin 6 = GND, pin 7 = A, pin 8 = B.",
       { text: "On Revs 1-3 with a splitter on the BMS port: after commissioning, make sure the BMS splitter is plugged into the BMS communication port, and check the wire orientation of the BMS cable (installation guide).", revisions: ['rev1', 'rev2', 'rev3'], sources: [{ source: 'san2_2', pages: [34] }] },
     ],
-    sources: T(79, 80),
+    sources: T(81, 82, 83),
   },
   {
     code: "A2_12",
@@ -362,7 +407,7 @@ export const FAULT_CODES: FaultCode[] = [
       "This alarm is unrecoverable, meaning a power-cycle is required to clear it. The unit must be powered off and wiring connections corrected before being powered back on.",
       "Never connect grid power to the Sanctuary inverter if there is a solar to ground short. Never turn on the DC solar switch if there is a solar to ground short.",
     ],
-    sources: T(81),
+    sources: T(83),
   },
   {
     code: "A2_13",
@@ -371,7 +416,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Reduce load power consumption so that each inverter does not need to supply more than its rated power. The alarm should clear once the load is reduced to below its rated power.",
     ],
-    sources: T(82),
+    sources: T(84),
   },
   {
     code: "A2_14",
@@ -381,7 +426,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Check the grid phase sequence (if three phase). The line 1 phase should be leading the line 2 phase for each inverter. See the instructions for wiring up and commissioning three-phase systems in the installation manual.",
       "Power-off the inverter and correct the wiring before turning the inverter back on.",
     ],
-    sources: T(82),
+    sources: T(84),
   },
   {
     code: "A2_15",
@@ -391,7 +436,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Check PV panels and PV wiring. Repair or replace any damaged wiring, connectors, panels or MLPE.",
       "Restart the inverter to clear the alarm.",
     ],
-    sources: T(82),
+    sources: T(84),
   },
   {
     code: "A2_16",
@@ -405,7 +450,7 @@ export const FAULT_CODES: FaultCode[] = [
       "If the BMS shuts off the breaker and you have this alarm, the BMS may have a damaged MOSFET.",
       "Make sure the battery is not installed in direct sunlight. If the ambient temperature around the battery is high, try decreasing battery current or add another battery to share the current. Consider re-installing the battery in a cooler location.",
     ],
-    sources: T(83),
+    sources: T(85),
   },
   {
     code: "A2_17",
@@ -418,7 +463,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Make sure the battery is not installed in direct sunlight. If the ambient temperature around the battery is high, try decreasing battery current or add another battery to share the current. Consider re-installing the battery in a cooler location.",
       "If the BMS turns off the breaker and you have this alarm, the BMS may have a damaged MOSFET.",
     ],
-    sources: T(83, 84),
+    sources: T(85, 86),
   },
   {
     code: "A2_18",
@@ -427,7 +472,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(84),
+    sources: T(86),
   },
   {
     code: "A2_19",
@@ -437,7 +482,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Check if each inverter's load breaker is turned on in the load combiner panel.",
       "This alarm requires a power-cycle to clear.",
     ],
-    sources: T(84, 85),
+    sources: T(86, 87),
   },
   {
     code: "A2_20",
@@ -446,7 +491,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Check the phasing on the grid ports.",
     ],
-    sources: T(85),
+    sources: T(87),
   },
   {
     code: "A2_21",
@@ -455,7 +500,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Multiply the solar panel Voc by the number of panels in the string. It must be less than 500 V. Take the current temperature in C and subtract 25 C. Multiply by the panel's temperature coefficient (usually about -0.28% per C). This gives you the percent increase or decrease in rated Voc for that temperature. (The Voc increases below 25 C.) Voc must be below 500 V for the coldest expected temperature.",
     ],
-    sources: T(85),
+    sources: T(87),
   },
   {
     code: "B1_1",
@@ -465,7 +510,7 @@ export const FAULT_CODES: FaultCode[] = [
       "If any battery alarm shows up only on a child inverter, it is not real. That sometimes happens after a firmware update, but depends on what firmware version it was updated to. Try power-cycling the inverters to clear the alarm.",
       "Use the web app to read the maximum cell voltage.",
     ],
-    sources: T(85),
+    sources: T(87),
   },
   {
     code: "B1_2",
@@ -475,7 +520,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Use the web app to read the minimum cell voltage and the battery state. If the BMS has disabled both charging and discharging, the low cell needs to be charged manually by qualified personnel. If any cell voltage is below 1400 mV, the battery needs to be replaced.",
       "If everything looks ok, then try a power cycle.",
     ],
-    sources: T(86),
+    sources: T(88),
   },
   {
     code: "B1_3",
@@ -485,7 +530,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Use the web app to read the BMS cell temperatures. Compare with the actual battery temperature.",
       "If everything looks ok, then try a power cycle.",
     ],
-    sources: T(86),
+    sources: T(88),
   },
   {
     code: "B1_4",
@@ -495,14 +540,14 @@ export const FAULT_CODES: FaultCode[] = [
       "Use the web app to read the BMS cell temperatures. Compare with the actual battery temperature. The battery needs to be above freezing to be charged.",
       "If everything looks ok, then try a power cycle.",
     ],
-    sources: T(86),
+    sources: T(88),
   },
   {
     code: "B1_5",
     name: "BMS - System Error",
     description: "The Technical Service Manual lists this code with no description.",
     solutions: [],
-    sources: T(86),
+    sources: T(88),
   },
   {
     code: "B1_7",
@@ -512,7 +557,7 @@ export const FAULT_CODES: FaultCode[] = [
       "The BMS automatically disables discharging if the discharge current is too high.",
       "Make sure the batteries are within 0.5 V of each other before connecting in parallel. Use the web app to check the state of the other batteries to see if any other batteries have disabled discharge.",
     ],
-    sources: T(86, 87),
+    sources: T(88, 89),
   },
   {
     code: "B1_8",
@@ -522,7 +567,7 @@ export const FAULT_CODES: FaultCode[] = [
       "The BMS automatically disables charging if the charge current is too high. Make sure the batteries are within 0.5 V of each other before connecting in parallel. Use the web app to check the state of the other batteries to see if any other batteries have disabled charge.",
       "Make sure the battery charge parameters are set correctly: charging voltage, derating charging voltage, battery max charge current, battery cell voltage maximum, battery cell de-rating voltage.",
     ],
-    sources: T(87),
+    sources: T(89),
   },
   {
     code: "B1_9",
@@ -531,7 +576,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Disconnect the positive power cable from the battery for ten seconds. Then reconnect. You may have to repeat this twice or more if there are multiple inverters.",
     ],
-    sources: T(87),
+    sources: T(89),
   },
   {
     code: "B1_10",
@@ -541,7 +586,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Check the voltage tap wires and make sure there are no loose connections.",
       "If all cells measure near 3.3 V, but the entire pack reads around 49 V, it does not add up. Check cell busbars for broken welds.",
     ],
-    sources: T(87, 88),
+    sources: T(89, 90),
   },
   {
     code: "B1_11",
@@ -550,7 +595,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Contact Lion Energy.",
     ],
-    sources: T(88),
+    sources: T(90),
   },
   {
     code: "B1_12",
@@ -559,7 +604,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Check the connections on the temperature sensors. If the temperature sensor reads roughly 5k to 20k ohms (depending on temperature), it is good. This alarm can happen due to water damage in the battery.",
     ],
-    sources: T(88),
+    sources: T(90),
   },
   {
     code: "B1_13",
@@ -569,7 +614,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Adjust the maximum charge voltage setting in the inverter.",
       "Check the pack over-voltage setting in the BMS.",
     ],
-    sources: T(88),
+    sources: T(90),
   },
   {
     code: "B1_14",
@@ -579,84 +624,84 @@ export const FAULT_CODES: FaultCode[] = [
       "Charge the battery.",
       "Check the pack under-voltage setting in the BMS.",
     ],
-    sources: T(88),
+    sources: T(90),
   },
   {
     code: "B1_15",
     name: "BMS - Cell temperature differential charging",
     description: "One battery module temperature sensor is more than 15 degrees different than the other while charging the battery. Charging is disabled until the temperature differential between the two modules decreases to the recovery temperature differential setting.",
     solutions: [],
-    sources: T(88, 89),
+    sources: T(90, 91),
   },
   {
     code: "B1_16",
     name: "BMS - Cell temperature differential discharging",
     description: "One battery module temperature sensor is more than 15 degrees different than the other while discharging the battery. Discharging is disabled until the temperature differential between the two modules decreases to the recovery temperature differential setting.",
     solutions: [],
-    sources: T(89),
+    sources: T(91),
   },
   {
     code: "B1_17",
     name: "BMS - Cell Unbalance",
     description: "The Technical Service Manual lists this code with no description.",
     solutions: [],
-    sources: T(89),
+    sources: T(91),
   },
   {
     code: "B1_18",
     name: "BMS - Circuit Fault",
     description: "The Technical Service Manual lists this code with no description.",
     solutions: [],
-    sources: T(89),
+    sources: T(91),
   },
   {
     code: "B1_19",
     name: "BMS - Contactor Failure",
     description: "This is a reserved alarm (place-holder).",
     solutions: [],
-    sources: T(89),
+    sources: T(91),
   },
   {
     code: "B1_20",
     name: "Warning Cell Voltage High",
     description: "The BMS reports high cell voltage. The alarm is triggered at 3.65 V and clears at 3.5 V.",
     solutions: [],
-    sources: T(89),
+    sources: T(91),
   },
   {
     code: "B1_21",
     name: "Warning Cell Voltage Low",
     description: "The BMS reports low cell voltage. It usually triggers at 2400 mV and recovers at 2750 mV.",
     solutions: [],
-    sources: T(90),
+    sources: T(91),
   },
   {
     code: "B1_22",
     name: "Warning Cell Temperature High",
     description: "The BMS reports high cell temperature.",
     solutions: [],
-    sources: T(90),
+    sources: T(92),
   },
   {
     code: "B1_23",
     name: "Warning Cell Temperature Low",
     description: "The BMS reports low cell temperature.",
     solutions: [],
-    sources: T(90),
+    sources: T(92),
   },
   {
     code: "B1_24",
     name: "Warning Discharge Current High",
     description: "The BMS reports discharge current too high.",
     solutions: [],
-    sources: T(90),
+    sources: T(92),
   },
   {
     code: "B1_25",
     name: "Warning Discharge Current Low",
     description: "The BMS reports charging current too high.",
     solutions: [],
-    sources: T(90),
+    sources: T(92),
     todo: ["The manual names this code \"Warning Discharge Current Low\" but describes it as charging current too high. Confirm the name."],
   },
   {
@@ -664,28 +709,28 @@ export const FAULT_CODES: FaultCode[] = [
     name: "Charging Over-Temperature",
     description: "Sanctuary 2 only. Cell over-temperature detected while charging.",
     solutions: [],
-    sources: T(90),
+    sources: T(92),
   },
   {
     code: "B4_25",
     name: "Charging Under-Temperature",
     description: "Sanctuary 2 only. Cell under-temperature detected while charging.",
     solutions: [],
-    sources: T(90),
+    sources: T(92),
   },
   {
     code: "B4_26",
     name: "Discharging Over-Temperature",
     description: "Sanctuary 2 only. Cell over-temperature detected while discharging.",
     solutions: [],
-    sources: T(90),
+    sources: T(92),
   },
   {
     code: "B4_27",
     name: "Discharging Under-Temperature",
     description: "Sanctuary 2 only. Cell under-temperature detected while discharging.",
     solutions: [],
-    sources: T(91),
+    sources: T(92),
   },
   {
     code: "E1_1",
@@ -700,7 +745,7 @@ export const FAULT_CODES: FaultCode[] = [
       "There is a possibility that the communication baud rate of either the EMS-C or the inverter was changed. The default is 9600 bps. The communicator may adjust the baud rate to 115200 during firmware updates. It might not have been set back to 9600.",
       "Re-flash the inverter firmware via USB if possible. If not possible via USB, try reflashing the ARM firmware directly to the board using the STM32Cube programmer. The file needs to be of the type *.axf_cat_to.bin.",
     ],
-    sources: T(91, 92),
+    sources: T(93, 94),
   },
   {
     code: "E3_2",
@@ -709,7 +754,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "A low battery condition may occur if the EMS-C runs on battery power without a connection to 12 V DC. Make sure the EMS-C is connected to 12 V DC. The EMS-C will run as long as it is connected to 12 V DC even with this alarm.",
     ],
-    sources: T(92),
+    sources: T(94, 95),
   },
   {
     code: "E3_3",
@@ -723,7 +768,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Do not push a firmware update when it is running on battery power. If doing remote debugging, the EMS-C can be rebooted to see if that clears the E3_3 alarm.",
       "After 12 V power is confirmed, update the EMS-C firmware if it is not already on the latest version.",
     ],
-    sources: T(92, 93),
+    sources: T(95),
   },
   {
     code: "F1_0",
@@ -732,7 +777,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(93),
+    sources: T(95),
   },
   {
     code: "F1_1",
@@ -741,7 +786,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(93),
+    sources: T(95),
   },
   {
     code: "F1_2",
@@ -750,7 +795,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(93),
+    sources: T(95),
   },
   {
     code: "F1_3",
@@ -762,7 +807,7 @@ export const FAULT_CODES: FaultCode[] = [
       "If this alarm is triggered when the grid goes down and then the inverter starts up five minutes later, check the grid relay delay timing.",
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(93, 94),
+    sources: T(95, 96),
   },
   {
     code: "F1_4",
@@ -771,7 +816,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Check for worn out or damaged fans.",
     ],
-    sources: T(94),
+    sources: T(96),
   },
   {
     code: "F1_5",
@@ -780,7 +825,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Check solar panels and wiring for any leakage to ground.",
     ],
-    sources: T(94),
+    sources: T(96),
   },
   {
     code: "F1_6",
@@ -790,7 +835,7 @@ export const FAULT_CODES: FaultCode[] = [
       "An inverter overcurrent (A1_15) may draw down the DC bus voltage and trigger this fault. If both occur together, correct the cause of the overcurrent and power-cycle the inverters.",
       "In parallel systems, if you disconnect the load port from one or more inverters while off grid, it may overcurrent upon reconnecting.",
     ],
-    sources: T(94),
+    sources: T(96),
   },
   {
     code: "F1_7",
@@ -800,7 +845,7 @@ export const FAULT_CODES: FaultCode[] = [
       "Turn off the grid breaker that feeds the inverter. Measure the grid port voltage L1 to N and L2 to N. It should be zero while load port voltage is live. If the grid port has 120 V on either line to N while disconnected from the grid, the grid relay is stuck closed.",
       "If either of the load lines is 0 V while connected to the grid (inverter status must be \"On Grid\"), the grid relay has a bad contact or is open.",
     ],
-    sources: T(95),
+    sources: T(96, 97),
   },
   {
     code: "F1_8",
@@ -809,7 +854,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(95),
+    sources: T(97),
   },
   {
     code: "F1_9",
@@ -818,7 +863,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "See also the troubleshooting for alarm A1_10.",
     ],
-    sources: T(95),
+    sources: T(97),
   },
   {
     code: "F1_10",
@@ -828,7 +873,7 @@ export const FAULT_CODES: FaultCode[] = [
       "On certain firmware versions, this has occurred when updating the firmware. Power cycle to clear.",
       "This fault seems to be unrelated to external grid CTs, since they can be disconnected or installed incorrectly and the inverter will still run, although not correctly.",
     ],
-    sources: T(95),
+    sources: T(97),
   },
   {
     code: "F1_11",
@@ -837,7 +882,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(95),
+    sources: T(97),
   },
   {
     code: "F1_12",
@@ -846,7 +891,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(96),
+    sources: T(97),
   },
   {
     code: "F1_13",
@@ -855,7 +900,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter. Determine the cause of the repeated faults that trigger this unrecoverable fault (unrecoverable without a power-cycle).",
     ],
-    sources: T(96),
+    sources: T(98),
   },
   {
     code: "F1_14",
@@ -864,7 +909,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Observe what the battery and solar were doing before it cut. If everything looks fine, then power cycle.",
     ],
-    sources: T(96),
+    sources: T(98),
   },
   {
     code: "F1_15",
@@ -873,7 +918,7 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Observe what the battery and solar were doing before it cut. If everything looks fine, then power cycle.",
     ],
-    sources: T(96),
+    sources: T(98),
   },
   {
     code: "F1_21",
@@ -882,11 +927,11 @@ export const FAULT_CODES: FaultCode[] = [
     solutions: [
       "Power-cycle the inverter to clear the alarm. If the alarm persists, contact ESS support.",
     ],
-    sources: T(96),
+    sources: T(98),
   },
 ]
 
-/** Printed under the table (Technical Service Manual p.67). */
+/** Printed under the table (Technical Service Manual p.68). */
 export const FAULT_FOOTNOTE =
   'In general, an alarm means the system has limited capability, and a fault means the system has shut down to protect itself. If an alarm or fault does not clear after the cause has been fixed, power-cycle the inverter(s). For persistent alarms, contact the Lion Energy ESS Support team.'
 

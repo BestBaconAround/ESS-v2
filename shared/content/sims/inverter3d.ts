@@ -16,7 +16,7 @@ export const TORQUE_TODO =
 export const LOOSE_NOTES: { pv: { text: string; sources: SourceRef[] }; other: { text: string; sources: SourceRef[] } } = {
   pv: {
     text: 'A loose PV connection can spark. The arc fault detector sits just above the PV connections and triggers alarm A2_15 (ARC Fault Detected). Solar production is shut down to prevent fire, and the alarm does not clear on its own: check the PV wiring, repair it, then restart the inverter.',
-    sources: [TSM(82)],
+    sources: [TSM(84)],
   },
   other: {
     text: 'Do not power on the system until a final continuity check shows every connection is secure and correctly installed. A bolt that is loose or removed is not a secure connection.',
@@ -26,7 +26,7 @@ export const LOOSE_NOTES: { pv: { text: string; sources: SourceRef[] }; other: {
 
 export const BAD_CABLE_NOTE = {
   text: 'The cable fails the Ethernet cable tester. Check all Ethernet-style cables with a cable tester and replace a bad one. The OEM black cables seem to fail, and replacing the cable often fixes communication problems.',
-  sources: [TSM(23, 80), AUTHOR],
+  sources: [TSM(23, 81, 82, 83), AUTHOR],
 }
 
 /** Lab-only fault scenarios, in addition to the ones in `wireBox.ts`. */
@@ -35,7 +35,7 @@ export const LAB_SCENARIO_TEXT: Record<string, { title: string; symptom: string;
     title: 'A PV terminal bolt is loose',
     symptom: 'Alarm A2_15 (ARC Fault Detected). Solar production has stopped on that string.',
     fix: 'Switch the PV Disconnect off, tighten the loose PV terminal, then restart the inverter to clear the alarm.',
-    sources: [TSM(82)],
+    sources: [TSM(84)],
   },
   'loose-battery': {
     title: 'A battery cable bolt is loose',
@@ -47,7 +47,7 @@ export const LAB_SCENARIO_TEXT: Record<string, { title: string; symptom: string;
     title: 'The BMS cable is bad',
     symptom: 'Alarm A2_11 (BMS Communication Failure). The battery has normal voltage, but the system lost communication with it.',
     fix: 'Test the BMS cable with the cable tester. It fails, so replace it with the spare Ethernet cable on BMS COMM.',
-    sources: [TSM(22, 23, 79, 80), AUTHOR],
+    sources: [TSM(22, 23, 81, 82, 83), AUTHOR],
   },
 }
 
@@ -82,8 +82,8 @@ export const COMPONENTS: Component[] = [
     title: 'Control board',
     facts: [
       { text: 'The USB-C port is at the top left of the control board.', sources: [AUTHOR] },
-      { text: 'The colored plugs on the cover diagram are Remote Shutdown, Generator AGS and Rapid Solar Shutdown (RSS). The remote shutdown port comes with a wire loop from the factory.', sources: [AUTHOR, TSM(32, 36, 39)] },
-      { text: 'The two black blocks at the right of the board are the load relays on the I/O board. The line 1 load relay is on the left, and the line 2 load relay is on the right.', sources: [TSM(45)] },
+      { text: 'The colored plugs on the cover diagram are Remote Shutdown, Generator AGS and Rapid Solar Shutdown (RSS). The remote shutdown port comes with a wire loop from the factory.', sources: [AUTHOR, TSM(33, 37, 40)] },
+      { text: 'The two black blocks at the right of the board are the load relays on the I/O board. The line 1 load relay is on the left, and the line 2 load relay is on the right.', sources: [TSM(46)] },
     ],
   },
   {
@@ -91,7 +91,7 @@ export const COMPONENTS: Component[] = [
     title: 'Battery busbars (BAT+ and BAT-)',
     facts: [
       { text: 'The battery cables bolt into the inverter and plug into the battery. The wire box cover diagram labels the busbars BAT+ and BAT-.', sources: [AUTHOR] },
-      { text: 'The battery terminals are not protected from reverse polarity.', sources: [TSM(53)] },
+      { text: 'The battery terminals are not protected from reverse polarity.', sources: [TSM(54)] },
     ],
   },
   {
@@ -99,15 +99,15 @@ export const COMPONENTS: Component[] = [
     title: 'PV fuse holders and PV terminals',
     facts: [
       { text: 'There are four PV inputs, each with a PV+ and PV- terminal: PV1+ to PV4+, then PV1- to PV4-.', sources: [AUTHOR] },
-      { text: 'The arc fault detector is just above the PV connections. A loose PV wire that sparks triggers alarm A2_15.', sources: [TSM(82)] },
+      { text: 'The arc fault detector is just above the PV connections. A loose PV wire that sparks triggers alarm A2_15.', sources: [TSM(84)] },
     ],
   },
   {
     id: 'ac-grid',
     title: 'Grid input terminals (L1, L2, N)',
     facts: [
-      { text: 'Grid L1, L2 and N each have their own terminal. Split phase reads 120 V line to neutral and 240 V line to line.', sources: [AUTHOR, TSM(34)] },
-      { text: 'Rev 4 has the grid and generator ports in a different order on the DIN rail than earlier revisions.', sources: [TSM(45)] },
+      { text: 'Grid L1, L2 and N each have their own terminal. Split phase reads 120 V line to neutral and 240 V line to line.', sources: [AUTHOR, TSM(35)] },
+      { text: 'Rev 4 has the grid and generator ports in a different order on the DIN rail than earlier revisions.', sources: [TSM(46)] },
     ],
   },
   {
@@ -118,7 +118,7 @@ export const COMPONENTS: Component[] = [
   {
     id: 'ac-load',
     title: 'Load output terminals (L1, L2, N)',
-    facts: [{ text: 'If load L1 and L2 are swapped in a parallel system, the load power shuts off with alarm A2_19.', sources: [TSM(34, 84, 85)] }],
+    facts: [{ text: 'If load L1 and L2 are swapped in a parallel system, the load power shuts off with alarm A2_19.', sources: [TSM(35, 86, 87)] }],
   },
   {
     id: 'emsc',
@@ -126,18 +126,18 @@ export const COMPONENTS: Component[] = [
     facts: [
       { text: 'The lights are STATUS, CELLULAR, BLUETOOTH and POWER. Solid blue means connected, solid red disconnected.', sources: [AUTHOR, src('emsc', 6)] },
       { text: 'The EMS-C connects to the inverter WiFi port. Its battery port is used only during commissioning to address each battery.', sources: [src('emsc', 8)] },
-      { text: 'Cellular antenna goes to the cellular port, WiFi/Bluetooth antenna to the WiFi port.', sources: [TSM(60)] },
+      { text: 'Cellular antenna goes to the cellular port, WiFi/Bluetooth antenna to the WiFi port.', sources: [TSM(61)] },
     ],
   },
   {
     id: 'ports-bms',
     title: 'Port block: Parallel A (front) over BMS COMM (back)',
-    facts: [{ text: 'Battery 1 plugs into BMS COMM. The other batteries daisy chain from battery 1. If the inverter cannot read the batteries you get alarm A2_11.', sources: [src('emsc', 8), TSM(22, 79)] }],
+    facts: [{ text: 'Battery 1 plugs into BMS COMM. The other batteries daisy chain from battery 1. If the inverter cannot read the batteries you get alarm A2_11.', sources: [src('emsc', 8), TSM(22, 81, 82, 83)] }],
   },
   {
     id: 'ports-wifi',
     title: 'Port block: Parallel B (front) over WiFi Port (back)',
-    facts: [{ text: 'The EMS-C cable goes in the WiFi Port. If the communicator cannot reach the inverter you get alarm E1_1.', sources: [src('emsc', 8), TSM(91, 92)] }],
+    facts: [{ text: 'The EMS-C cable goes in the WiFi Port. If the communicator cannot reach the inverter you get alarm E1_1.', sources: [src('emsc', 8), TSM(93, 94, 95)] }],
   },
   {
     id: 'ports-ct',

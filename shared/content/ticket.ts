@@ -22,12 +22,12 @@ export const CHECKLIST: CheckItem[] = [
   { id: 'firmware', group: 'Look at the system', label: 'Both inverters are on the correct firmware (parallel systems)', sources: [NOTES] },
   { id: 'not-local-only', group: 'Communication', label: 'Not a local only setup (local only is Bluetooth only, no internet)', sources: [AUTHOR] },
   { id: 'band', group: 'Communication', label: 'Wi-Fi network is 2.4 GHz (5 GHz is not supported yet)', sources: [AUTHOR] },
-  { id: 'antennas', group: 'Communication', label: 'Antennas are in the correct ports on the communicator', sources: [TSM(60), AUTHOR] },
+  { id: 'antennas', group: 'Communication', label: 'Antennas are in the correct ports on the communicator', sources: [TSM(61), AUTHOR] },
   { id: 'reset', group: 'Communication', label: 'Pressed the communicator reset button and waited 3 minutes', sources: [AUTHOR] },
   { id: 'comm-cycle', group: 'Communication', label: 'Power cycled the communicator (tried a hotspot if needed)', sources: [AUTHOR] },
-  { id: 'comm-12v', group: 'Power and cables', label: 'EMS-C: 12 V is going to the communicator', sources: [AUTHOR, TSM(39)] },
-  { id: 'cables', group: 'Power and cables', label: 'Tested the Ethernet cables with a cable tester (replaced any that failed; the OEM black cables often fail)', sources: [TSM(23, 80, 81), AUTHOR] },
-  { id: 'power-cycle', group: 'Power and cables', label: 'Power cycled the inverter(s)', sources: [TSM(56)] },
+  { id: 'comm-12v', group: 'Power and cables', label: 'EMS-C: 12 V is going to the communicator', sources: [AUTHOR, TSM(40)] },
+  { id: 'cables', group: 'Power and cables', label: 'Tested the Ethernet cables with a cable tester (replaced any that failed; the OEM black cables often fail)', sources: [TSM(23, 81, 82, 83), AUTHOR] },
+  { id: 'power-cycle', group: 'Power and cables', label: 'Power cycled the inverter(s)', sources: [TSM(57)] },
 ]
 
 export const CHECK_GROUPS: CheckItem['group'][] = ['Look at the system', 'Communication', 'Power and cables']

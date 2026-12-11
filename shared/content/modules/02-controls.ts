@@ -172,7 +172,7 @@ const mod: Module = {
           title: 'Revs 1-3: the same two lights',
           items: [
             fact('The normal light is solid green when there are no alarms, and flashing green when there is an alert.', [AUTHOR], ['rev1', 'rev2', 'rev3']),
-            fact('A flashing green normal light means an active alarm or standby with the AC power button off. Check the app for alarms, and check whether the AC/DC button is pushed in.', [src('tsm', 13, 19, 35)], ['rev4']),
+            fact('A flashing green normal light means an active alarm or standby with the AC power button off. Check the app for alarms, and check whether the AC/DC button is pushed in.', [src('tsm', 13, 19, 36)], ['rev4']),
             fact('The fault light is red when there is a fault.', [AUTHOR], ['rev1', 'rev2', 'rev3']),
             fact('Both lights are on the face of the inverter, like Rev 4.', [AUTHOR], ['rev1', 'rev2', 'rev3']),
             fact('The lights behave the same as Rev 4: no lights means the system is off.', [AUTHOR], ['rev1', 'rev2', 'rev3']),
@@ -234,12 +234,12 @@ const mod: Module = {
           items: [
             fact(
               'Turning Complete System Shutdown off turns off all components of the inverter. It feeds the control board and the battery power to it, so the front LED goes off and you cannot communicate with the inverter, whatever outside power is connected. AC/DC is different: it only turns off the loads and PV.',
-              [MANUAL_CONTROLS, src('tsm', 35)],
+              [MANUAL_CONTROLS, src('tsm', 36)],
               ['rev4'],
             ),
             fact(
               'If a switch behind the Complete System Shutdown button fails, the LED does not turn on and you cannot communicate with the inverter. A failed button causes these problems.',
-              [src('tsm', 35)],
+              [src('tsm', 36)],
               ['rev4'],
             ),
             fact(
@@ -271,7 +271,7 @@ const mod: Module = {
             fact('Settings and firmware can be updated as long as the EMS-C has power.', [AUTHOR], ['rev4']),
             fact(
               'Both statements are true: the inverter controller stays on with AC/DC off (the green LED flashes and you can still communicate with the inverter), but the EMS-C loses its 12V and goes offline, so nothing reaches the app. On Rev 4 the 12V for the EMS-C and the rapid shutdown transmitter comes through the top (AC/DC) button.',
-              [MANUAL_CONTROLS, src('emsc', 8), src('tsm', 35, 39), AUTHOR],
+              [MANUAL_CONTROLS, src('emsc', 8), src('tsm', 36, 40), AUTHOR],
               ['rev4'],
             ),
           ],
@@ -324,7 +324,7 @@ const mod: Module = {
           customer: 'I pushed the Complete System Shutdown button out but all my lights are still on.',
           answer:
             'With the button really out, the inverter has no power to its control board and the front LED is off. Check that the button is out and which inverter it is, and ask whether a transfer (bypass) switch is in the grid position, which powers the backup loads from the grid instead of the inverter. Turning it off is not the same as safe to work on.',
-          sources: [MANUAL_CONTROLS, src('tsm', 32, 35)],
+          sources: [MANUAL_CONTROLS, src('tsm', 33, 36)],
           revisions: ['rev4'],
         },
         todo('What else to check when a customer says the system keeps working after Complete System Shutdown is out (the bypass-switch idea comes from the Technical Service Manual p.32; confirm).'),
@@ -342,10 +342,10 @@ const mod: Module = {
           type: 'facts',
           title: 'Fault codes',
           items: [
-            fact('The Technical Service Manual (9/30/2026) lists 88 alarm, fault and status codes (A1, A2, B1, B4, E1, E3 and F1). Each has a name, a description and troubleshooting. The older Installation Guide table listed only 24 (A1_0 to A1_15 and A2_8 to A2_15) and is out of date for some codes.', [src('tsm', 67, 96), src('san2_2', 32, 33, 34, 35)]),
-            fact('In general, an alarm means the system has limited capability, and a fault means the system has shut down to protect itself.', [src('tsm', 67)]),
+            fact('The Technical Service Manual (11/3/2026) lists 93 alarm, fault and status codes (A1, A2, B1, B4, E1, E3 and F1). Each has a name, a description and troubleshooting. The older Installation Guide table listed only 24 (A1_0 to A1_15 and A2_8 to A2_15) and is out of date for some codes.', [src('tsm', 68, 69, 98), src('san2_2', 32, 33, 34, 35)]),
+            fact('In general, an alarm means the system has limited capability, and a fault means the system has shut down to protect itself.', [src('tsm', 68, 69)]),
             fact('All fault and alarm codes apply to all Sanctuaries.', [AUTHOR]),
-            fact('If an alarm or fault does not clear after the cause has been fixed, power-cycle the inverter(s). For persistent alarms, contact the Lion Energy ESS Support team.', [src('tsm', 67)]),
+            fact('If an alarm or fault does not clear after the cause has been fixed, power-cycle the inverter(s). For persistent alarms, contact the Lion Energy ESS Support team.', [src('tsm', 68, 69)]),
           ],
         },
         {
@@ -353,7 +353,7 @@ const mod: Module = {
           customer: 'The app shows A1_2 and my battery says disconnected.',
           answer:
             'A1_2 is Battery Disconnected. Check the battery terminals and the battery cables to the inverter, and compare the battery voltage on the inverter against the batteries. If the inverter is around 11 V, try the battery wake-up function. If it is connected, the fault persists and the voltage is in range, power cycle the inverter.',
-          sources: [src('tsm', 67, 68), src('san2_2', 32)],
+          sources: [src('tsm', 68, 69, 70), src('san2_2', 32)],
           revisions: 'all',
         },
         {
@@ -361,7 +361,7 @@ const mod: Module = {
           customer: 'My install just finished and the app shows A1_12.',
           answer:
             'A1_12 is named Grid CT is Reversed, but do not rely on it: the Technical Service Manual says the alarm does not detect improper CT installation. Check the CTs yourself. The arrow should point away from the inverter.',
-          sources: [src('tsm', 74)],
+          sources: [src('tsm', 75, 76)],
           revisions: 'all',
         },
         {
@@ -369,7 +369,7 @@ const mod: Module = {
           customer: 'The installer just hooked up the batteries and I have A2_10.',
           answer:
             'A2_10 is named Battery is Reverse Polarity, but the Technical Service Manual calls it a place-holder: the inverter has no reverse polarity protection on the battery terminal. Check that battery positive goes to the positive terminal and negative to the negative terminal.',
-          sources: [src('tsm', 78)],
+          sources: [src('tsm', 80)],
           revisions: 'all',
         },
         {
@@ -380,7 +380,7 @@ const mod: Module = {
             fact('2. Turn off the PV switch.', [AUTHOR], ['rev4']),
             fact('3. Push out the AC/DC button.', [AUTHOR], ['rev4']),
             fact('4. Push out the Complete System Shutdown button.', [AUTHOR], ['rev4']),
-            fact('5. Wait about 30 seconds, until the relays click and the normal light on the face of the inverter turns off.', [AUTHOR, src('tsm', 56)], ['rev4']),
+            fact('5. Wait about 30 seconds, until the relays click and the normal light on the face of the inverter turns off.', [AUTHOR, src('tsm', 57)], ['rev4']),
             fact('6. Repeat in reverse order.', [AUTHOR], ['rev4']),
             fact('It takes about two minutes for the inverter to fully power back on.', [AUTHOR], ['rev4']),
             fact(
@@ -492,7 +492,7 @@ const mod: Module = {
         wrong: ['It only turns off the loads and PV, like AC/DC', 'It turns off only the EMS-C', 'Nothing while the grid is on'],
         explanation:
           'Complete System Shutdown turns off all components of the inverter (manual p.10). The control board and battery power run through that button, so with it off the LED is off and the inverter cannot be reached (Technical Service Manual p.35). AC/DC only turns off the loads and PV.',
-        sources: [MANUAL_CONTROLS, src('tsm', 35)],
+        sources: [MANUAL_CONTROLS, src('tsm', 36)],
         revisions: ['rev4'],
       }),
       question({
@@ -543,7 +543,7 @@ const mod: Module = {
         wrong: ['Grid CT is Reversed: flip the CT', 'Battery is Reverse Polarity: swap the battery cables', 'Grid Low Voltage: check the grid input type'],
         explanation:
           'A1_2 is Battery Disconnected. Ensure the battery terminals and cables are connected, compare the battery voltage on the inverter against the batteries (about 11 V means try the battery wake-up function), and power cycle if it is connected and in range but the fault persists.',
-        sources: [src('tsm', 67, 68), src('san2_2', 32)],
+        sources: [src('tsm', 68, 69, 70), src('san2_2', 32)],
       }),
       question({
         id: 'm2-q-fault-a1-12',
@@ -552,7 +552,7 @@ const mod: Module = {
         correct: ['It is named Grid CT is Reversed, but it does not reliably detect improper CT installation, so check the CTs yourself'],
         wrong: ['The battery is disconnected', 'The inverters in a parallel system cannot communicate', 'The battery is too cold'],
         explanation: 'A1_12 is named Grid CT is Reversed, but the Technical Service Manual says not to rely on it: it does not detect improper CT installation. Check that the CT arrow points away from the inverter, and see the CT manual.',
-        sources: [src('tsm', 74)],
+        sources: [src('tsm', 75, 76)],
       }),
       question({
         id: 'm2-q-power-cycle-first',
@@ -562,7 +562,7 @@ const mod: Module = {
         wrong: ['Push out the Complete System Shutdown button', 'Turn the PV switch on', 'Push in the AC/DC button'],
         explanation:
           'Order: grid breaker off, PV switch off, AC/DC out, Complete System Shutdown out, wait about 30 seconds until the relays click and the light is off, then repeat in reverse order.',
-        sources: [AUTHOR, src('tsm', 56)],
+        sources: [AUTHOR, src('tsm', 57)],
         revisions: ['rev4'],
       }),
       question({

@@ -42,7 +42,7 @@ export const HOMEOWNER_MESSAGES: HomeownerMessage[] = [
 Android phones cannot do this in the app yet. Use a laptop: go to smart.lionenergy.com, open your system, click Settings, then Change Internet.
 
 If it still will not connect, call us.`,
-    sources: [{ source: 'author', note: 'Wi-Fi procedure, updated by the author' }, TSM(61)],
+    sources: [{ source: 'author', note: 'Wi-Fi procedure, updated by the author' }, TSM(62)],
     revisions: ['rev4', 'gen3'],
     todo: ['Screenshots of the app screens.'],
   },

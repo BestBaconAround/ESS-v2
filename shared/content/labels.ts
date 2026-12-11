@@ -10,7 +10,7 @@ export const SOURCE_LABELS: Record<SourceTag, string> = {
   video: 'Commissioning video',
   author: 'Course author (field knowledge)',
   web: 'Web (not Lion material, verify)',
-  tsm: 'Sanctuary Technical Service Manual (9/30/2026)',
+  tsm: 'Sanctuary Technical Service Manual (11/3/2026)',
   settings: 'Settings Guide for Sanctuary 2 and 3 (rev 1.1, 6/4/2026)',
   notes: 'Author\'s ESS support notes',
 }

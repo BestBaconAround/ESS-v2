@@ -54,7 +54,7 @@ function FaultList({ rev }: { rev: RevisionChoice }) {
 
   return (
     <div className="tsm-faults">
-      <p className="muted">The code tables run on pp.67-96. Tap a code for its description and steps.</p>
+      <p className="muted">The code tables run on pp.68-98. Tap a code for its description and steps.</p>
       <ul className="fault-list">
         {FAULT_CODES.map((f) => (
           <li key={f.code}>

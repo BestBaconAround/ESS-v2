@@ -23,6 +23,6 @@ const mod: Module = {
   },
 }
 
-// TODO(author): the video requires both power buttons on during commissioning, but manual p.42
+// TODO(author): the video requires both power buttons on during commissioning, but manual p.43
 // step 3 says leave AC/DC off. Confirm how this changes the 9-step sequence before building the sim.
 export default mod

@@ -40,7 +40,7 @@ export const CLASS_INFO: Record<BatteryClass, Described> = {
   'dead-low': {
     label: 'Below 51V: out of range, recover the battery before wiring it',
     why: 'Below 51 VDC the battery is out of the acceptable range. A battery that reads 0V usually has its circuit breaker off after a deep discharge (Technical Service Manual p.21). Turn the breaker on, charge it at a low current, and use the 60V/5A supply at 54V/5A if it will not charge by itself (p.24).',
-    sources: [src('tsm', 21, 24), src('author')],
+    sources: [src('tsm', 21, 24, 25), src('author')],
   },
   'high-out': {
     label: 'Above 55.6V: out of range, do not wire, call ESS Support',

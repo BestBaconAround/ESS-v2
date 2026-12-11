@@ -31,7 +31,7 @@ export const CURVE_POINTS: { soc: number; cell: number }[] = [
 export const CURVE_NOTES: { text: string; sources: SourceRef[] }[] = [
   { text: 'The 100% point is a range: 3.30 to 3.40 V resting. Straight off the charger the cell can read 3.60 to 3.65 V, but that is surface charge and settles after several hours of rest.', sources: [CURVE_SOURCE] },
   { text: 'The curve is flat from about 90% down to 20% state of charge, so voltage alone is a poor indicator of how full the battery is in the middle. It is much more useful near the top and the bottom, where the curve is steep.', sources: [CURVE_SOURCE] },
-  { text: 'The article\'s 0% point is 2.50 V per cell, the cell maker\'s absolute limit. Lion\'s battery and inverter stop earlier than that (see the Lion limits on the graph).', sources: [CURVE_SOURCE, TSM(26)] },
+  { text: 'The article\'s 0% point is 2.50 V per cell, the cell maker\'s absolute limit. Lion\'s battery and inverter stop earlier than that (see the Lion limits on the graph).', sources: [CURVE_SOURCE, TSM(26, 27)] },
   { text: 'Measure with no load and no charger, after at least 30 minutes of rest. Under load or while charging the reading can be several hundred millivolts different.', sources: [CURVE_SOURCE] },
 ]
 
@@ -53,7 +53,7 @@ export interface LionLimit {
 export const LION_LIMITS: LionLimit[] = [
   {
     id: 'max-charge', label: 'Battery stops charging', mV: 3650, short: 'Stops charging 3.65 V',
-    explain: 'The battery stops charging when the highest cell is above 3650 mV.', sources: [TSM(26)],
+    explain: 'The battery stops charging when the highest cell is above 3650 mV.', sources: [TSM(26, 27)],
   },
   {
     id: 'nominal', label: 'Nominal cell voltage', mV: 3200, short: 'Nominal 3.2 V',
@@ -61,11 +61,11 @@ export const LION_LIMITS: LionLimit[] = [
   },
   {
     id: 'inverter-stop', label: 'Inverter stops battery discharge', mV: 2650, short: 'Inverter stops 2.65 V',
-    explain: 'The inverter stops battery discharge when the lowest cell is below 2650 mV.', sources: [TSM(26)],
+    explain: 'The inverter stops battery discharge when the lowest cell is below 2650 mV.', sources: [TSM(26, 27)],
   },
   {
     id: 'bms-stop', label: 'Battery stops discharging', mV: 2400, short: 'Battery stops 2.40 V',
-    explain: 'The battery stops discharging when the lowest cell is below 2400 mV.', sources: [TSM(26)],
+    explain: 'The battery stops discharging when the lowest cell is below 2400 mV.', sources: [TSM(26, 27)],
   },
   {
     id: 'min-power', label: 'Minimum power mode', mV: 2300, short: 'Min power mode 2.30 V',
@@ -78,5 +78,5 @@ export const REV4_PACK_RANGE = { min: 40, max: 58.4, sources: [src('manual', 44)
 
 export const IMBALANCE_NOTE = {
   text: 'A spread of more than 700 mV between the highest and lowest cell may make the battery disable both charging and discharging. Some batteries use 1000 mV instead.',
-  sources: [TSM(26)],
+  sources: [TSM(26, 27)],
 }

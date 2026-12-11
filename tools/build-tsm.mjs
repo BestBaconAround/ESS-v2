@@ -14,28 +14,28 @@ if (!pdf) throw new Error('Pass the path to the Technical Service Manual PDF.')
 const TOC = [
   { title: 'Safety', from: 6, subs: ['Symbols Used', 'Follow these directives for safe use', 'General Safety Guidelines'] },
   { title: 'Introduction', from: 8 },
-  { title: 'Installation', from: 8, subs: ['Parallel or Single Inverter', 'Parallel Batteries', 'Current Transformers (CT)', 'Powering on the Sanctuary', 'Completely Shutting Down the System'] },
+  { title: 'Installation', from: 8, subs: ['Parallel or Single Inverter', 'Parallel Batteries', 'Current Transformers (CT)', 'CT Pins', 'Powering on the Sanctuary', 'Completely Shutting Down the System'] },
   { title: 'Commissioning (First-Time Setup)', from: 11, subs: ['What Commissioning Does', 'Commissioning Parallel Sanctuary 3 Inverters With an Inoperable EMS-C Battery', 'Post-Commissioning Checklist'] },
   { title: 'Sanctuary Version Identification', from: 14 },
   { title: 'Version Compatibility', from: 16 },
   { title: 'Sanctuary Architecture', from: 17 },
-  { title: 'Tools for Troubleshooting', from: 18, subs: ['Installation may require additional tools and supplies'] },
+  { title: 'Tools for Troubleshooting', from: 18, subs: ['Additional Tools Recommended for Installation'] },
   { title: 'General Troubleshooting', from: 19 },
   { title: 'Battery', from: 20, subs: ['Cells', 'Circuit Breaker', 'Sanctuary 2 vs Sanctuary 3 Batteries', 'BMS', 'BMS Communication Failure', 'BMS communication failure – Sanctuary 2', 'Sanctuary 2: One Battery is Low and its Breaker is Off', "Sanctuary 2 Battery Won't Connect (Charging or Discharging is Disabled)", 'Testing the BMS MOSFETs'] },
-  { title: 'Sanctuary 3 Battery Communication', from: 27, subs: ['Battery Power Switch'] },
-  { title: 'Load Power is Off', from: 32, subs: ['Transfer (Bypass) Switch', 'Off-grid and Low Battery', 'Remote Shutdown Switch', 'Off-grid and BMS communication Failure'] },
-  { title: 'Connecting to the Grid', from: 33, subs: ['Possible Problems', 'Check Alerts', 'Solutions'] },
-  { title: 'Power Button Testing', from: 34, subs: ['RSD / EMS-C 12V Power', 'Complete System Shut Down', 'Control Board Switch', 'Battery Power Switch', 'Wire Labels (Sanctuary 2, rev 4)', 'Wire Labels, Sanctuary 3'] },
-  { title: 'Sanctuary 2 Inverter Relay Check', from: 45, subs: ['Load Relay Check', 'Grid Relay Check', 'EPS Relay Check', 'Generator Relay Check'] },
-  { title: 'Sanctuary 3 Relay Tests', from: 48, subs: ['Grid Relay Check', 'While the inverter is on', 'While the inverter is off', 'EPS Relay Check', 'Generator Relay Check'] },
-  { title: 'IGBT Testing (Sanctuary 2)', from: 51, subs: ['Test points', 'Battery IGBT', 'MPPT IGBT', 'MPPT Diode Check', 'Inverter IGBT'] },
-  { title: 'How to Recover From a Failed Firmware Update', from: 55, subs: ['Signs of a failed firmware update', 'Troubleshooting Steps'] },
-  { title: 'Communicator', from: 57, subs: ['WCM', 'WCM pins', 'EMS-C', 'Communicator Wiring for Sanctuary 2 revs 1-2', 'Communicator Wiring for Sanctuary 2 rev 3', 'Communicator Wiring for Sanctuary 2 Rev4', 'Communicator Wiring for Sanctuary 3', 'Offline (no data showing on smart.lionenergy.com)', 'Changing the WiFi SSID and password', 'Hard-wired Ethernet'] },
-  { title: 'Solar', from: 61, subs: ['Voltage', 'Solar String Peak Open-Circuit Voltage Calculation', 'Example Calculation', 'Polarity', 'Ground Leakage', 'Ground Current Measurements', 'Rapid Shutdown MLPE', 'Grid Voltage and Frequency affecting Solar Production', 'AC Solar'] },
-  { title: 'Generator', from: 66, subs: ['Generator Auto-Start', 'Generator Manual Start', 'Generator as Grid'] },
-  { title: 'Alarm / Fault / Status Codes', from: 67, faults: true },
-  { title: 'Commonly Used Terms in Solar', from: 97 },
-  { title: 'Reference Materials', from: 99, subs: ['Troubleshooting Assistance'] },
+  { title: 'Sanctuary 3 Battery Communication', from: 28, subs: ['Battery Power Switch'] },
+  { title: 'Load Power is Off', from: 33, subs: ['Transfer (Bypass) Switch', 'Off-grid and Low Battery', 'Remote Shutdown Switch', 'Off-grid and BMS communication Failure'] },
+  { title: 'Connecting to the Grid', from: 34, subs: ['Possible Problems', 'Check Alerts', 'Solutions'] },
+  { title: 'Power Button Testing', from: 36, subs: ['RSD / EMS-C 12V Power', 'Complete System Shut Down', 'Control Board Switch', 'Battery Power Switch', 'Wire Labels (Sanctuary 2, rev 4)', 'Wire Labels, Sanctuary 3'] },
+  { title: 'Sanctuary 2 Inverter Relay Check', from: 46, subs: ['Load Relay Check', 'Grid Relay Check', 'EPS Relay Check', 'Generator Relay Check'] },
+  { title: 'Sanctuary 3 Relay Tests', from: 49, subs: ['Grid Relay Check', 'While the inverter is on', 'While the inverter is off', 'EPS Relay Check', 'Generator Relay Check'] },
+  { title: 'IGBT Testing (Sanctuary 2)', from: 52, subs: ['Test points', 'Battery IGBT', 'MPPT IGBT', 'MPPT Diode Check', 'Inverter IGBT'] },
+  { title: 'How to Recover From a Failed Firmware Update', from: 56, subs: ['Signs of a failed firmware update', 'Troubleshooting Steps'] },
+  { title: 'Communicator', from: 58, subs: ['WCM', 'WCM pins', 'EMS-C', 'Communicator Wiring for Sanctuary 2 revs 1-2', 'Communicator Wiring for Sanctuary 2 rev 3', 'Communicator Wiring for Sanctuary 2 Rev4', 'Communicator Wiring for Sanctuary 3', 'Offline (no data showing on smart.lionenergy.com)', 'Changing the WiFi SSID and password', 'Hard-wired Ethernet'] },
+  { title: 'Solar', from: 62, subs: ['Voltage', 'Solar String Peak Open-Circuit Voltage Calculation', 'Example Calculation', 'Polarity', 'Ground Leakage', 'Ground Current Measurements', 'Rapid Shutdown MLPE', 'Grid Voltage and Frequency affecting Solar Production', 'AC Solar'] },
+  { title: 'Generator', from: 67, subs: ['Generator Auto-Start', 'Generator Manual Start', 'Generator as Grid'] },
+  { title: 'Alarm / Fault / Status Codes', from: 68, faults: true },
+  { title: 'Commonly Used Terms in Solar', from: 98 },
+  { title: 'Reference Materials', from: 101, subs: ['Troubleshooting Assistance'] },
 ]
 
 const norm = (s) => s.replace(/[–—�]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase()
@@ -56,8 +56,14 @@ pages.forEach((text, i) => {
 })
 
 // Where each section starts: its heading line, on or after its first page.
-const starts = TOC.map((sec) => {
-  const at = lines.findIndex((l) => l.page >= sec.from && norm(l.text) === norm(sec.title))
+// A long heading can wrap onto a second line (as "How to Recover From a Failed Firmware / Update" does), so it also matches as two lines.
+const wrapped = new Set()
+const starts = TOC.map((sec, i) => {
+  let at = lines.findIndex((l) => l.page >= sec.from && norm(l.text) === norm(sec.title))
+  if (at < 0) {
+    at = lines.findIndex((l, j) => l.page >= sec.from && lines[j + 1]?.page === l.page && norm(`${l.text} ${lines[j + 1].text}`) === norm(sec.title))
+    if (at >= 0) wrapped.add(i)
+  }
   if (at < 0) throw new Error(`Heading not found: ${sec.title} (p.${sec.from})`)
   return at
 })
@@ -65,10 +71,18 @@ for (let i = 1; i < starts.length; i++) if (starts[i] <= starts[i - 1]) throw ne
 
 const sections = TOC.map((sec, i) => {
   const end = i + 1 < TOC.length ? starts[i + 1] : lines.length
-  let body = lines.slice(starts[i] + 1, end)
-  if (sec.faults) body = body.slice(0, Math.max(0, body.findIndex((l) => l.text.startsWith('Code Name')))) // only the intro; the code tables are served from the fault entries
+  let body = lines.slice(starts[i] + 1 + (wrapped.has(i) ? 1 : 0), end)
+  if (sec.faults) body = body.slice(0, Math.max(0, body.findIndex((l) => l.text === 'Code' || l.text.startsWith('Code Name')))) // only the intro; the code tables are served from the fault entries
   const subs = new Set((sec.subs ?? []).map(norm))
-  const blocks = body.map((l) => (subs.has(norm(l.text)) ? { h: l.text, page: l.page } : { p: l.text, page: l.page }))
+  // A sub-heading can also wrap onto two lines; those become one heading.
+  const blocks = []
+  for (let k = 0; k < body.length; k++) {
+    const l = body[k]
+    const joined = body[k + 1] && body[k + 1].page === l.page ? `${l.text} ${body[k + 1].text}` : null
+    if (subs.has(norm(l.text))) blocks.push({ h: l.text, page: l.page })
+    else if (joined && subs.has(norm(joined))) { blocks.push({ h: joined, page: l.page }); k++ }
+    else blocks.push({ p: l.text, page: l.page })
+  }
   const last = body.length ? body[body.length - 1].page : sec.from
   // Pages to show as images: up to where the next section starts (that page too, unless the next heading is at its very top).
   const nextLine = i + 1 < TOC.length ? lines[starts[i + 1]] : null
@@ -79,5 +93,5 @@ const sections = TOC.map((sec, i) => {
 
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'shared', 'tsm')
 mkdirSync(out, { recursive: true })
-writeFileSync(join(out, 'sections.json'), JSON.stringify({ source: 'Lion Sanctuary Technical Service Manual, updated 9/30/2026', sections }, null, 1) + '\n')
+writeFileSync(join(out, 'sections.json'), JSON.stringify({ source: 'Lion Sanctuary Technical Service Manual, updated 11/3/2026', sections }, null, 1) + '\n')
 for (const s of sections) console.log(s.id.padEnd(48), `p.${s.from}-${s.to}`, `${s.blocks.length} blocks`, `${s.blocks.filter((b) => b.h).length} headings`)

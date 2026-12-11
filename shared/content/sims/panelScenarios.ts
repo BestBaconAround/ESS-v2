@@ -80,7 +80,7 @@ export const PANEL_TEMPLATES: PanelTemplate[] = [
     explanation:
       'Complete System Shutdown turns off all components of the inverter (manual p.10). It feeds the control board and the battery power to it, so with it off the front LED is off and you cannot communicate with the inverter (Technical Service Manual p.35). AC/DC alone only turns off the loads and PV.' +
       NOT_SAFE,
-    sources: [MANUAL, src('tsm', 35)],
+    sources: [MANUAL, src('tsm', 36)],
   },
 
   // ------------------------------------------------------------ choose the next step

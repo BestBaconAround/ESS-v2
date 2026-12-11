@@ -458,32 +458,32 @@ const mod: Module = {
           type: 'facts',
           title: 'One battery is low and its breaker is off (Sanctuary 2)',
           items: [
-            fact('Unplug the battery power cables from the low battery and measure it. The one that reads 0V is the one with the breaker off.', [src('tsm', 24)]),
-            fact('Remove the front panel screws (4mm Allen; earlier Sanctuary 2 used #2 Phillips). Turn the breaker on. Its small window shows red = on and green = off.', [src('tsm', 24)]),
+            fact('Unplug the battery power cables from the low battery and measure it. The one that reads 0V is the one with the breaker off.', [src('tsm', 24, 25)]),
+            fact('Remove the front panel screws (4mm Allen; earlier Sanctuary 2 used #2 Phillips). Turn the breaker on. Its small window shows red = on and green = off.', [src('tsm', 24, 25)]),
             fact(
               'Set the charge current to 20A so the cells do not charge too fast: "Inverter Max Charge Current" on a single inverter, "System Charge Current" on parallel inverters. Put the system in battery priority mode (aka Emergency Mode).',
-              [src('tsm', 24)],
+              [src('tsm', 24, 25)],
             ),
-            fact('Unplug one power cable from each of the other batteries so the low battery can charge by itself, then immediately plug in the low battery. This should wake the BMS and start charging.', [src('tsm', 24)]),
+            fact('Unplug one power cable from each of the other batteries so the low battery can charge by itself, then immediately plug in the low battery. This should wake the BMS and start charging.', [src('tsm', 24, 25)]),
             fact(
               'If it does not start charging, send the "activate battery" command, or use a 60V/5A variable power supply: set it to 54V/5A and connect it to the inverter battery terminals to start charging the low battery.',
-              [src('tsm', 24)],
+              [src('tsm', 24, 25)],
             ),
-            fact('When the front panel green LED stops flashing and stays steady, the BMS alarm has cleared.', [src('tsm', 25)]),
-            fact('After the low battery minimum cell voltage is over 3.0V, put the charge current back (usually 140A).', [src('tsm', 25)]),
-            fact('Plug the next battery in when the inverter battery terminal is within 0.5V of it. Repeat until all batteries are plugged in. Then replace the battery front cover (about 29 inch-pounds) and the wire box covers, and change from emergency mode back to normal mode.', [src('tsm', 25)]),
+            fact('When the front panel green LED stops flashing and stays steady, the BMS alarm has cleared.', [src('tsm', 25, 26)]),
+            fact('After the low battery minimum cell voltage is over 3.0V, put the charge current back (usually 140A).', [src('tsm', 25, 26)]),
+            fact('Plug the next battery in when the inverter battery terminal is within 0.5V of it. Repeat until all batteries are plugged in. Then replace the battery front cover (about 29 inch-pounds) and the wire box covers, and change from emergency mode back to normal mode.', [src('tsm', 25, 26)]),
           ],
         },
         {
           type: 'facts',
           title: 'A battery does not answer "Read battery address"',
           items: [
-            fact('In the Lion Technician app use Select Service > Read Battery Address. Each battery needs its own unique address, counting up from 1 with no gaps.', [src('tsm', 22, 79)]),
-            fact('If the terminal voltage is less than 40V, try charging it manually with 5A. If no charging current is accepted, check the battery circuit breaker and try 5A again.', [src('tsm', 80)]),
-            fact('If the battery terminals are above 50V, try a different BMS cable. Check cables and couplers with an Ethernet cable tester.', [src('tsm', 80), AUTHOR]),
+            fact('In the Lion Technician app use Select Service > Read Battery Address. Each battery needs its own unique address, counting up from 1 with no gaps.', [src('tsm', 22, 81, 82, 83)]),
+            fact('If the terminal voltage is less than 40V, try charging it manually with 5A. If no charging current is accepted, check the battery circuit breaker and try 5A again.', [src('tsm', 81, 82, 83)]),
+            fact('If the battery terminals are above 50V, try a different BMS cable. Check cables and couplers with an Ethernet cable tester.', [src('tsm', 81, 82, 83), AUTHOR]),
             fact(
               'To charge a single low cell, set the power supply open-circuit voltage to no more than 3.65V. Most 60V supplies can deliver 5A. A cell charged too high can reduce the pack amp-hours. If any cell is below 1400 mV the battery needs to be replaced.',
-              [src('tsm', 26, 86)],
+              [src('tsm', 26, 27, 88, 89)],
             ),
             fact('Probe the battery terminals through the small hole in the center. Do not put probes down the side: the outer part of the terminal is connected to the case and the probes can short the battery.', [src('tsm', 22)]),
             fact('Follow standard electrical safety for this voltage.', [AUTHOR]),
@@ -505,7 +505,7 @@ const mod: Module = {
           customer: 'The installer says the app will not find battery 2 and it reads 0 volts.',
           answer:
             'A 0 V reading usually means that battery\'s breaker is off after a deep discharge. Remove the battery front cover and turn the breaker on (red = on). Set the charge current to 20A, wake the BMS by itself, and if it does not charge use the 60V/5A supply at 54V/5A. Raise the charge current once the lowest cell is over 3.0V, and bring the other batteries back in within 0.5V.',
-          sources: [src('tsm', 21, 24, 25)],
+          sources: [src('tsm', 21, 24, 25, 26)],
           revisions: 'all',
         },
       ],
@@ -543,7 +543,7 @@ const mod: Module = {
             {
               label: 'Usable / minimum voltage',
               values: { rev1: '120 V DC minimum to start (the Rev 2 guide p.16 says 150)', rev2: '120 V DC minimum to start (the Rev 2 guide p.16 says 150)', rev3: '120 V DC minimum', rev4: '120V to 500V usable' },
-              sources: [src('tsm', 61), src('san2_2', 16, 36), src('san2_3', 22), src('manual', 26)],
+              sources: [src('tsm', 62), src('san2_2', 16, 36), src('san2_3', 22), src('manual', 26)],
             },
             {
               label: 'Max PV short circuit current (Isc)',
@@ -558,7 +558,7 @@ const mod: Module = {
           ],
         },
         todo(
-          'Revs 1-2: the Technical Service Manual (p.61, newest) says the MPPT needs at least 120 V DC to start, so that is taught. The Rev 2 guide says 150 VDC minimum and 13A Isc on p.16, but its spec table (p.36) gives 120-500V and 15A Isc. Confirm the Isc limit for Revs 1-2.',
+          'Revs 1-2: the Technical Service Manual (p.62, newest) says the MPPT needs at least 120 V DC to start, so that is taught. The Rev 2 guide says 150 VDC minimum and 13A Isc on p.16, but its spec table (p.36) gives 120-500V and 15A Isc. Confirm the Isc limit for Revs 1-2.',
         ),
         image(
           'images/rev2-p16-hv-dc-pv-wiring.webp',
@@ -850,7 +850,7 @@ const mod: Module = {
         wrong: ['The battery is over 55.6V', 'The BMS cable is reversed', 'The battery is a Rev 4 battery'],
         explanation:
           'The Sanctuary 2 BMS turns off the circuit breaker and goes to minimum power mode if the battery is discharged below 0% and a cell drops below 2300 mV. A 0V terminal reading usually means the breaker is off. Remove the front cover and turn it on (red = on, green = off).',
-        sources: [src('tsm', 21, 24)],
+        sources: [src('tsm', 21, 24, 25)],
       }),
       question({
         id: 'm4-q-supply',
@@ -859,7 +859,7 @@ const mod: Module = {
         correct: ['54V at 5A, connected to the inverter battery terminals'],
         wrong: ['60 VDC at 20A', '48 VDC at 1A', '54 VDC at 50A'],
         explanation: 'If the battery does not start charging by itself, set the power supply to 54V/5A and connect it to the inverter battery terminals. 5A is what most 60V supplies can deliver. Follow standard electrical safety for this voltage.',
-        sources: [src('tsm', 24, 26), AUTHOR],
+        sources: [src('tsm', 24, 25, 26, 27), AUTHOR],
       }),
       question({
         id: 'm4-q-after-charge',
@@ -868,7 +868,7 @@ const mod: Module = {
         correct: ['Try a different BMS cable'],
         wrong: ['Replace the inverter', 'Charge it to 58.4V', 'Turn on emergency mode'],
         explanation: 'Below 40V, try charging it manually with 5A. Above 50V, the battery is not the problem: try a different BMS cable and check the cables with an Ethernet cable tester. If that does not work, restart the commissioning process and power cycle the system.',
-        sources: [src('tsm', 80), AUTHOR],
+        sources: [src('tsm', 81, 82, 83), AUTHOR],
       }),
       question({
         id: 'm4-q-order',
