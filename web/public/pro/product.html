@@ -1974,6 +1974,190 @@
         return map[compId];
       }
 
+      /* --------------------------------------------------------------------
+         7b. Component inspector with graphing (readings modelled on Smart's component pages;
+             values and series are demo data generated in the page)
+         -------------------------------------------------------------------- */
+      const P = (label, value, unit, kind) => ({ label, value, unit, kind });
+      const COMP_DETAIL = {
+        inverter_1: {
+          ident: [['Component Key', 'inverter_1'], ['Serial', 'INV-DEMO-0042-A'], ['Name', 'Inverter 1 (Parent)'], ['Hardware Component', 'Rev 1 & 2 Inverter']],
+          status: [['Generator Status', 'Generator Off'], ['System Status', 'Battery Grid'], ['Inverter Status', 'On Grid'], ['DC/DC Status', 'Discharge'], ['Parallel Status', 'Self Consume']],
+          flags: [['Generator Sleep Daytime', 0], ['Generator Grid Connection', 0], ['Generator Manual', 0], ['Generator', 0], ['Generator Mode Automatic', 0], ['Generator Charge', 0], ['Generator Relay Status', 0], ['Generator On', 0], ['BMS Charging', 1], ['BMS Discharging', 1], ['BMS Force Charge', 0], ['Parallel Status Charge', 0], ['Parallel Status Discharge', 0]],
+          versions: [['Model', 'gen2'], ['Hardware', '1.0.0'], ['LCD', '3.3.25'], ['CPU', '1.4.14'], ['ARM', '2.74.20'], ['DSP', '0.38.6'], ['ARM Bootloader', '0.0.0']],
+          groups: [
+            ['Grid Power', [P('Grid L1 Voltage', 121, 'V', 'volt120'), P('Grid L1 Current', 2, 'A', 'amp'), P('Grid L1 Power', -11, 'W', 'grid'), P('Grid L2 Voltage', 122, 'V', 'volt120'), P('Grid L2 Current', 0.7, 'A', 'amp'), P('Grid L2 Power', 0, 'W', 'grid'), P('Grid Frequency', 60, 'Hz', 'freq'), P('Total Grid Power', -11, 'W', 'grid'), P('Grid Line - Line Voltage', 243, 'V', 'volt240'), P('Selling Energy Total for the Day', 3, 'Wh', 'energyDay'), P('Selling Energy Total', 15.7, 'MWh', 'energyTotal')]],
+            ['Consumption', [P('Load L1 (A) Voltage', 121, 'V', 'volt120'), P('Load L1 (A) Current', 2, 'A', 'load'), P('Load L1 (A) Power', 175, 'W', 'load'), P('Load L1 (A) Frequency', 60, 'Hz', 'freq'), P('Load L2 (A) Voltage', 121, 'V', 'volt120'), P('Load L2 (A) Current', 0.6, 'A', 'load'), P('Load L2 (A) Power', 0, 'W', 'load'), P('Load L2 (A) Frequency', 60, 'Hz', 'freq'), P('Load Energy Total for the Day', 3.76, 'kWh', 'energyDay'), P('Load Energy Total', 19, 'MWh', 'energyTotal'), P('Total Load Power', 183, 'W', 'load')]],
+            ['Solar (Photovoltaic)', [P('PV 1 Voltage', 15, 'V', 'pvV'), P('PV 1 Current', 0, 'A', 'solar'), P('PV 1 Power', 0, 'W', 'solar'), P('PV 2 Voltage', 29, 'V', 'pvV'), P('PV 2 Current', 0, 'A', 'solar'), P('PV 2 Power', 0, 'W', 'solar'), P('PV 3 Voltage', 23, 'V', 'pvV'), P('PV 3 Current', 0, 'A', 'solar'), P('PV 3 Power', 0, 'W', 'solar'), P('PV 4 Voltage', 12, 'V', 'pvV'), P('PV 4 Current', 0, 'A', 'solar'), P('PV 4 Power', 0, 'W', 'solar'), P('AC Coupled Total Power', 0, 'W', 'zero'), P('Total DC Solar Energy (Real time)', 0, 'W', 'solar'), P('DC Solar Energy Produced for the Day', 0, 'Wh', 'energyDay'), P('Total DC Solar Energy Produced', 25.4, 'MWh', 'energyTotal'), P('Solar Energy Produced for the Day', 0, 'Wh', 'energyDay'), P('Total Solar Energy Produced', 25.4, 'MWh', 'energyTotal'), P('Total Solar Power (Real time)', 0, 'W', 'solar'), P('Leakage Current', 4, 'mA', 'leak')]],
+            ['Generator', [P('Generator Port A Voltage', 11, 'V', 'flat'), P('Generator Port A Current', 0, 'A', 'zero'), P('Generator Port A Power', 0, 'W', 'zero'), P('Generator Port B Voltage', 11, 'V', 'flat'), P('Generator Port B Current', 0, 'A', 'zero'), P('Generator Port B Power', 0, 'W', 'zero'), P('Generator Frequency', 0, 'Hz', 'zero'), P('Total Generator Power', 0, 'W', 'zero')]],
+            ['Battery', [P('Battery Charge Energy Total for the Day', 28, 'Wh', 'energyDay'), P('Battery Charge Energy Total', 6.69, 'MWh', 'energyTotal'), P('Battery Discharge Energy Total for the Day', 3.05, 'kWh', 'energyDay'), P('Battery Discharge Energy Total', 3.64, 'MWh', 'energyTotal'), P('Battery Voltage', 54, 'V', 'batV'), P('Battery Current', -4, 'A', 'batA'), P('Battery Power', -198, 'W', 'batW'), P('Battery State of Charge', 'SOC', '%', 'soc'), P('BMS Max Reported MOSFET Temperature', 18, '°C', 'temp')]],
+            ['BMS', [P('BMS Reported Voltage', 54, 'V', 'batV'), P('BMS Reported Current', 0, 'A', 'batA'), P('BMS Reported Max Cell Voltage', 3439, 'mV', 'cellMax'), P('BMS Reported Min Cell Voltage', 3394, 'mV', 'cellMin'), P('BMS Reported Max Cell Temperature', 16, '°C', 'temp'), P('BMS Reported Min Cell Temperature', 16, '°C', 'temp'), P('Number of Batteries in Parallel', 1, '', 'flat'), P('Number of Batteries Communicating', 1, '', 'flat')]],
+            ['Failure Analysis', [P('Inverter Temperature', 26, '°C', 'temp'), P('Ambient Temperature', 35, '°C', 'temp'), P('Battery Temperature', 0, '°C', 'zero'), P('DC/DC Converter Temperature', 27, '°C', 'temp')]]
+          ],
+          texts: [['ARM Restart Counter', '12/11/2026 - 3:41 PM MST'], ['DSP Restart Counter', '12/11/2026 - 3:41 PM MST'], ['Alarms/Faults', 'None']],
+          presets: { 'Battery Info': ['Battery Power', 'Battery Voltage', 'Battery Current', 'Battery State of Charge'], 'Grid & Load': ['Total Grid Power', 'Total Load Power', 'Grid Frequency'], 'Solar': ['Total Solar Power (Real time)', 'PV 1 Power', 'PV 2 Power'], 'Temperatures': ['Inverter Temperature', 'DC/DC Converter Temperature', 'Ambient Temperature'] }
+        },
+        battery_1: {
+          ident: [['Component Key', 'battery_1'], ['Serial', 'BAT-DEMO-0042-01'], ['Name', 'Battery 1'], ['Hardware Component', 'None']],
+          status: [['Individual Battery State', 'Charge: Enabled · Discharge: Enabled']],
+          flags: [], versions: [],
+          groups: [
+            ['Battery', [P('Battery Voltage', 55, 'V', 'batV'), P('Battery Current', 0, 'A', 'batA'), P('Battery State of Health', 100, '%', 'flat'), P('Battery State of Charge', 'SOC', '%', 'soc'), P('Individual BMS MOSFET Temp 1', 18, '°C', 'temp'), P('Individual BMS MOSFET Temp 2', 18, '°C', 'temp'), P('Number of Cycles', 430, '', 'count')]],
+            ['Cells', [P('Max Cell Voltage of Battery Pack', 3439, 'mV', 'cellMax'), P('Min Cell Voltage of Battery Pack', 3394, 'mV', 'cellMin'), P('Max Cell Temperature of Battery Pack', 16, '°C', 'temp'), P('Min Cell Temperature of Battery Pack', 16, '°C', 'temp')]]
+          ],
+          texts: [['Alarms/Faults', 'None']],
+          presets: { 'Cells': ['Max Cell Voltage of Battery Pack', 'Min Cell Voltage of Battery Pack'], 'Pack': ['Battery Voltage', 'Battery State of Charge', 'Battery Current'] }
+        }
+      };
+
+      /* Series generator: a plausible curve for each reading kind, seeded so a given reading looks the same every time. */
+      function compSeries(kind, base, range, seedKey) {
+        const n = range === 'WEEK' ? 168 : 96;
+        let s = 0; for (const c of seedKey) s = (s * 31 + c.charCodeAt(0)) >>> 0;
+        const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const h = range === 'WEEK' ? i % 24 : (i / 4);
+          const day = range === 'WEEK' ? Math.floor(i / 24) : 0;
+          const sunF = [1, 0.7, 0.35, 0.9, 1, 0.55, 0.8][day] || 1;
+          const sun = Math.max(0, Math.sin(((h - 6.5) / 11) * Math.PI)) * sunF;
+          const load = 0.35 + 0.25 * Math.sin(((h - 5) / 24) * 2 * Math.PI * 2) + (h > 17 && h < 22 ? 0.35 : 0);
+          const noise = (rnd() - 0.5);
+          let v;
+          switch (kind) {
+            case 'solar': v = Math.round(2400 * sun * (0.92 + 0.16 * rnd())); if (base > 0) v = Math.max(v, base); else if (base === 0 && sun === 0) v = 0; break;
+            case 'pvV': v = sun > 0.02 ? 140 + 60 * sun + noise * 4 : base * 0.4; break;
+            case 'load': v = Math.max(60, 900 * load + noise * 120) * (base < 20 ? 0.011 : 1); break;
+            case 'grid': v = Math.round(900 * load - 2400 * sun * 0.9 + noise * 60); break;
+            case 'batW': v = Math.round(Math.max(-1800, Math.min(1800, 2400 * sun * 0.9 - 900 * load - 250)) + noise * 40); break;
+            case 'batA': v = Math.round((Math.max(-1800, Math.min(1800, 2400 * sun * 0.9 - 900 * load - 250)) / 54) * 10) / 10; break;
+            case 'batV': v = 52.2 + 2.6 * Math.max(0, Math.min(1, 0.5 + 0.5 * (sun - load))) + noise * 0.2; break;
+            case 'soc': v = Math.max(12, Math.min(100, 45 + 55 * Math.pow(Math.max(0, Math.sin(((h - 3) / 24) * Math.PI)), 1.2) + (day * 3 % 7))); break;
+            case 'temp': v = base + 6 * sun - 2 * load + noise * 0.6; break;
+            case 'volt120': v = 121 + noise * 2.2; break;
+            case 'volt240': v = 243 + noise * 4; break;
+            case 'freq': v = 60 + noise * 0.08; break;
+            case 'cellMax': v = 3340 + 105 * Math.max(0, Math.min(1, 0.5 + 0.5 * (sun - load))) + noise * 4; break;
+            case 'cellMin': v = 3300 + 100 * Math.max(0, Math.min(1, 0.5 + 0.5 * (sun - load))) + noise * 4; break;
+            case 'amp': v = Math.abs(900 * load / 121) + noise * 0.4; break;
+            case 'leak': v = 3 + 3 * rnd(); break;
+            case 'energyDay': v = base * (i % (range === 'WEEK' ? 24 : 96) + 1) / (range === 'WEEK' ? 24 : 96); break;
+            case 'energyTotal': v = base * (0.985 + 0.015 * i / n); break;
+            case 'count': v = base - Math.floor((n - i) / n * 3); break;
+            case 'zero': v = 0; break;
+            default: v = base + noise * 0.02 * Math.abs(base);
+          }
+          out.push(v);
+        }
+        return out;
+      }
+
+      const CHART_COLORS = ['#f5c542', '#4cc38a', '#4aa8ff', '#ff6b6b', '#b48cff', '#ff9f43'];
+      const compGraph = { compId: null, range: 'DAY', picked: [], tab: 'details' };
+
+      function fmtVal(p, snap) {
+        if (p.value === 'SOC') return snap.soc + ' %';
+        const v = p.value;
+        return (typeof v === 'number' ? v.toLocaleString('en-US') : v) + (p.unit ? ' ' + (p.unit === '°C' ? '°C' : p.unit) : '');
+      }
+      function paramMap(det) { const m = {}; det.groups.forEach(([, ps]) => ps.forEach(p => { m[p.label] = p; })); return m; }
+
+      function renderCompDetails(compId, det, snap) {
+        const kv = rows => `<dl class="kv-list">${rows.map(([k, v]) => `<div class="kv-row"><dt>${k}</dt><dd class="kv-mono">${v}</dd></div>`).join('')}</dl>`;
+        const chips = det.status.map(([k, v]) => `<div class="stat-tile"><span>${k}</span><strong>${v}</strong></div>`).join('');
+        const flags = det.flags.length ? `<div class="flag-grid">${det.flags.map(([k, on]) => `<span class="flag${on ? ' is-on' : ''}"><i></i>${k}</span>`).join('')}</div>` : '';
+        const vers = det.versions.length ? `<h3 class="drawer-h">Versions</h3>${kv(det.versions)}` : '';
+        const groups = det.groups.map(([g, ps]) => `
+          <h3 class="drawer-h">${g}</h3>
+          <dl class="kv-list">${ps.map(p => `<div class="kv-row"><dt>${p.label}</dt><dd class="kv-mono">${fmtVal(p, snap)}<button type="button" class="graph-btn" data-graph="${p.label}" title="Graph ${p.label}" aria-label="Graph ${p.label}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></button></dd></div>`).join('')}</dl>`).join('');
+        return `<div class="readonly-banner" style="padding:8px 12px;border:1px solid var(--status-amber-border);border-radius:var(--radius-md);"><span class="readonly-banner__left"><span class="dot-amber"></span><span>Read-only inspector. Component edits are disabled in beta.</span></span></div>
+          <h3 class="drawer-h">Identification</h3>${kv(det.ident)}
+          <div class="stat-row">${chips}</div>${flags}${vers}${groups}
+          <h3 class="drawer-h">Failure Analysis</h3>${kv(det.texts)}`;
+      }
+
+      function renderCompGraph(compId, det) {
+        const pm = paramMap(det);
+        const g = compGraph;
+        const presetBtns = Object.keys(det.presets).map(n => `<button type="button" class="btn btn--sm" data-preset="${n}">${n}</button>`).join('');
+        const opts = det.groups.map(([gn, ps]) => `<optgroup label="${gn}">${ps.map(p => `<option value="${p.label}">${p.label}${p.unit ? ' (' + p.unit + ')' : ''}</option>`).join('')}</optgroup>`).join('');
+        const chipsHtml = g.picked.map((l, i) => `<span class="gchip"><i style="background:${CHART_COLORS[i % 6]}"></i>${l}<button type="button" data-unpick="${l}" aria-label="Remove ${l}">×</button></span>`).join('');
+        return `<div class="graph-controls">
+            <div class="segmented" role="group" aria-label="Graph range">${['DAY', 'WEEK'].map(r => `<button type="button" class="segmented__btn${g.range === r ? ' is-active' : ''}" data-grange="${r}">${r}</button>`).join('')}</div>
+            <select class="select-input" id="graphAdd" aria-label="Add a reading to the graph"><option value="">Add reading…</option>${opts}</select>
+          </div>
+          <div class="graph-presets">${presetBtns}<button type="button" class="btn btn--sm" data-preset="__clear">Clear</button></div>
+          <div class="gchips">${chipsHtml || '<span class="selected-empty-hint">Pick readings above, or press the graph icon beside any reading in Details.</span>'}</div>
+          <div class="graph-wrap" id="graphWrap"></div>
+          <div class="graph-legend" id="graphLegend"></div>`;
+      }
+
+      function drawCompGraph(det, snap) {
+        const wrap = document.getElementById('graphWrap'); if (!wrap) return;
+        const g = compGraph; const pm = paramMap(det);
+        if (!g.picked.length) { wrap.innerHTML = ''; document.getElementById('graphLegend').innerHTML = ''; return; }
+        const W = 540, H = 250, L = 12, R = 12, T = 12, B = 26, pw = W - L - R, ph = H - T - B;
+        const series = g.picked.map((lab, i) => {
+          const p = pm[lab]; const base = p.value === 'SOC' ? snap.soc : p.value;
+          const vals = compSeries(p.kind, base, g.range, g.compId + lab);
+          const mn = Math.min(...vals), mx = Math.max(...vals);
+          return { lab, p, vals, mn, mx, color: CHART_COLORS[i % 6] };
+        });
+        const n = series[0].vals.length;
+        const x = i => L + (i / (n - 1)) * pw;
+        let svg = '';
+        for (let k = 0; k <= 4; k++) { const y = T + (k / 4) * ph; svg += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1"/>`; }
+        const ticks = g.range === 'WEEK' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['12 AM', '4 AM', '8 AM', '12 PM', '4 PM', '8 PM'];
+        ticks.forEach((t, k) => { const xx = L + (k / ticks.length) * pw; svg += `<text x="${xx}" y="${H - 8}" fill="var(--text-muted)" font-size="10">${t}</text>`; });
+        series.forEach(s => {
+          const span = (s.mx - s.mn) || 1;
+          const y = v => T + ph - ((v - s.mn) / span) * ph * 0.92 - ph * 0.04;
+          const pts = s.vals.map((v, i) => `${x(i).toFixed(1)},${(s.mx === s.mn ? T + ph / 2 : y(v)).toFixed(1)}`).join(' ');
+          svg += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="1.8" stroke-linejoin="round"/>`;
+        });
+        svg += `<line id="gCross" x1="0" x2="0" y1="${T}" y2="${T + ph}" stroke="var(--text-muted)" stroke-dasharray="3 3" style="display:none"/>`;
+        wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart-svg" role="img" aria-label="Component reading graph">${svg}<rect id="gHit" x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent"/></svg><div class="graph-tip" id="graphTip" hidden></div>`;
+        const legend = document.getElementById('graphLegend');
+        const fmt = (v, u) => (Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 100) / 100).toLocaleString('en-US') + (u ? ' ' + u : '');
+        legend.innerHTML = series.map(s => `<div class="gl-row"><i style="background:${s.color}"></i><span>${s.lab}</span><em>min ${fmt(s.mn, s.p.unit)} · max ${fmt(s.mx, s.p.unit)}</em></div>`).join('') + '<div class="gl-note">Each line is scaled to its own range so readings with different units can share one graph. Hover for actual values.</div>';
+        const hit = document.getElementById('gHit'), cross = document.getElementById('gCross'), tip = document.getElementById('graphTip'), svgEl = wrap.querySelector('svg');
+        hit.addEventListener('mousemove', e => {
+          const r = svgEl.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width * W;
+          const i = Math.max(0, Math.min(n - 1, Math.round(((px - L) / pw) * (n - 1))));
+          cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.style.display = '';
+          const when = g.range === 'WEEK' ? `${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][Math.floor(i / 24)]} ${String(i % 24).padStart(2, '0')}:00` : `${String(Math.floor(i / 4)).padStart(2, '0')}:${String((i % 4) * 15).padStart(2, '0')}`;
+          tip.hidden = false;
+          tip.innerHTML = `<strong>${when}</strong>` + series.map(s => `<div><i style="background:${s.color}"></i>${s.lab}: ${fmt(s.vals[i], s.p.unit)}</div>`).join('');
+          tip.style.left = Math.min(r.width - 190, Math.max(0, e.clientX - r.left + 12)) + 'px';
+        });
+        hit.addEventListener('mouseleave', () => { cross.style.display = 'none'; tip.hidden = true; });
+      }
+
+      function renderComp(compId) {
+        const det = COMP_DETAIL[compId]; const snap = SNAPSHOTS[currentFlowMode]; const g = compGraph;
+        const body = document.getElementById('drawerBody');
+        body.innerHTML = `<div class="drawer-tabs" role="tablist"><button type="button" role="tab" class="drawer-tab${g.tab === 'details' ? ' is-active' : ''}" data-dtab="details" aria-selected="${g.tab === 'details'}">Details</button><button type="button" role="tab" class="drawer-tab${g.tab === 'graph' ? ' is-active' : ''}" data-dtab="graph" aria-selected="${g.tab === 'graph'}">Graph${g.picked.length ? ' (' + g.picked.length + ')' : ''}</button></div>` +
+          (g.tab === 'details' ? renderCompDetails(compId, det, snap) : renderCompGraph(compId, det));
+        if (g.tab === 'graph') drawCompGraph(det, snap);
+      }
+
+      document.getElementById('drawerBody').addEventListener('click', e => {
+        const t = e.target.closest('[data-dtab],[data-graph],[data-grange],[data-preset],[data-unpick]'); if (!t || !compGraph.compId) return;
+        const g = compGraph, det = COMP_DETAIL[g.compId];
+        if (t.dataset.dtab) g.tab = t.dataset.dtab;
+        else if (t.dataset.graph) { if (!g.picked.includes(t.dataset.graph) && g.picked.length < 6) g.picked.push(t.dataset.graph); g.tab = 'graph'; }
+        else if (t.dataset.grange) g.range = t.dataset.grange;
+        else if (t.dataset.preset) g.picked = t.dataset.preset === '__clear' ? [] : det.presets[t.dataset.preset].slice();
+        else if (t.dataset.unpick) g.picked = g.picked.filter(l => l !== t.dataset.unpick);
+        renderComp(g.compId);
+      });
+      document.getElementById('drawerBody').addEventListener('change', e => {
+        if (e.target.id !== 'graphAdd' || !e.target.value) return;
+        const g = compGraph; if (!g.picked.includes(e.target.value) && g.picked.length < 6) g.picked.push(e.target.value);
+        renderComp(g.compId);
+      });
+
       const compDrawer = document.getElementById('compDrawer');
       const drawerBackdrop = document.getElementById('drawerBackdrop');
       const closeDrawerBtn = document.getElementById('closeDrawerBtn');
@@ -1985,7 +2169,14 @@
         lastTriggerEl = triggerEl || null;
         document.getElementById('drawerTypeTag').textContent = data.type;
         document.getElementById('drawerTitle').textContent = data.title;
-        document.getElementById('drawerBody').innerHTML = `
+        if (COMP_DETAIL[compId]) {
+          if (compGraph.compId !== compId) { compGraph.compId = compId; compGraph.picked = []; compGraph.tab = 'details'; compGraph.range = 'DAY'; }
+          compDrawer.classList.add('detail-drawer--wide');
+          renderComp(compId);
+        } else {
+          compGraph.compId = null;
+          compDrawer.classList.remove('detail-drawer--wide');
+          document.getElementById('drawerBody').innerHTML = `
           <div class="readonly-banner" style="padding:8px 12px;border:1px solid var(--status-amber-border);border-radius:var(--radius-md);">
             <span class="readonly-banner__left"><span class="dot-amber"></span><span>Read-only inspector. Component edits are disabled in beta.</span></span>
           </div>
@@ -1993,6 +2184,7 @@
             ${data.rows.map(([k, v]) => `<div class="kv-row"><dt>${k}</dt><dd class="kv-mono">${v}</dd></div>`).join('')}
           </dl>
         `;
+        }
         compDrawer.classList.add('is-open');
         compDrawer.setAttribute('aria-hidden', 'false');
         drawerBackdrop.classList.add('is-open');

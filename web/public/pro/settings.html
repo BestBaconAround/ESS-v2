@@ -2527,7 +2527,7 @@
                 <div class="field-tile">
                   <label class="field-label" for="regAddr">Start Address (Hex)</label>
                   <span class="field-hint">Form input (hex address)</span>
-                  <input type="text" id="regAddr" class="field-input" value="0x3446" style="font-family:var(--font-mono);">
+                  <div class="hex-input"><span class="hex-input__prefix" aria-hidden="true">0x</span><input type="text" id="regAddr" class="field-input" value="3446" maxlength="4" spellcheck="false" autocomplete="off" aria-label="Start address in hex, 0x prefix added automatically" style="font-family:var(--font-mono);"></div>
                 </div>
 
                 <div class="field-tile">
@@ -3019,12 +3019,16 @@
         regConsole.prepend(line);
       }
 
+      regAddr.addEventListener('input', () => {
+        regAddr.value = regAddr.value.replace(/^0x/i, '').replace(/[^0-9a-fA-F]/g, '');
+      });
+
       runRegBtn.addEventListener('click', () => {
         if (WRITE_OPS.has(activeRegOp)) {
           showToast('Write register operations are disabled in read-only beta');
           return;
         }
-        const addr = regAddr.value.trim() || '0x3446';
+        const addr = '0x' + (regAddr.value.trim().replace(/^0x/i, '').toUpperCase() || '3446');
         const cnt = regCount.value || '1';
         const ts = new Date().toTimeString().slice(0, 8);
 
