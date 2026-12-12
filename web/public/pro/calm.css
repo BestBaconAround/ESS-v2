@@ -62,3 +62,8 @@
 /* Read-only banner: thin, muted */
 .readonly-banner { background: rgba(251, 191, 36, 0.04); border-bottom-color: var(--border-subtle); color: var(--text-secondary); }
 .readonly-banner strong { color: var(--status-amber); font-weight: 600; }
+
+/* Product header: one quiet meta line, two small actions */
+.product-meta { margin: 4px 0 0; font-size: 12.5px; color: var(--text-muted); }
+.header-actions .btn { background: transparent; border-color: var(--border-subtle); color: var(--text-secondary); }
+.mobile-bar .brand-name { margin: 0 auto; }

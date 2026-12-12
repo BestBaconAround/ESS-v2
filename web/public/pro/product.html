@@ -19,10 +19,7 @@
       Menu
     </button>
     <span class="brand-name">Lion Pro <span class="brand-badge">Beta</span></span>
-    <div style="display:flex;gap:6px;">
-      <a href="compare.html" class="btn btn--sm">Compare</a>
-      <a href="settings.html" class="btn btn--sm" title="Open Settings (read-only in beta)">Settings (RO)</a>
-    </div>
+    <span aria-hidden="true" style="width:72px"></span>
   </div>
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
@@ -104,11 +101,9 @@
             </div>
             <div class="product-title-row">
               <h1 class="product-title">Sanctuary 2 — Demo Unit</h1>
-              <span class="mono-tag">SAN-DEMO-0042</span>
               <span class="status-chip status-chip--online"><span class="dot-green"></span> Online</span>
-              <span class="tag tag--neutral">Full Access</span>
-              <span class="tag tag--sky">Smart Link</span>
             </div>
+            <p class="product-meta">SAN-DEMO-0042 · Full Access · Smart Link</p>
           </div>
 
           <div class="header-actions">
@@ -119,14 +114,6 @@
               </button>
               <span class="tip-bubble" role="tooltip" id="tipSubscribe">Read-only beta</span>
             </span>
-            <a href="compare.html" class="btn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
-              Compare
-            </a>
-            <a href="settings.html" class="btn btn--primary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h.09a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.09a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-              Open Settings (read-only in beta)
-            </a>
             <span class="tip-wrap" tabindex="0">
               <button type="button" class="btn" disabled aria-disabled="true" title="Read-only beta" aria-describedby="tipEdit">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -141,19 +128,18 @@
           <a href="product.html" class="pill-tab is-active" aria-current="page">Overview</a>
           <a href="#sec-history" class="pill-tab">History</a>
           <a href="compare.html" class="pill-tab">Compare</a>
-          <a href="settings.html" class="pill-tab" title="Open Settings (read-only in beta)">Open Settings (read-only in beta)</a>
+          <a href="settings.html" class="pill-tab">Settings</a>
           <a href="#compliance" class="pill-tab">Compliance</a>
           <a href="#wcm" class="pill-tab">WCM</a>
         </nav>
       </header>
 
       <!-- Persistent Read-only Beta Banner -->
-      <div class="readonly-banner" role="note" aria-label="Read-only beta notice">
+      <div class="readonly-banner" role="note" aria-label="Read-only beta notice" title="Subscribe, Edit, component changes, incident creation, access/subscriber edits, uploads and all write commands are disabled in this preview. Demo values; units W, kW, kWh; SoC 0.1 % scaling applied.">
         <span class="readonly-banner__left">
           <span class="dot-amber" aria-hidden="true"></span>
-          <span><strong>READ-ONLY BETA:</strong> Subscribe, Edit, component changes, incident creation, access/subscriber edits, uploads, and all write commands are disabled in this preview.</span>
+          <span><strong>Read-only beta.</strong> Nothing here can be changed.</span>
         </span>
-        <span class="mono-tag">demo values; units W, kW, kWh; SoC 0.1 % scaling applied</span>
       </div>
 
       <!-- Main Product Layout: Content Column + Right SECTIONS Index -->
