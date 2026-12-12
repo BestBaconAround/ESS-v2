@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Settings — Lion Pro (Beta Prototype)</title>
   <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="calm.css">
 <script src="mock-api.js"></script>
 </head>
 <!-- HANDOFF NOTE: visual direction only. Only verified keys from settings-keys.md use .field-key; uncaptured fields are marked key: n/a (placeholder) or keys not captured. All write/command buttons are disabled in read-only beta. -->
@@ -138,7 +139,7 @@
       <div class="readonly-banner" role="note" aria-label="Read-only beta notice">
         <span class="readonly-banner__left">
           <span class="dot-amber" aria-hidden="true"></span>
-          <span><strong>READ-ONLY BETA:</strong> All Save, Sync Date/Time, Reset/Clear, Command Request, and Register write buttons are disabled in this preview. Read-only inspection, TOU overlap preview, and READ / READ BATCH / ALERT HISTORY remain interactive.</span>
+          <span title="All Save, Sync Date/Time, Reset/Clear, Command Request, and Register write buttons are disabled in this preview. Read-only inspection, TOU overlap preview, and READ / READ BATCH / ALERT HISTORY remain interactive."><strong>READ-ONLY BETA:</strong> Saving and commands are disabled. Reading is live.</span>
         </span>
         <span class="mono-tag">Demo settings · SAN-DEMO-0042</span>
       </div>
@@ -2173,20 +2174,6 @@
                   <div class="command-tile command-tile--neutral">
                     <div class="command-tile__top">
                       <div class="command-tile__head">
-                        <span class="command-tile__name">Activate Communicator Bluetooth</span>
-                        <span class="tag tag--neutral">Standard</span>
-                      </div>
-                      <p class="command-tile__desc">Enables local Bluetooth pairing window on the WCM communicator.</p>
-                    </div>
-                    <span class="tip-wrap" tabindex="0">
-                      <button type="button" class="btn btn--sm" style="width:100%;" data-cmd="Activate Communicator Bluetooth" data-severity="none" disabled aria-disabled="true" title="Read-only beta">Send Request</button>
-                      <span class="tip-bubble" role="tooltip">Read-only beta</span>
-                    </span>
-                  </div>
-
-                  <div class="command-tile command-tile--neutral">
-                    <div class="command-tile__top">
-                      <div class="command-tile__head">
                         <span class="command-tile__name">CT Self Test</span>
                         <span class="tag tag--neutral">Standard</span>
                       </div>
@@ -2564,6 +2551,7 @@
           </div>
           <div class="order-bar">
             <label class="order-edit"><input type="checkbox" id="orderEditToggle"> <span>Edit order</span></label>
+            <label class="order-edit"><input type="checkbox" id="showKeysToggle"> <span>Show setting keys</span></label>
             <button type="button" class="collapse-all-link" id="orderResetBtn" hidden>Reset order</button>
           </div>
           <ul class="sections-index-list" id="sectionsIndex">
@@ -2574,7 +2562,7 @@
             <li><a href="#sec-generator" class="index-link"><span>Generator Settings</span><span class="index-count">17</span></a></li>
             <li><a href="#sec-solar" class="index-link"><span>Solar Settings</span><span class="index-count">4</span></a></li>
             <li><a href="#sec-advanced" class="index-link"><span>Advanced Settings</span><span class="index-count">29</span></a></li>
-            <li><a href="#sec-commands" class="index-link index-link--danger"><span>Command Requests</span><span class="index-count">16</span></a></li>
+            <li><a href="#sec-commands" class="index-link index-link--danger"><span>Command Requests</span><span class="index-count">15</span></a></li>
             <li><a href="#sec-ctc-comm" class="index-link"><span>CTC &amp; Communicator</span><span class="index-count">6</span></a></li>
             <li><a href="#sec-registers" class="index-link"><span>Register Commands</span><span class="index-count">MOD</span></a></li>
           </ul>
@@ -2639,6 +2627,16 @@
          -------------------------------------------------------------------- */
       const sectionCards = Array.from(document.querySelectorAll('.section-card'));
       const collapseAllBtn = document.getElementById('collapseAllBtn');
+
+      /* Simple view: start with only the first section open; setting keys are hidden until asked for. */
+      sectionCards.forEach((card, i) => {
+        if (i === 0) return;
+        card.classList.add('is-collapsed');
+        const b = card.querySelector('.section-toggle-btn'); if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      document.getElementById('showKeysToggle').addEventListener('change', e => {
+        document.body.classList.toggle('show-keys', e.target.checked);
+      });
 
       function updateCollapseAllLabel() {
         const allCollapsed = sectionCards.every(c => c.classList.contains('is-collapsed'));

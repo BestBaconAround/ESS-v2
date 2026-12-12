@@ -1892,3 +1892,7 @@ body:not(.show-advanced) .is-advanced-only {
 @media (max-width: 1024px) {
   .sections-rail { top: 52px; }
 }
+
+/* Simple view: hide raw setting keys unless "Show setting keys" is on */
+body:not(.show-keys) .field-key,
+body:not(.show-keys) .field-key-placeholder { display: none; }
