@@ -214,7 +214,10 @@
                       <label class="field-label" for="f-onoff">On / Off Button</label>
                       <span class="field-key">btn_en</span>
                     </div>
-                    <span class="tag tag--danger">Disruptive</span>
+                    <div class="head-right"><span class="tag tag--danger">Disruptive</span><div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for On / Off Button">i</button>
+<div class="info-popover" role="tooltip">Enables or disables the rapid shutdown button. On = Enable: button can shut down the system. Off = Disable: button has no effect.</div>
+</div></div>
                   </div>
                   <div class="input-row">
                     <select id="f-onoff" class="field-select" data-disruptive="Inverter Power On/Off">
@@ -230,7 +233,10 @@
                       <span class="field-label">Factory Reset</span>
                       <span class="field-key">fact_rst</span>
                     </div>
-                    <span class="tag tag--danger">Disruptive</span>
+                    <div class="head-right"><span class="tag tag--danger">Disruptive</span><div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Factory Reset">i</button>
+<div class="info-popover" role="tooltip">Sets the inverter back to its factory defaults. Disruptive: it overwrites the settings on this unit.</div>
+</div></div>
                   </div>
                   <div class="input-row">
                     <span class="tip-wrap" tabindex="0" style="width:100%;">
@@ -246,7 +252,10 @@
                       <span class="field-label">Clear History</span>
                       <span class="field-key">clear_hist</span>
                     </div>
-                    <span class="tag tag--danger">Disruptive</span>
+                    <div class="head-right"><span class="tag tag--danger">Disruptive</span><div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Clear History">i</button>
+<div class="info-popover" role="tooltip">Clears the history stored on the device. Disruptive: it cannot be undone.</div>
+</div></div>
                   </div>
                   <div class="input-row">
                     <span class="tip-wrap" tabindex="0" style="width:100%;">
@@ -262,7 +271,10 @@
                       <span class="field-label">Clear Alert History</span>
                       <span class="field-key">clear_alert_hist</span>
                     </div>
-                    <span class="tag tag--danger">Disruptive</span>
+                    <div class="head-right"><span class="tag tag--danger">Disruptive</span><div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Clear Alert History">i</button>
+<div class="info-popover" role="tooltip">Clears the alert history stored on the device. Disruptive: it cannot be undone.</div>
+</div></div>
                   </div>
                   <div class="input-row">
                     <span class="tip-wrap" tabindex="0" style="width:100%;">
@@ -278,7 +290,10 @@
                       <span class="field-label">Clear ARC Alarm</span>
                       <span class="field-key">clear_arc</span>
                     </div>
-                    <span class="tag tag--danger">Disruptive</span>
+                    <div class="head-right"><span class="tag tag--danger">Disruptive</span><div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Clear ARC Alarm">i</button>
+<div class="info-popover" role="tooltip">Clears any alarm(s) related to ARC detection in the system.</div>
+</div></div>
                   </div>
                   <div class="input-row">
                     <span class="tip-wrap" tabindex="0" style="width:100%;">
@@ -463,7 +478,10 @@
                       <label class="field-label" for="f-cell-max">Cell Max Voltage</label>
                       <span class="field-key">bat_cell_v_max</span>
                     </div>
-                    <span class="tag tag--adv">ADV</span>
+                    <div class="head-right"><span class="tag tag--adv">ADV</span><div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Cell Max Voltage">i</button>
+<div class="info-popover" role="tooltip">If any cell exceeds this limit, charging will stop. Charging will taper off when the maximum cell voltage is between the “Battery Cell De-rating Voltage” and the “Battery Cell Voltage Maximum”. (mV DC)</div>
+</div></div>
                   </div>
                   <div class="input-with-unit">
                     <input type="number" id="f-cell-max" class="field-input" value="3640" step="10">
@@ -477,14 +495,277 @@
                       <label class="field-label" for="f-cell-delta">Cell Delta Lockout</label>
                       <span class="field-key">cell_v_delta</span>
                     </div>
-                    <span class="tag tag--adv">ADV</span>
+                    <div class="head-right"><span class="tag tag--adv">ADV</span><div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Cell Delta Lockout">i</button>
+<div class="info-popover" role="tooltip">If the Maximum Cell Voltage to Minimum Cell Voltage difference in a single battery is greater than this amount, it will not charge or discharge the battery. If the battery gets too discharged, it's possible that the cell difference will exceed this value and the inverter will not charge the batteries.</div>
+</div></div>
                   </div>
                   <div class="input-with-unit">
                     <input type="number" id="f-cell-delta" class="field-input" value="1000" step="50">
                     <span class="input-unit">mV</span>
                   </div>
                 </div>
-              </div>
+              
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-la-ch-i">Inverter Max Charge Current</label>
+<span class="field-key">la_ch_i</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Inverter Max Charge Current">i</button>
+<div class="info-popover" role="tooltip">Maximum current that each inverter can provide for charging the batteries. (DC Amps)</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-la-ch-i" class="field-input" value="150" step="any"><span class="input-unit">A</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bat-rst-pc">On-Grid Battery Restart Percent</label>
+<span class="field-key">bat_rst_pc</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for On-Grid Battery Restart Percent">i</button>
+<div class="info-popover" role="tooltip">When the SoC drops to the target level, the inverter will start charging the battery up to this percent above the target. For example, if the target SoC is 30% and on-grid battery restart percent is 5%, then once the battery discharges down to 30%, it will start charging and stop charging at 35%. Once it reaches 35%, it will start discharging again down to the target SoC.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-bat-rst-pc" class="field-input" value="5" step="any"><span class="input-unit">%</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bat-v-max">Derating Charging Voltage</label>
+<span class="field-key">bat_v_max</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Derating Charging Voltage">i</button>
+<div class="info-popover" role="tooltip">The inverter will taper off charging current when the battery is between this voltage and the Charging Voltage, which is the max. If the two settings are too close, then the inverter tends to oscillate the current up and down. (VDC)</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-bat-v-max" class="field-input" value="54.0" step="any"><span class="input-unit">V</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bat-cell-v-min">Battery Cell Voltage Minimum</label>
+<span class="field-key">bat_cell_v_min</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Battery Cell Voltage Minimum">i</button>
+<div class="info-popover" role="tooltip">If any cell drops below this value, discharging will stop. (mV DC)</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-bat-cell-v-min" class="field-input" value="2650" step="any"><span class="input-unit">mV</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-cell-drt-v">Battery Cell De-rating Voltage</label>
+<span class="field-key">cell_drt_v</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Battery Cell De-rating Voltage">i</button>
+<div class="info-popover" role="tooltip">The inverter tapers off charging current when the maximum cell voltage of any battery is between this value and Battery Cell Voltage Maximum. Maximum charging current can only happen when the maximum cell voltage is below this value. (mV DC)</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-cell-drt-v" class="field-input" value="3500" step="any"><span class="input-unit">mV</span></div>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Battery Activation</span>
+<span class="field-key">bat_act</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Battery Activation">i</button>
+<div class="info-popover" role="tooltip">Wake-up control for a battery that has shut itself off. See the Activate Battery command. Exact meaning not confirmed yet; the key name comes from Pro's settings list.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bat-qty">Maximum Battery Quantity</label>
+<span class="field-key">bat_qty</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Maximum Battery Quantity">i</button>
+<div class="info-popover" role="tooltip">Number of batteries the system is set up to expect on the battery bus.</div>
+</div>
+</div>
+<input type="number" id="f-bat-qty" class="field-input" value="12" step="any">
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-ch-t-low-min">Charging Temperature “Low” Minimum</label>
+<span class="field-key">ch_t_low_min</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Charging Temperature “Low” Minimum">i</button>
+<div class="info-popover" role="tooltip">The battery will not charge below this temperature.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-ch-t-low-min" class="field-input" value="0" step="any"><span class="input-unit">°C</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-ch-t-low-max">Charging Temperature “Low” Maximum</label>
+<span class="field-key">ch_t_low_max</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Charging Temperature “Low” Maximum">i</button>
+<div class="info-popover" role="tooltip">This minimum temperature at which full current charging is allowed. The charging current decreases with temperature below this temperature, and stops charging at the “Low” Minimum Temperature.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-ch-t-low-max" class="field-input" value="10" step="any"><span class="input-unit">°C</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-ch-t-high-min">Charging Temperature “High” Minimum</label>
+<span class="field-key">ch_t_high_min</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Charging Temperature “High” Minimum">i</button>
+<div class="info-popover" role="tooltip">The maximum cell temperature at which full current charging is allowed. Charging decreases with temperature until it stops charging at high maximum.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-ch-t-high-min" class="field-input" value="45" step="any"><span class="input-unit">°C</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-ch-t-high-max">Charging Temperature “High” Maximum</label>
+<span class="field-key">ch_t_high_max</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Charging Temperature “High” Maximum">i</button>
+<div class="info-popover" role="tooltip">Charging stops above this cell temperature.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-ch-t-high-max" class="field-input" value="50" step="any"><span class="input-unit">°C</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bms-temp-derate">BMS Temperature Derate</label>
+<span class="field-key">bms_temp_derate</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for BMS Temperature Derate">i</button>
+<div class="info-popover" role="tooltip">Temperature level at which the BMS reduces charging or discharging rates. When the BMS gets hotter than this temperature, start decreasing the charging (either on or off-grid), or derate the discharging (on-grid only). The charging or discharging will decrease linearly until the BMS cutoff temperature is reached, and then charging and discharging will be disabled.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-bms-temp-derate" class="field-input" value="75" step="any"><span class="input-unit">°C</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bms-temp-co">BMS Temperature Cutoff</label>
+<span class="field-key">bms_temp_co</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for BMS Temperature Cutoff">i</button>
+<div class="info-popover" role="tooltip">Temperature at which the inverter completely stops charging or discharging to protect the battery. The inverter will stop charging (either on or off-grid) or discharging (on-grid only) if the BMS MOSFETs are above this temperature. Note that the BMS will disable itself above 80°C, regardless of the inverter settings.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-bms-temp-co" class="field-input" value="79" step="any"><span class="input-unit">°C</span></div>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Charging Strategy</span>
+<span class="field-key">bat_ch_strtg_en</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Charging Strategy">i</button>
+<div class="info-popover" role="tooltip">Turns the charge-enable thresholds below (cell voltage and SoC) on or off for this battery's charging.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Discharging Strategy</span>
+<span class="field-key">bat_dch_strtg_en</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Discharging Strategy">i</button>
+<div class="info-popover" role="tooltip">Turns the discharge-enable thresholds below (cell voltage and SoC) on or off for this battery's discharging.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bat-ch-v-en">Charge Enable Cell Voltage</label>
+<span class="field-key">bat_ch_v_en</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Charge Enable Cell Voltage">i</button>
+<div class="info-popover" role="tooltip">Cell voltage used by the charging strategy to decide when charging is allowed again. (mV DC)</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-bat-ch-v-en" class="field-input" value="3500" step="any"><span class="input-unit">mV</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bat-dch-v-en">Discharge Enable Cell Voltage</label>
+<span class="field-key">bat_dch_v_en</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Discharge Enable Cell Voltage">i</button>
+<div class="info-popover" role="tooltip">Cell voltage used by the discharging strategy to decide when discharging is allowed again. (mV DC)</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-bat-dch-v-en" class="field-input" value="2750" step="any"><span class="input-unit">mV</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bat-ch-soc-en">Charge Enable SoC %</label>
+<span class="field-key">bat_ch_soc_en</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Charge Enable SoC %">i</button>
+<div class="info-popover" role="tooltip">State of charge used by the charging strategy to decide when charging is allowed again.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-bat-ch-soc-en" class="field-input" value="100" step="any"><span class="input-unit">%</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bat-dch-soc-en">Discharge Enable SoC %</label>
+<span class="field-key">bat_dch_soc_en</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Discharge Enable SoC %">i</button>
+<div class="info-popover" role="tooltip">State of charge used by the discharging strategy to decide when discharging is allowed again.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-bat-dch-soc-en" class="field-input" value="10" step="any"><span class="input-unit">%</span></div>
+</div>
+</div>
 
               <div class="subset-note">
                 <span>Representative subset shown in prototype (8 core + 2 Advanced fields out of 29 total Battery Settings).</span>
@@ -586,7 +867,63 @@
                     <span class="input-unit">W</span>
                   </div>
                 </div>
-              </div>
+              
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-bat-dch-pc">Battery Discharge Percent (of 8kW)</label>
+<span class="field-key">bat_dch_pc</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Battery Discharge Percent (of 8kW)">i</button>
+<div class="info-popover" role="tooltip">Specifies the percentage of the battery's 8kW capacity to be used for discharging. When on-grid, you can limit the amount of power the battery contributes to loads. For example, 20% will limit the battery discharge to 1600W and the grid and/or solar will cover the rest of the load power demand. This does not affect off-grid battery discharge power. When off-grid, you can still draw the full 8kW of battery power.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-bat-dch-pc" class="field-input" value="100" step="any"><span class="input-unit">%</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-grid-sell-pc">On-Grid AC Output Limit</label>
+<span class="field-key">grid_sell_pc</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for On-Grid AC Output Limit">i</button>
+<div class="info-popover" role="tooltip">This limits the DC to AC power per inverter. Example: 50% means max inverter output power never exceeds 4kW on an 8kW inverter while on-grid. When off-grid, no power goes to the grid port regardless of this setting's value. If you sell excess solar to the grid or if you use the sell-first mode and only need to limit grid sell-back past the CTs, use the setting "Grid Sell Power Limit" instead.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-grid-sell-pc" class="field-input" value="100" step="any"><span class="input-unit">%</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-ch-soc">Charge SOC %</label>
+<span class="field-key">ch_soc</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Charge SOC %">i</button>
+<div class="info-popover" role="tooltip">Target state of charge for charging in the selected work mode.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-ch-soc" class="field-input" value="100" step="any"><span class="input-unit">%</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-exp-w-adj">Zero Export Adjustment</label>
+<span class="field-key">exp_w_adj</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Zero Export Adjustment">i</button>
+<div class="info-popover" role="tooltip">Offset applied to the grid-power target when the system is held at zero export, to compensate for CT or meter error.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-exp-w-adj" class="field-input" value="0" step="any"><span class="input-unit">W</span></div>
+</div>
+</div>
 
               <!-- TIME OF USE (6 SLOTS + 24H TIMELINE STRIP, 12-HOUR PICKERS) -->
               <div class="tou-panel" aria-labelledby="touHeading">
@@ -686,7 +1023,10 @@
                       <label class="field-label" for="f-grid-std">Grid Standard</label>
                       <span class="field-key">grid_std</span>
                     </div>
-                    <span class="tag tag--danger">Disruptive</span>
+                    <div class="head-right"><span class="tag tag--danger">Disruptive</span><div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Grid Standard">i</button>
+<div class="info-popover" role="tooltip">The specific electrical standard the grid connection adheres to.</div>
+</div></div>
                   </div>
                   <select id="f-grid-std" class="field-select" data-disruptive="Change Grid Standard">
                     <option selected>IEEE 1547-2018 (US)</option>
@@ -779,7 +1119,119 @@
                     <span class="input-unit">s</span>
                   </div>
                 </div>
-              </div>
+              
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-grid-md">Grid Mode/Standard</label>
+<span class="field-key">grid_md</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Grid Mode/Standard">i</button>
+<div class="info-popover" role="tooltip">Specifies the operational location of the system when connected to the grid, such as China, United States or Custom.</div>
+</div>
+</div>
+<select id="f-grid-md" class="field-select"><option selected>United States</option><option>China</option><option>Custom</option></select>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-grid-type">Grid Type</label>
+<span class="field-key">grid_type</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Grid Type">i</button>
+<div class="info-popover" role="tooltip">Identifies the type of electrical grid the system is connected to (e.g., single-phase, three-phase). Select 120V/240V for split-phase (most residential). For three-phase, select 120V/208V.</div>
+</div>
+</div>
+<select id="f-grid-type" class="field-select"><option selected>120V/240V split phase</option><option>120V/208V three phase</option><option>Custom</option></select>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-grid-cap-w">Grid Capacity Power</label>
+<span class="field-key">grid_cap_w</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Grid Capacity Power">i</button>
+<div class="info-popover" role="tooltip">This is the maximum load power plus battery charging power from the grid. Each inverter will limit battery charging power from the grid so that battery charging power plus load power doesn’t exceed this value per inverter. If load power exceeds this setting, then the inverter won’t use any grid power to charge the battery.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-grid-cap-w" class="field-input" value="8000" step="any"><span class="input-unit">W</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-grid-ch-max">Battery Grid Charge Limit</label>
+<span class="field-key">grid_ch_max</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Battery Grid Charge Limit">i</button>
+<div class="info-popover" role="tooltip">The maximum power at which the inverter will charge the battery from the grid. This is per inverter.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-grid-ch-max" class="field-input" value="8000" step="any"><span class="input-unit">W</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-grid-sell-max">Grid Sell Power Limit</label>
+<span class="field-key">grid_sell_max</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Grid Sell Power Limit">i</button>
+<div class="info-popover" role="tooltip">The maximum power level at which the system can sell electricity back to the grid. This is per inverter.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-grid-sell-max" class="field-input" value="8000" step="any"><span class="input-unit">W</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-grid-sell-i">Grid Selling Current</label>
+<span class="field-key">grid_sell_i</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Grid Selling Current">i</button>
+<div class="info-popover" role="tooltip">This is the maximum allowed current level for selling electricity back to the grid. This is per inverter.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-grid-sell-i" class="field-input" value="33" step="any"><span class="input-unit">A</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-grid-tfr-adj-t">Grid Reconnection Delay</label>
+<span class="field-key">grid_tfr_adj_t</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Grid Reconnection Delay">i</button>
+<div class="info-popover" role="tooltip">The delay time before the system reconnects to the grid after disconnection.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-grid-tfr-adj-t" class="field-input" value="60" step="any"><span class="input-unit">s</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-not-captured">Power Factor</label>
+<span class="field-key-placeholder">key not captured</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Power Factor">i</button>
+<div class="info-popover" role="tooltip">When the inverter is set up to sell back power at a constant power factor, this is the power factor it uses. Some power companies will require setting this to -90 to absorb VARs when selling back power.</div>
+</div>
+</div>
+<input type="number" id="f-not-captured" class="field-input" value="100" step="any">
+</div>
+</div>
             </div>
           </section>
 
@@ -942,7 +1394,133 @@
                     <option>Disabled</option>
                   </select>
                 </div>
-              </div>
+              
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-gen-op-tm">Generator Operating Time</label>
+<span class="field-key">gen_op_tm</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Generator Operating Time">i</button>
+<div class="info-popover" role="tooltip">Exact meaning not confirmed yet; the key name comes from Pro's settings list.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-gen-op-tm" class="field-input" value="60" step="any"><span class="input-unit">s</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-gen-cl-tm">Generator Closing Time</label>
+<span class="field-key">gen_cl_tm</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Generator Closing Time">i</button>
+<div class="info-popover" role="tooltip">Exact meaning not confirmed yet; the key name comes from Pro's settings list.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-gen-cl-tm" class="field-input" value="60" step="any"><span class="input-unit">s</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-gen-v-min">Generator Voltage Min</label>
+<span class="field-key">gen_v_min</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Generator Voltage Min">i</button>
+<div class="info-popover" role="tooltip">If the generator voltage is below this value, the inverter will not accept generator power.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-gen-v-min" class="field-input" value="200" step="any"><span class="input-unit">V</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-gen-v-max">Generator Voltage Max</label>
+<span class="field-key">gen_v_max</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Generator Voltage Max">i</button>
+<div class="info-popover" role="tooltip">If the generator voltage is above this value, the inverter will not accept generator power.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-gen-v-max" class="field-input" value="264" step="any"><span class="input-unit">V</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-gen-f-min">Generator Frequency Min</label>
+<span class="field-key">gen_f_min</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Generator Frequency Min">i</button>
+<div class="info-popover" role="tooltip">If the generator frequency is below this value, the inverter will not accept generator power.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-gen-f-min" class="field-input" value="55" step="any"><span class="input-unit">Hz</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-gen-f-max">Generator Frequency Max</label>
+<span class="field-key">gen_f_max</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Generator Frequency Max">i</button>
+<div class="info-popover" role="tooltip">If the generator frequency is above this value, the inverter will not accept generator power.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-gen-f-max" class="field-input" value="65" step="any"><span class="input-unit">Hz</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-gen-stop-duty-cycle">Generator Stop Duty Cycle</label>
+<span class="field-key">gen_stop_duty_cycle</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Generator Stop Duty Cycle">i</button>
+<div class="info-popover" role="tooltip">Duty cycle used on the generator stop output. Exact meaning not confirmed yet; the key name comes from Pro's settings list.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-gen-stop-duty-cycle" class="field-input" value="0" step="any"><span class="input-unit">%</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-gen-stop-buffer-tm">Generator Stop Buffer Time</label>
+<span class="field-key">gen_stop_buffer_tm</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Generator Stop Buffer Time">i</button>
+<div class="info-popover" role="tooltip">Delay between the stop condition being met and the generator stop signal.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-gen-stop-buffer-tm" class="field-input" value="30" step="any"><span class="input-unit">s</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-gen-start-buffer-tm">Generator Start Buffer Time</label>
+<span class="field-key">gen_start_buffer_tm</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Generator Start Buffer Time">i</button>
+<div class="info-popover" role="tooltip">Delay between the start condition being met and the generator start signal.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-gen-start-buffer-tm" class="field-input" value="30" step="any"><span class="input-unit">s</span></div>
+</div>
+</div>
               <div class="subset-note">
                 <span>Representative subset shown (8 of 17 Generator keys). The 4 AC-port <code>acc_*</code> keys are grouped under Solar Settings only (not duplicated here).</span>
               </div>
@@ -1147,6 +1725,10 @@
                     <span class="field-label">Anti-Islanding</span>
                     <span class="field-key">grid_island</span>
                   </div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Anti-Islanding">i</button>
+<div class="info-popover" role="tooltip">Enable: Don't send power to a downed grid. Disable: Still don't send power to a downed grid.</div>
+</div>
                   <label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
                 </div>
 
@@ -1155,6 +1737,10 @@
                     <span class="field-label">Battery Priority (Emergency)</span>
                     <span class="field-key">grid_bat_pri</span>
                   </div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Battery Priority (Emergency)">i</button>
+<div class="info-popover" role="tooltip">Enabled: Use the grid to charge and keep the battery at 100% SoC when grid is on. It is recommended to not use this for more than a week at a time. Disabled: Allow battery use when solar is insufficient to cover the loads. The battery can discharge to power the loads until the target Time of Use SoC is reached.</div>
+</div>
                   <label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
                 </div>
 
@@ -1163,6 +1749,10 @@
                     <span class="field-label">Backup Output Enable</span>
                     <span class="field-key">backup_en</span>
                   </div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Backup Output Enable">i</button>
+<div class="info-popover" role="tooltip">Enabled: When the grid goes down, the inverter will use available solar, battery, and generator to power loads. Disabled: When the grid goes down, loads will turn off.</div>
+</div>
                   <label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
                 </div>
 
@@ -1171,6 +1761,10 @@
                     <span class="field-label">Grid TOU Enable</span>
                     <span class="field-key">grid_tou_en</span>
                   </div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Grid TOU Enable">i</button>
+<div class="info-popover" role="tooltip">Turns Time of Use scheduling on or off. Time of Use slots only take effect while this is enabled.</div>
+</div>
                   <label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
                 </div>
 
@@ -1211,9 +1805,277 @@
                     <span class="input-unit">Hz</span>
                   </div>
                 </div>
-              </div>
+              
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Parallel Enable</span>
+<span class="field-key">par_en</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Parallel Enable">i</button>
+<div class="info-popover" role="tooltip">Puts this inverter into a parallel system with other inverters. Parallel systems need a common battery bank.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-par-asgmt">Parallel Assignment</label>
+<span class="field-key">par_asgmt</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Parallel Assignment">i</button>
+<div class="info-popover" role="tooltip">Role of this inverter in a parallel system: the parent (master) or a child.</div>
+</div>
+</div>
+<select id="f-par-asgmt" class="field-select"><option selected>Parent</option><option>Child</option></select>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Common Battery Bank</span>
+<span class="field-key">par_bat_bank</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Common Battery Bank">i</button>
+<div class="info-popover" role="tooltip">Enabled: Each inverter is connected in parallel to a parallel battery bank. Enabled is the default and only supported configuration for parallel battery systems.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Common Grid CT</span>
+<span class="field-key">par_com_ct</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Common Grid CT">i</button>
+<div class="info-popover" role="tooltip">Only applicable for parallel systems. This should be enabled if the CTs are only plugged into the master inverter and the CTs are located above the main panel. Note that the CTs must be upline from the inverters' grid breakers. This should be disabled if each inverter has its own set of CTs on its grid lines. Enabled: all parallel inverters use the CT values read from the master inverter's RJ45 grid CT port. Disabled: Each inverter uses the CT current values read from its own CT port.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-par-ch-i">System Charge Current</label>
+<span class="field-key">par_ch_i</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for System Charge Current">i</button>
+<div class="info-popover" role="tooltip">In parallel inverter systems, this is the total amount of current supplied to charge the batteries. It is divided among the inverters. Example: If you set this to 300A in a three-inverter system, each inverter will supply 100A.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-par-ch-i" class="field-input" value="150" step="any"><span class="input-unit">A</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-par-dch-i">System Discharge Current</label>
+<span class="field-key">par_dch_i</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for System Discharge Current">i</button>
+<div class="info-popover" role="tooltip">This is the maximum total battery discharge current while on grid. (Note this is for the whole system, not per inverter.) When off-grid, the power is limited by the inverter capability.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-par-dch-i" class="field-input" value="150" step="any"><span class="input-unit">A</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-mb-addr">Modbus Address</label>
+<span class="field-key">mb_addr</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Modbus Address">i</button>
+<div class="info-popover" role="tooltip">Modbus address this inverter answers on.</div>
+</div>
+</div>
+<input type="number" id="f-mb-addr" class="field-input" value="1" step="any">
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-inv-qty">Maximum Inverter Quantity</label>
+<span class="field-key">inv_qty</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Maximum Inverter Quantity">i</button>
+<div class="info-popover" role="tooltip">Number of inverters the system is set up to expect.</div>
+</div>
+</div>
+<input type="number" id="f-inv-qty" class="field-input" value="4" step="any">
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-inv-addr">Inverter Address</label>
+<span class="field-key">inv_addr</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Inverter Address">i</button>
+<div class="info-popover" role="tooltip">Address of this inverter within a multi-inverter system.</div>
+</div>
+</div>
+<input type="number" id="f-inv-addr" class="field-input" value="1" step="any">
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Power Voltage Response</span>
+<span class="field-key">grid_v_rsp</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Power Voltage Response">i</button>
+<div class="info-popover" role="tooltip">This setting is for grid stability and is required by many power companies. When the grid voltage goes above the Power-Voltage Start Point (usually 106% of nominal), the power being sold back is reduced linearly as grid voltage increases. The reduction continues until sell-back power is reduced to zero Watts at the Power-Voltage End Point, usually 110% of nominal grid voltage.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Power Frequency Response</span>
+<span class="field-key">grid_f_rsp</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Power Frequency Response">i</button>
+<div class="info-popover" role="tooltip">This setting is required when connecting AC solar to the generator port. It's also required by many power companies for grid stability. When the grid frequency goes above nominal, sell-back power is reduced in proportion to the frequency increase.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Leakage Current Detection</span>
+<span class="field-key">grid_lk_det</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Leakage Current Detection">i</button>
+<div class="info-popover" role="tooltip">Enabled: Detects common mode current from the inverter. The common mode current is ground leakage current. Nominal result is around 10mA. A 30mA jump will turn off the inverter. A constant value of over 300mA will turn off the inverter.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only" checked><span class="switch-track"></span></label>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">PV Insulation Detection</span>
+<span class="field-key">grid_ins_det</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for PV Insulation Detection">i</button>
+<div class="info-popover" role="tooltip">Enables a check for solar to ground leakage. When on-grid, this will turn off the loads for about 30s once every 24 hours to run a check on the PV insulation. Most customers don't want their power turning off once a day, so it is left disabled.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">LVRT (low wear)</span>
+<span class="field-key">grid_lvrt</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for LVRT (low wear)">i</button>
+<div class="info-popover" role="tooltip">LVRT (low voltage ride-through). The inverter performs the IEEE 1547 LVRT function without this setting enabled.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">HVRT (high wear)</span>
+<span class="field-key">grid_hvrt</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for HVRT (high wear)">i</button>
+<div class="info-popover" role="tooltip">HVRT (high voltage ride-through). The inverter performs the IEEE 1547 HVRT function without this setting enabled.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Limit Grid Charging</span>
+<span class="field-key">grid_dis_ch</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Limit Grid Charging">i</button>
+<div class="info-popover" role="tooltip">When the battery reaches less than DOD, load will be powered by Grid and it disables battery charging from the grid. The battery will only be charged from Solar. Battery priority won't make it charge from the grid either.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">PV Optimizer</span>
+<span class="field-key">grid_pv_opt</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for PV Optimizer">i</button>
+<div class="info-popover" role="tooltip">This should be enabled if there is an optimizer on each solar panel. It changes the MPPT algorithm. Example: a Tigo TS4-A-O is installed at each panel.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-shutoff-soc">Inverter Shutdown SoC</label>
+<span class="field-key">shutoff_soc</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Inverter Shutdown SoC">i</button>
+<div class="info-popover" role="tooltip">The State of Charge level at which the inverter will shut down to protect the batteries. It only disables battery discharge when “BMS Auxiliary Management” is enabled. When there is no grid, no solar, and no generator power, and the batteries get down to this SoC, the inverter will shut down and disable discharging on the batteries.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-shutoff-soc" class="field-input" value="5" step="any"><span class="input-unit">%</span></div>
+</div>
+
+<div class="field-tile">
+<div class="field-head">
+<div>
+<label class="field-label" for="f-force-ch-soc">Inverter Force Charge SoC</label>
+<span class="field-key">force_ch_soc</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Inverter Force Charge SoC">i</button>
+<div class="info-popover" role="tooltip">The SoC level at which the inverter is programmed to start charging the batteries if on-grid, overriding other settings.</div>
+</div>
+</div>
+<div class="input-with-unit"><input type="number" id="f-force-ch-soc" class="field-input" value="5" step="any"><span class="input-unit">%</span></div>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">WCM Reset</span>
+<span class="field-key">wcm_rst</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for WCM Reset">i</button>
+<div class="info-popover" role="tooltip">Resets the Wi-Fi/cellular communicator. Exact meaning not confirmed yet; the key name comes from Pro's settings list.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+
+<div class="switch-tile">
+<div class="switch-tile__meta">
+<span class="field-label">Default Enable</span>
+<span class="field-key">def_en</span>
+</div>
+<div class="info-wrap">
+<button type="button" class="info-btn" aria-label="Help for Default Enable">i</button>
+<div class="info-popover" role="tooltip">Exact meaning not confirmed yet; the key name comes from Pro's settings list.</div>
+</div>
+<label class="toggle-control"><input type="checkbox" class="sr-only"><span class="switch-track"></span></label>
+</div>
+</div>
               <div class="subset-note">
-                <span>Showing 8 core real keys (including <code>ct_rat</code>, <code>pv_inp_type</code>, <code>grid_only_pv_chg</code>) out of 29 total Advanced fields. Toggle <strong>Advanced</strong> to view uncaptured placeholder items.</span>
+                <span>All 29 Advanced keys are shown. Some key meanings are not confirmed yet; those say so in their info icon.</span>
               </div>
             </div>
           </section>
@@ -2212,7 +3074,7 @@
     var r = await ProApi.get('/products/' + ProApi.product + '/settings');
     document.querySelectorAll('.field-key').forEach(function (k) {
       var v = r.values[k.textContent.trim()]; if (v === undefined) return;
-      var t = k.closest('.field-tile') || k.parentElement.parentElement.parentElement;
+      var t = k.closest('.field-tile, .switch-tile');
       var el = t && t.querySelector('select,input:not([type=button]),textarea'); if (!el) return;
       if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
     });

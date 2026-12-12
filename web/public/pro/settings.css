@@ -1175,7 +1175,9 @@ body:not(.show-advanced) .is-advanced-only {
 
 .switch-tile__meta {
   min-width: 0;
+  flex: 1;
 }
+.switch-tile .info-wrap { flex: none; }
 
 /* ==========================================================================
    Time of Use (TOU) Sub-panel & 24-Hour Timeline Strip
@@ -1858,3 +1860,5 @@ body:not(.show-advanced) .is-advanced-only {
 .ord-btn { background:none; border:1px solid var(--border-subtle); border-radius:4px; color:var(--text-secondary); font-size:9px; line-height:1; padding:4px 5px; cursor:pointer; }
 .ord-btn:hover:not(:disabled) { background:var(--bg-hover); color:var(--text-primary); }
 .ord-btn:disabled { opacity:.3; cursor:default; }
+
+.head-right { display:flex; align-items:center; gap:6px; }
